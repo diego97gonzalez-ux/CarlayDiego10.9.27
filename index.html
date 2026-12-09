@@ -3,25 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Carla &amp; Diego · 10.09.2027 · Panxón &amp; Pazo de Cea</title>
-  <meta name="description" content="¡Nos casamos! Viernes 10 de septiembre de 2027. Ceremonia en el Templo Votivo del Mar (Panxón) y celebración en el Pazo de Cea (Nigrán)." />
+  <title>Carla &amp; Diego · 10 de Septiembre de 2027</title>
+  <meta name="description" content="¡Nos casamos! Viernes, 10 de septiembre de 2027. Ceremonia en el Templo Votivo del Mar (Panxón) y celebración en el Pazo de Cea (Nigrán)." />
 
-  <!-- Open Graph / WhatsApp Preview -->
+  <!-- Open Graph / Vista previa WhatsApp -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://carlaydiego.com/" />
   <meta property="og:title" content="Carla &amp; Diego · 10.09.2027" />
-  <meta property="og:description" content="Invitación de boda · Templo Votivo del Mar (Panxón) y Pazo de Cea (Nigrán)." />
+  <meta property="og:description" content="¡Nos casamos! Templo Votivo del Mar (Panxón) &amp; Pazo de Cea (Nigrán). Abre tu invitación." />
   <meta property="og:image" content="https://carlaydiego.com/fondo-acuarela.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carla &amp; Diego · 10.09.2027" />
+  <meta name="twitter:description" content="Invitación de boda · 10 de septiembre de 2027 · Panxón &amp; Pazo de Cea." />
   <meta name="twitter:image" content="https://carlaydiego.com/fondo-acuarela.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Caligrafía fina + Editorial Serif + Sans ligera -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -29,15 +31,13 @@
         extend: {
           colors: {
             paper: '#FCFBF9',
-            ivory: '#F8F6F2',
             pure: '#FFFFFF',
-            burgundy: '#6E2634',
-            wine: '#7D2E3D',
-            sage: '#6B7D5C',
-            sageLight: '#9EB08E',
-            ochre: '#C89D46',
-            ink: '#3A3532',
-            stone: '#5A534E',
+            burgundy: '#6E2330',
+            wine: '#843140',
+            ink: '#3E3A37',
+            stone: '#736C66',
+            ochre: '#C69B3C',
+            sage: '#6D7E63',
           },
           fontFamily: {
             script: ['"Alex Brush"', '"Parisienne"', 'cursive'],
@@ -53,14 +53,13 @@
   <style>
     :root {
       --paper: #FCFBF9;
-      --ivory: #F8F6F2;
       --pure: #FFFFFF;
-      --burgundy: #6E2634;
-      --wine: #7D2E3D;
-      --sage: #6B7D5C;
-      --ochre: #C89D46;
-      --ink: #3A3532;
-      --stone: #5A534E;
+      --burgundy: #6E2330;
+      --wine: #843140;
+      --ink: #3E3A37;
+      --stone: #736C66;
+      --ochre: #C69B3C;
+      --sage: #6D7E63;
     }
 
     * {
@@ -68,114 +67,175 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
+      background-color: var(--paper);
+      overflow-x: clip;
+    }
+
+    body {
       margin: 0;
       padding: 0;
       background-color: var(--paper);
       color: var(--ink);
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
-      overflow-x: hidden;
+      overflow-x: clip;
+      position: relative;
     }
 
     body.envelope-locked {
       overflow: hidden;
-      height: 100vh;
+      height: 100dvh;
     }
 
-    /* Textura sutil de papel de acuarela prensado en frío */
+    /* Textura sutil de papel de algodón / acuarela */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
     /* ============================================================
-       FONDO GLOBAL CON ACUARELA DIFUMINADA Y MICRO-PARALLAX
+       FONDO GLOBAL DE ACUARELA DIFUMINADA (z-index: 0)
        ============================================================ */
     #bg-watercolor-layer {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
     #bg-watercolor-img {
-      width: min(94vw, 640px);
-      height: auto;
+      width: min(108vw, 760px);
       max-height: 92vh;
       object-fit: contain;
       opacity: 0.2;
-      filter: blur(1.8px) saturate(0.92);
-      transform: translate3d(0, 0, 0) scale(1.02);
+      filter: blur(2.2px) saturate(0.92);
+      mix-blend-mode: multiply;
+      transform: translate3d(0, 0, 0) scale(1.03);
       will-change: transform;
-      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, rgba(0,0,0,0) 100%);
-      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.45) 72%, rgba(0,0,0,0) 100%);
-      transition: opacity 0.8s ease;
+      -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 45%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 45%, transparent 96%);
+      transition: opacity 0.6s ease;
     }
 
     /* ============================================================
-       TARJETAS FÍSICAS TRASLÚCIDAS + MINI TARJETAS DE FRASES
+       CAPAS DE PROFUNDIDAD: HILO DETRÁS DE LAS TARJETAS
+       - #bg-watercolor-layer : z-index 0
+       - #thread-layer        : z-index 2 (hilo + motivos + aguja)
+       - .open-section        : z-index 5 (texto abierto sobre papel)
+       - .physical-card       : z-index 12 (tarjetas opacas que tapan el hilo)
+       - #top-nav             : z-index 50
+       - #envelope-overlay    : z-index 100
        ============================================================ */
-    .luxury-card {
-      position: relative;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border-radius: 6px;
-      border: 1px solid rgba(110, 38, 52, 0.14);
-      box-shadow:
-        0 18px 44px -24px rgba(58, 53, 50, 0.14),
-        0 4px 14px -6px rgba(58, 53, 50, 0.06);
+    #thread-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: visible;
     }
 
-    .luxury-card::after {
+    .open-section {
+      position: relative;
+      z-index: 5;
+      background: transparent;
+    }
+
+    .physical-card {
+      position: relative;
+      z-index: 12;
+      background: rgba(255, 255, 255, 0.985);
+      border-radius: 6px;
+      border: 1px solid rgba(110, 35, 48, 0.14);
+      box-shadow:
+        0 20px 48px -24px rgba(62, 58, 55, 0.14),
+        0 6px 16px -6px rgba(62, 58, 55, 0.06);
+    }
+
+    .physical-card::after {
       content: '';
       position: absolute;
       inset: 7px;
-      border: 1px solid rgba(200, 157, 70, 0.26);
+      border: 1px solid rgba(198, 155, 60, 0.24);
       border-radius: 3px;
       pointer-events: none;
     }
 
-    .phrase-card {
+    /* Mini tarjetas de frases manuscritas inclinadas (z-index: 12) */
+    .mini-note {
       position: relative;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border: 1px solid rgba(110, 38, 52, 0.42);
+      z-index: 12;
+      background: rgba(255, 255, 255, 0.99);
+      border: 1px solid rgba(110, 35, 48, 0.42);
       border-radius: 4px;
       box-shadow:
-        0 16px 34px -18px rgba(58, 53, 50, 0.16),
-        0 3px 10px -4px rgba(110, 38, 52, 0.08);
+        0 18px 38px -18px rgba(62, 58, 55, 0.16),
+        0 4px 12px -4px rgba(110, 35, 48, 0.08);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .phrase-card::before {
+    .mini-note::before {
       content: '';
       position: absolute;
       inset: 5px;
-      border: 1px solid rgba(110, 38, 52, 0.2);
+      border: 1px solid rgba(110, 35, 48, 0.2);
       pointer-events: none;
     }
-    .phrase-tilt-left { transform: rotate(-1.3deg); }
-    .phrase-tilt-right { transform: rotate(1.3deg); }
-    .phrase-card:hover { transform: rotate(0deg) translateY(-2px); }
+    .tilt-left { transform: rotate(-1.5deg); }
+    .tilt-right { transform: rotate(1.5deg); }
+    .mini-note:hover { transform: rotate(0deg) translateY(-2px); }
+
+    /* Mesero doblado 3D (z-index: 12) */
+    .placecard-scene {
+      perspective: 1000px;
+      padding: 1.5rem 0 0.75rem;
+    }
+    .folded-placecard {
+      position: relative;
+      z-index: 12;
+      max-width: 400px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.99);
+      border-radius: 4px;
+      border: 2px solid var(--burgundy);
+      box-shadow:
+        0 20px 38px -14px rgba(62, 58, 55, 0.18),
+        0 6px 14px -4px rgba(110, 35, 48, 0.1);
+      transform: rotateX(6deg);
+      transform-origin: bottom center;
+      padding: 2rem 1.5rem 1.75rem;
+    }
+    .folded-placecard::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 6px;
+      right: 6px;
+      height: 9px;
+      background: linear-gradient(180deg, #E8E4DF 0%, #F7F5F2 100%);
+      border-radius: 3px 3px 0 0;
+      border-top: 2px solid var(--burgundy);
+      transform: skewX(-1deg);
+      z-index: -1;
+    }
 
     /* ============================================================
-       ENLACES Y BOTONES CON PESPUNTE BURDEOS
+       BOTONES Y ENLACES CON PESPUNTE BURDEOS
        ============================================================ */
     .stitched-link {
       position: relative;
       display: inline-block;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
       transition: color 0.25s ease;
     }
     .stitched-link::after {
@@ -187,11 +247,11 @@
       height: 1.5px;
       background-image: repeating-linear-gradient(
         90deg,
-        var(--burgundy) 0 5px,
-        transparent 5px 10px
+        var(--burgundy) 0 6px,
+        transparent 6px 11px
       );
-      opacity: 0.32;
-      transform: scaleX(0.88);
+      opacity: 0.3;
+      transform: scaleX(0.85);
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .stitched-link:hover::after,
@@ -211,16 +271,16 @@
       gap: 0.5rem;
       padding: 0.72rem 1.4rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
+      background: #FFFFFF;
       color: var(--ink);
-      border: 1px dashed rgba(110, 38, 52, 0.52);
+      border: 1px dashed rgba(110, 35, 48, 0.5);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.72rem;
       font-weight: 400;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.28s ease;
+      transition: all 0.26s ease;
     }
     .btn-stitched:hover {
       background: #FDF7F8;
@@ -234,10 +294,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.85rem 1.8rem;
+      padding: 0.85rem 1.85rem;
       border-radius: 999px;
       background: var(--burgundy);
-      color: var(--pure);
+      color: #FFFFFF;
       border: 1px solid var(--burgundy);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.73rem;
@@ -245,8 +305,8 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px -10px rgba(110, 38, 52, 0.45);
-      transition: all 0.28s ease;
+      box-shadow: 0 10px 24px -10px rgba(110, 35, 48, 0.45);
+      transition: all 0.26s ease;
     }
     .btn-burgundy:hover {
       background: var(--wine);
@@ -257,24 +317,24 @@
       cursor: not-allowed;
     }
 
-    /* Scrollbar oculta para el menú horizontal en móvil */
+    /* Scrollbar oculto en menú móvil horizontal */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* ============================================================
-       REQUISITO CRÍTICO 1: SOBRE 3D CON SOLAPA SOLDADA (0 SEPARACIÓN)
+       APERTURA DE SOBRE 3D ULTRARREALISTA (SIN ATRAVESAR SOLAPA)
        ============================================================ */
     #envelope-overlay {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 100;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FAF8F5 65%, #F2EEE8 100%);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+      padding: 1.25rem;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FAF8F5 62%, #EFECE6 100%);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
     }
 
     #envelope-overlay.is-hidden {
@@ -284,167 +344,204 @@
     }
 
     .envelope-scene {
-      perspective: 1400px;
+      perspective: 1600px;
       width: min(88vw, 460px);
-      transform-style: preserve-3d;
-      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Contenedor físico del sobre (cuerpo + bolsillo + solapa unida) */
-    .envelope-shell {
+    /* Contenedor 3D del sobre — SIN overflow: hidden */
+    .envelope-body {
       position: relative;
       width: 100%;
-      aspect-ratio: 1.45 / 1;
+      aspect-ratio: 1.48 / 1;
       transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, filter 0.8s ease;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, filter 0.75s ease;
     }
 
-    .envelope-shell.is-receding {
-      transform: translateY(38px) scale(0.92);
+    /* Fase 3: el sobre baja un poco para centrar la tarjeta saliente */
+    .envelope-body.phase-extract {
+      transform: translateY(20%);
+    }
+
+    /* Fase 4: el sobre retrocede suavemente mientras la tarjeta hace zoom */
+    .envelope-body.phase-zoom .env-back,
+    .envelope-body.phase-zoom .env-flap,
+    .envelope-body.phase-zoom .env-pocket {
       opacity: 0;
-      filter: blur(3px);
+      filter: blur(4px);
+      transform: translateY(48px) translateZ(-30px) scale(0.94);
     }
 
-    /* Base trasera del sobre */
-    .envelope-back {
+    /* 1. TRASERA INTERIOR DEL SOBRE (Z = -8px, z-index = 1) */
+    .env-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(165deg, #FBF9F6 0%, #F4F1EC 100%);
-      border-radius: 3px;
-      box-shadow:
-        0 28px 60px -18px rgba(58, 53, 50, 0.2),
-        0 8px 20px -6px rgba(58, 53, 50, 0.09),
-        inset 0 0 0 1px rgba(212, 204, 194, 0.72);
       z-index: 1;
+      transform: translateZ(-8px);
+      background: linear-gradient(165deg, #F6F4EF 0%, #EDE9E1 100%);
+      border-radius: 4px;
+      box-shadow:
+        0 32px 68px -20px rgba(62, 58, 55, 0.22),
+        0 10px 22px -8px rgba(62, 58, 55, 0.1),
+        inset 0 0 0 1px rgba(210, 202, 192, 0.7);
+      transition: opacity 0.65s ease, filter 0.65s ease, transform 0.8s ease;
     }
 
-    /* Tarjeta interior que sale del bolsillo en V y hace zoom hacia #hero-card */
-    .envelope-inner-card {
+    /* 2. SOLAPA SUPERIOR (transform-origin: 50% 0%, soldada al borde superior) */
+    .env-flap {
       position: absolute;
-      left: 5.5%;
-      right: 5.5%;
-      top: 7%;
-      bottom: 7%;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      z-index: 5;
+      transform-origin: 50% 0%;
+      transform-style: preserve-3d;
+      transform: translateZ(6px) rotateX(0deg);
+      transition: opacity 0.65s ease, filter 0.65s ease;
+    }
+
+    @keyframes flapOpenRealistic {
+      0% {
+        transform: translateZ(6px) rotateX(0deg);
+        z-index: 5;
+      }
+      49% {
+        transform: translateZ(6px) rotateX(89deg);
+        z-index: 5;
+      }
+      51% {
+        transform: translateZ(-5px) rotateX(91deg);
+        z-index: 2;
+      }
+      100% {
+        transform: translateZ(-5px) rotateX(180deg);
+        z-index: 2;
+      }
+    }
+
+    .envelope-body.phase-flap .env-flap {
+      animation: flapOpenRealistic 0.95s cubic-bezier(0.32, 0.82, 0.24, 1) forwards;
+    }
+
+    .env-flap-front,
+    .env-flap-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* Cara exterior: triángulo hacia abajo */
+    .env-flap-front {
+      transform: translateZ(0.5px);
+      clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F4 82%, #F3EFE8 100%);
+      filter: drop-shadow(0 6px 10px rgba(62, 58, 55, 0.1));
+    }
+
+    /* Cara interior: triángulo invertido físicamente soldado al borde superior */
+    .env-flap-back {
+      transform: rotateX(180deg) translateZ(0.5px);
+      clip-path: polygon(0% 100%, 100% 100%, 50% 0%);
+      background: linear-gradient(0deg, #FAF8F4 0%, #F4EFE7 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 11%;
+    }
+
+    /* 3. TARJETÓN INTERIOR (Z = 0px en reposo, z-index = 3) */
+    .env-card {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 8%;
+      bottom: 6%;
+      z-index: 3;
+      transform: translateZ(0px) translateY(0%);
       background: #FFFFFF;
       border-radius: 4px;
-      border: 1px solid rgba(110, 38, 52, 0.22);
-      box-shadow: 0 12px 28px -10px rgba(58, 53, 50, 0.15);
+      border: 1px solid rgba(110, 35, 48, 0.22);
+      box-shadow: 0 12px 28px -10px rgba(62, 58, 55, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 1rem;
-      z-index: 3;
-      transform: translate3d(0, 0, 0) scale(1);
-      transition:
-        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.85s ease,
-        opacity 0.55s ease;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
     }
-
-    .envelope-inner-card::after {
+    .env-card::after {
       content: '';
       position: absolute;
       inset: 5px;
-      border: 1px solid rgba(200, 157, 70, 0.28);
+      border: 1px solid rgba(198, 155, 60, 0.3);
+      border-radius: 2px;
       pointer-events: none;
     }
 
-    .envelope-inner-card.phase-slide-out {
-      transform: translate3d(0, -68%, 0) scale(1.02);
-      box-shadow: 0 24px 48px -14px rgba(58, 53, 50, 0.22);
+    /* Fase 3: sale 100% POR DELANTE de la solapa abierta (Z=-5 / z=2) y desde dentro del bolsillo (Z=+4 / z=4) */
+    .envelope-body.phase-extract .env-card {
+      z-index: 3;
+      transform: translateZ(1px) translateY(-106%);
+      box-shadow: 0 22px 44px -14px rgba(62, 58, 55, 0.22);
     }
 
-    .envelope-inner-card.phase-front {
-      z-index: 12;
+    /* Fase 4: despegue frontal (z=20, Z=+36px) y zoom continuo hacia #hero-card */
+    .envelope-body.phase-zoom .env-card {
+      z-index: 20;
+      box-shadow: 0 30px 70px -16px rgba(62, 58, 55, 0.24);
     }
 
-    /* Bolsillo frontal en V */
-    .envelope-pocket {
+    /* 4. BOLSILLO FRONTAL EN V (Z = +4px, z-index = 4) */
+    .env-pocket {
       position: absolute;
       inset: 0;
       z-index: 4;
+      transform: translateZ(4px);
       pointer-events: none;
-      overflow: hidden;
-      border-radius: 3px;
+      border-radius: 4px;
+      transition: opacity 0.65s ease, filter 0.65s ease, transform 0.8s ease;
     }
 
-    /* Solapa 3D SOLDADA en y=0 (sin translateZ ni desplazamientos verticales) */
-    .envelope-flap-wrap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 58%;
-      z-index: 6;
-      transform-origin: 50% 0%;
-      transform-style: preserve-3d;
-      transform: rotateX(0deg);
-      transition: transform 0.72s cubic-bezier(0.32, 0.78, 0.24, 1);
-    }
-
-    .envelope-flap-wrap.is-open {
-      transform: rotateX(178deg);
-    }
-
-    .envelope-flap-wrap.is-behind {
-      z-index: 1;
-    }
-
-    .flap-front {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      cursor: pointer;
-    }
-
-    .flap-back {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform-origin: 50% 50%;
-      transform: rotateX(180deg);
-      pointer-events: none;
-    }
-
-    /* Sello de lacre perlado en la punta de la solapa */
+    /* Sello de lacre perlado con logo.png situado en la punta de la solapa */
     .wax-seal-btn {
       position: absolute;
       left: 50%;
-      top: 90%;
-      transform: translate(-50%, -50%) scale(1);
-      width: 84px;
-      height: 84px;
+      top: 56%;
+      transform: translate(-50%, -50%) translateZ(9px);
+      z-index: 10;
+      width: 92px;
+      height: 92px;
       border: none;
       background: transparent;
-      padding: 0;
       cursor: pointer;
-      z-index: 8;
-      transition: transform 0.2s ease, filter 0.25s ease;
+      padding: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
-    .wax-seal-btn:hover {
-      transform: translate(-50%, -50%) scale(1.05);
-    }
-    .wax-seal-btn.is-pressed {
-      transform: translate(-50%, -50%) scale(0.92);
+    .wax-seal-btn:hover { transform: translate(-50%, -50%) translateZ(9px) scale(1.06); }
+    .wax-seal-btn:active { transform: translate(-50%, -50%) translateZ(9px) scale(0.95); }
+    .wax-seal-btn.is-peeled {
+      transform: translate(-50%, -88%) translateZ(14px) scale(1.08);
+      opacity: 0;
+      pointer-events: none;
     }
 
     @keyframes sealBreath {
-      0%, 100% { filter: drop-shadow(0 6px 12px rgba(110, 92, 68, 0.22)); }
-      50% { filter: drop-shadow(0 10px 18px rgba(200, 157, 70, 0.34)); }
+      0%, 100% { filter: drop-shadow(0 7px 14px rgba(110, 35, 48, 0.2)); }
+      50% { filter: drop-shadow(0 10px 20px rgba(198, 155, 60, 0.32)); }
     }
-    .wax-seal-visual {
-      animation: sealBreath 3.4s ease-in-out infinite;
-    }
+    .wax-seal-visual { animation: sealBreath 3.2s ease-in-out infinite; }
 
     /* Destellos dorados sutiles */
     .gold-spark {
       position: fixed;
       pointer-events: none;
-      z-index: 75;
+      z-index: 120;
       border-radius: 99px;
       animation: sparkFloat 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
@@ -454,40 +551,8 @@
     }
 
     /* ============================================================
-       REQUISITO CRÍTICO 2: HILO CONDUCTOR + AGUJA SIEMPRE A MEDIA PANTALLA
+       ANIMACIONES DE APARICIÓN SUAVE
        ============================================================ */
-    #conductor-layer {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 25;
-      overflow: visible;
-    }
-
-    .pinhole-dot {
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-    .pinhole-dot.is-pierced {
-      opacity: 1;
-    }
-
-    .stitch-bloom-node {
-      transform-box: fill-box;
-      transform-origin: center;
-      opacity: 0;
-      transform: scale(0.45) rotate(-8deg);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-    }
-    .stitch-bloom-node.is-bloomed {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
-    }
-
-    /* Aparición suave con scroll */
     .reveal-item {
       opacity: 0;
       transform: translateY(18px);
@@ -498,49 +563,17 @@
       transform: translateY(0);
     }
 
-    /* ============================================================
-       MESERO DOBLADO 3D (RESULTADO DEL TEST FIESTERO)
-       ============================================================ */
-    .placecard-scene {
-      perspective: 1000px;
-      padding: 1.4rem 0 0.75rem;
+    .pinhole-dot {
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
-    .placecard-tent {
-      position: relative;
-      max-width: 390px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      border-radius: 4px;
-      border: 2px solid var(--burgundy);
-      box-shadow:
-        0 20px 38px -14px rgba(58, 53, 50, 0.18),
-        0 6px 14px -4px rgba(110, 38, 52, 0.1);
-      transform: rotateX(7deg);
-      transform-origin: bottom center;
-      padding: 1.9rem 1.4rem 1.65rem;
-    }
-    .placecard-tent::before {
-      content: '';
-      position: absolute;
-      top: -10px;
-      left: 6px;
-      right: 6px;
-      height: 9px;
-      background: linear-gradient(180deg, #E8E4DF 0%, #F7F5F2 100%);
-      border-radius: 3px 3px 0 0;
-      border-top: 2px solid var(--burgundy);
-      transform: skewX(-1deg);
-      z-index: -1;
+    .pinhole-dot.is-pierced {
+      opacity: 1;
     }
 
     #scratch-canvas {
       touch-action: none;
       cursor: crosshair;
-    }
-
-    /* Evitar auto-zoom en iOS en inputs de formulario */
-    .rsvp-input {
-      font-size: 16px;
     }
   </style>
 </head>
@@ -548,7 +581,7 @@
 <body class="envelope-locked antialiased selection:bg-burgundy/15 selection:text-burgundy">
 
   <!-- ============================================================
-       DEFINICIONES SVG GLOBALES (ACUARELA, HILO, AGUJA HIPERREALISTA)
+       DEFINICIONES SVG GLOBALES (ACUARELA, HILO, AGUJA REALISTA)
        ============================================================ -->
   <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
     <defs>
@@ -557,190 +590,180 @@
       </filter>
 
       <filter id="stitch-shadow" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0.4" dy="0.7" stdDeviation="0.4" flood-color="#3A3532" flood-opacity="0.22" />
+        <feDropShadow dx="0.35" dy="0.65" stdDeviation="0.38" flood-color="#3E3A37" flood-opacity="0.22" />
       </filter>
 
       <filter id="needle-drop-shadow" x="-40%" y="-80%" width="180%" height="260%">
-        <feDropShadow dx="1.8" dy="3.4" stdDeviation="1.6" flood-color="#3A3532" flood-opacity="0.3" />
+        <feDropShadow dx="1.8" dy="3.2" stdDeviation="1.5" flood-color="#3E3A37" flood-opacity="0.28" />
       </filter>
 
       <linearGradient id="steel-cylinder" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#9CA3AF" />
         <stop offset="22%" stop-color="#FFFFFF" />
-        <stop offset="44%" stop-color="#E5E7EB" />
-        <stop offset="72%" stop-color="#6B7280" />
+        <stop offset="45%" stop-color="#E5E7EB" />
+        <stop offset="74%" stop-color="#6B7280" />
         <stop offset="100%" stop-color="#374151" />
       </linearGradient>
 
       <filter id="watercolor-wash" x="-15%" y="-15%" width="130%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.2" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
 
-      <radialGradient id="pearl-wax-grad" cx="35%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#FCF8EE" />
-        <stop offset="42%" stop-color="#EFE4CC" />
-        <stop offset="78%" stop-color="#DAC7A1" />
-        <stop offset="100%" stop-color="#C2AA7E" />
+      <radialGradient id="pearl-wax-grad" cx="34%" cy="28%" r="72%">
+        <stop offset="0%" stop-color="#FCF8F0" />
+        <stop offset="44%" stop-color="#EFE3CE" />
+        <stop offset="78%" stop-color="#DBC4A2" />
+        <stop offset="100%" stop-color="#C19F7C" />
       </radialGradient>
 
       <radialGradient id="hero-wash-gold" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#C89D46" stop-opacity="0.16" />
-        <stop offset="55%" stop-color="#D9A8B0" stop-opacity="0.08" />
+        <stop offset="0%" stop-color="#C69B3C" stop-opacity="0.14" />
+        <stop offset="55%" stop-color="#843140" stop-opacity="0.06" />
         <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
       </radialGradient>
     </defs>
   </svg>
 
   <!-- ============================================================
-       FONDO GLOBAL FIJO CON ACUARELA DIFUMINADA (fondo-acuarela.png)
+       FONDO GLOBAL DE ACUARELA DIFUMINADA (z-index: 0)
+       Carga fondo-acuarela.png -> fallback automático fondo-acuarela.jpg
        ============================================================ -->
   <div id="bg-watercolor-layer" aria-hidden="true">
     <img id="bg-watercolor-img" src="fondo-acuarela.png" alt="" />
   </div>
 
   <!-- ============================================================
-       1. SOBRE INICIAL 3D CON SOLAPA SOLDADA EN Y=0
+       1. PANTALLA DE ENTRADA: SOBRE 3D ULTRARREALISTA (z-index: 100)
        ============================================================ -->
   <div id="envelope-overlay" role="dialog" aria-label="Abrir invitación de boda de Carla y Diego">
     <p class="font-sans text-[10px] sm:text-xs tracking-[0.28em] uppercase text-stone mb-6 text-center">
-      Carla &amp; Diego · 10 · 09 · 2027
+      Invitación de boda · 10 · 09 · 2027
     </p>
 
-    <div id="envelope-scene" class="envelope-scene">
-      <div id="envelope-shell" class="envelope-shell">
-        <!-- Base del sobre -->
-        <div class="envelope-back"></div>
+    <div class="envelope-scene">
+      <div id="envelope-body" class="envelope-body">
+        <!-- 1. Trasera interior del sobre (Z=-8, z=1) -->
+        <div class="env-back"></div>
 
-        <!-- Tarjeta interior que sale del bolsillo en V -->
-        <div id="envelope-inner-card" class="envelope-inner-card">
-          <span class="font-script text-4xl sm:text-5xl text-burgundy leading-none">Carla &amp; Diego</span>
-          <span class="font-serif italic text-sm sm:text-base text-stone mt-1.5">10 de septiembre de 2027</span>
-          <span class="font-sans text-[9px] tracking-[0.22em] uppercase text-stone/80 mt-2">Panxón · Pazo de Cea</span>
+        <!-- 2. Solapa superior 3D (Z=+6/z=5 cerrada -> Z=-5/z=2 abierta) -->
+        <div class="env-flap">
+          <div class="env-flap-front">
+            <svg viewBox="0 0 400 160" preserveAspectRatio="none" class="w-full h-full">
+              <polyline points="18,8 200,146 382,8" fill="none" stroke="#6E2330" stroke-width="1.3" opacity="0.14" filter="url(#reverse-blur)" />
+              <polyline points="18,8 200,146 382,8" fill="none" stroke="#6E2330" stroke-width="1.25" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.65" />
+            </svg>
+          </div>
+
+          <div class="env-flap-back">
+            <svg viewBox="0 0 120 46" class="w-24 sm:w-28 h-10 overflow-visible">
+              <g fill="none" stroke="#6E2330" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 1.6" filter="url(#stitch-shadow)">
+                <path d="M 38,14 C 30,8 19,12 18,24 C 17,34 26,39 36,34" />
+                <path d="M 52,23 L 57,33 M 64,23 L 54,43" />
+                <path d="M 78,12 L 78,36 M 78,12 C 92,11 100,17 99,24 C 98,32 90,37 78,36" />
+              </g>
+            </svg>
+            <span class="font-sans text-[8px] tracking-[0.26em] uppercase text-stone/80">10 · 09 · 2027</span>
+          </div>
         </div>
 
-        <!-- Bolsillo frontal en V -->
-        <div class="envelope-pocket">
-          <svg viewBox="0 0 460 317" preserveAspectRatio="none" class="w-full h-full">
-            <polygon points="0,0 230,170 0,317" fill="#FAF8F5" stroke="#E4DED5" stroke-width="1" />
-            <polygon points="460,0 230,170 460,317" fill="#F5F2EC" stroke="#E4DED5" stroke-width="1" />
-            <polygon points="0,317 230,154 460,317" fill="#FFFFFF" stroke="#E4DED5" stroke-width="1" />
-            <line x1="20" y1="304" x2="440" y2="304" stroke="#6E2634" stroke-width="1.2" opacity="0.14" filter="url(#reverse-blur)" />
-            <line x1="20" y1="304" x2="440" y2="304" stroke="#6E2634" stroke-width="1.2" stroke-dasharray="10 28" stroke-linecap="round" opacity="0.62" />
+        <!-- 3. Tarjetón interior (Z=0/z=3 -> sale por delante de solapa y desde dentro del bolsillo) -->
+        <div id="env-card" class="env-card">
+          <span class="font-sans text-[8px] sm:text-[9px] tracking-[0.28em] uppercase text-ochre mb-1">¡Nos casamos!</span>
+          <span class="font-script text-4xl sm:text-5xl text-burgundy leading-none">Carla &amp; Diego</span>
+          <span class="font-serif italic text-sm sm:text-base text-stone mt-1.5">10 · Septiembre · 2027</span>
+          <span class="font-sans text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-stone/80 mt-2">Panxón · Pazo de Cea</span>
+        </div>
+
+        <!-- 4. Bolsillo frontal en V (Z=+4, z=4) -->
+        <div class="env-pocket">
+          <svg viewBox="0 0 400 270" preserveAspectRatio="none" class="w-full h-full">
+            <polygon points="0,0 200,144 0,270" fill="#FAF8F5" stroke="#E4DED6" stroke-width="0.9" />
+            <polygon points="400,0 200,144 400,270" fill="#F5F2EC" stroke="#E4DED6" stroke-width="0.9" />
+            <polygon points="0,270 200,130 400,270" fill="#FFFFFF" stroke="#E4DED6" stroke-width="0.9" />
+            <line x1="18" y1="258" x2="382" y2="258" stroke="#6E2330" stroke-width="1.2" opacity="0.14" filter="url(#reverse-blur)" />
+            <line x1="18" y1="258" x2="382" y2="258" stroke="#6E2330" stroke-width="1.2" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.6" />
           </svg>
         </div>
 
-        <!-- Solapa 3D SOLDADA en la bisagra superior (top:0, transform-origin: 50% 0%) -->
-        <div id="envelope-flap-wrap" class="envelope-flap-wrap">
-          <!-- Cara exterior de la solapa (triángulo hacia abajo desde y=0 exacto) -->
-          <div id="flap-front" class="flap-front">
-            <svg viewBox="0 0 460 200" preserveAspectRatio="none" class="w-full h-full drop-shadow-sm">
-              <path d="M0,0 L460,0 L238,184 Q230,192 222,184 Z" fill="#FFFFFF" stroke="#E2DCD2" stroke-width="1.2" />
-              <path d="M18,12 L230,174 L442,12" fill="none" stroke="#6E2634" stroke-width="1.3" opacity="0.14" filter="url(#reverse-blur)" />
-              <path d="M18,12 L230,174 L442,12" fill="none" stroke="#6E2634" stroke-width="1.3" stroke-dasharray="10 28" stroke-linecap="round" opacity="0.62" />
+        <!-- Sello de lacre perlado con logo.png -->
+        <button id="wax-seal-btn" class="wax-seal-btn" aria-label="Pulsar el sello de lacre para abrir la invitación">
+          <div class="relative w-full h-full wax-seal-visual flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <path d="M60,7 C75,6 90,12 99,23 C109,34 114,48 112,63 C110,79 101,94 88,103 C74,112 58,115 43,110 C27,105 15,94 9,79 C4,64 7,47 16,33 C25,19 43,8 60,7 Z" fill="url(#pearl-wax-grad)" />
+              <circle cx="60" cy="60" r="42" fill="none" stroke="#B79D72" stroke-width="1.5" opacity="0.6" />
+              <circle cx="60" cy="60" r="39.5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.72" />
+              <!-- Fallback SVG monograma C&D solo visible si logo.png falla -->
+              <g id="seal-logo-fallback" transform="translate(60, 58)" fill="none" stroke="#6E2330" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0;">
+                <path d="M -3,-19 L -3,19 M -8,-19 L 6,-19 C 18,-19 24,-11 24,0 C 24,11 18,19 6,19 L -8,19" stroke-width="3" stroke-dasharray="4 1.2" />
+                <path d="M -26,-11 C -23,-23 -7,-27 7,-21 C 18,-16 15,-7 4,-8 C -10,-9 -19,3 -17,12 C -15,20 -4,21 7,13 C 18,6 28,4 30,12 C 31,19 21,24 10,18" stroke="#EFE3CE" stroke-width="4.8" />
+                <path d="M -26,-11 C -23,-23 -7,-27 7,-21 C 18,-16 15,-7 4,-8 C -10,-9 -19,3 -17,12 C -15,20 -4,21 7,13 C 18,6 28,4 30,12 C 31,19 21,24 10,18" stroke="#6E2330" stroke-width="1.9" stroke-dasharray="3.5 1.1" />
+              </g>
             </svg>
-
-            <!-- Sello de lacre perlado en la punta con logo.png -->
-            <button id="wax-seal-btn" class="wax-seal-btn" aria-label="Toca el sello para abrir la invitación">
-              <div class="relative w-full h-full wax-seal-visual flex items-center justify-center">
-                <svg viewBox="0 0 120 120" class="w-full h-full">
-                  <path d="M60,7 C75,6 90,12 99,23 C109,34 114,48 112,63 C110,79 101,94 88,103 C74,112 58,115 43,110 C27,105 15,94 9,79 C4,64 7,47 16,33 C25,19 43,8 60,7 Z" fill="url(#pearl-wax-grad)" />
-                  <circle cx="60" cy="60" r="42" fill="none" stroke="#B79D72" stroke-width="1.6" opacity="0.6" />
-                  <circle cx="60" cy="60" r="39.5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.7" />
-                  <!-- Fallback SVG silencioso si logo.png no está presente -->
-                  <g id="seal-logo-fallback" transform="translate(60, 58)" fill="none" stroke="#5A1F2B" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M -3,-19 L -3,19 M -8,-19 L 6,-19 C 18,-19 24,-11 24,0 C 24,11 18,19 6,19 L -8,19" stroke-width="3" stroke-dasharray="4 1.2" />
-                    <path d="M -26,-11 C -23,-23 -7,-27 7,-21 C 18,-16 15,-7 4,-8 C -10,-9 -19,3 -17,12 C -15,20 -4,21 7,13 C 18,6 28,4 30,12 C 31,19 21,24 10,18" stroke="#EFE4CC" stroke-width="4.8" />
-                    <path d="M -26,-11 C -23,-23 -7,-27 7,-21 C 18,-16 15,-7 4,-8 C -10,-9 -19,3 -17,12 C -15,20 -4,21 7,13 C 18,6 28,4 30,12 C 31,19 21,24 10,18" stroke="#5A1F2B" stroke-width="1.9" stroke-dasharray="3.5 1.1" />
-                  </g>
-                </svg>
-                <img id="seal-logo-img" src="logo.png" alt="Monograma Carla y Diego"
-                  class="absolute w-[62%] h-[62%] object-contain pointer-events-none rounded-full"
-                  style="mix-blend-mode: multiply; filter: contrast(1.15) sepia(22%);" />
-              </div>
-            </button>
+            <img id="seal-logo-img" src="logo.png" alt="Logo C&amp;D"
+              class="absolute w-[62%] h-[62%] object-contain pointer-events-none"
+              style="mix-blend-mode: multiply; filter: contrast(1.12);" />
           </div>
-
-          <!-- Cara interior de la solapa: triángulo INVERTIDO HACIA ARRIBA para quedar soldado en y=0 al girar 178° -->
-          <div class="flap-back">
-            <svg viewBox="0 0 460 200" preserveAspectRatio="none" class="w-full h-full">
-              <path d="M0,200 L460,200 L238,16 Q230,8 222,16 Z" fill="#FAF7F2" stroke="#E2DCD2" stroke-width="1.2" />
-              <path d="M16,194 L444,194 L235,28 Q230,22 225,28 Z" fill="#FFFFFF" stroke="#DFD8CE" stroke-width="1.3" stroke-dasharray="6 2 3 1" />
-            </svg>
-            <!-- Iniciales bordadas "C y D" al derecho sobre el forro interior -->
-            <div class="absolute inset-0 flex flex-col items-center justify-center pt-10">
-              <svg viewBox="0 0 120 48" class="w-28 h-11 overflow-visible">
-                <g fill="none" stroke="#6E2634" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 1.6" filter="url(#stitch-shadow)">
-                  <path d="M 38,14 C 30,8 19,12 18,24 C 17,34 26,39 36,34" />
-                  <path d="M 52,23 L 57,33 M 64,23 L 54,43" />
-                  <path d="M 78,12 L 78,36 M 78,12 C 92,11 100,17 99,24 C 98,32 90,37 78,36" />
-                </g>
-              </svg>
-              <span class="font-sans text-[8px] tracking-[0.26em] uppercase text-stone/80 -mt-1">10 · 09 · 2027</span>
-            </div>
-          </div>
-        </div>
+        </button>
       </div>
     </div>
 
     <div class="mt-9 flex flex-col items-center gap-2.5">
       <button id="open-hint-btn" class="font-sans text-[11px] tracking-[0.22em] uppercase text-ink hover:text-burgundy transition-colors stitched-link">
-        Toca el sello para abrir la invitación
+        Pulsa el lacre para abrir
       </button>
-      <button id="skip-envelope-btn" class="font-sans text-[10px] tracking-[0.18em] uppercase text-stone/75 hover:text-burgundy transition-colors mt-0.5">
-        Ir directo a la web
+      <button id="skip-envelope-btn" class="font-sans text-[10px] tracking-[0.18em] uppercase text-stone/75 hover:text-burgundy transition-colors">
+        Ir directo a la invitación
       </button>
     </div>
   </div>
 
   <!-- ============================================================
-       2. MENÚ SUPERIOR FIJO COMPACTO Y CÓMODO EN MÓVIL
+       2. MENÚ SUPERIOR FIJO MOBILE-FIRST (z-index: 50)
        ============================================================ -->
-  <header id="sticky-nav" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
-    <div class="bg-white/90 backdrop-blur-md border-b border-burgundy/10 shadow-[0_4px_20px_-10px_rgba(58,53,50,0.08)]">
-      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-        <a href="#cuenta-atras" class="font-serif text-lg sm:text-xl tracking-[0.12em] text-burgundy font-medium shrink-0 pr-1" aria-label="Inicio">
-          C&amp;D
+  <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
+    <div class="bg-white/92 backdrop-blur-md border-b border-burgundy/10 shadow-[0_4px_20px_-10px_rgba(62,58,55,0.08)]">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+        <a href="#cuenta-atras" class="font-serif text-lg sm:text-2xl tracking-[0.12em] text-burgundy font-medium shrink-0" aria-label="Inicio">
+          C &amp; D
         </a>
 
         <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-1" aria-label="Navegación principal">
           <a href="#cuenta-atras" class="nav-link stitched-link is-active whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-stone hover:text-burgundy">Cuenta atrás</a>
           <a href="#itinerario" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-stone hover:text-burgundy">Itinerario</a>
-          <a href="#mapa" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-stone hover:text-burgundy">Mapa</a>
+          <a href="#como-llegar" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-stone hover:text-burgundy">Cómo llegar</a>
           <a href="#guia-bus" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-stone hover:text-burgundy">Guía &amp; Bus</a>
           <a href="#juegos" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-stone hover:text-burgundy">Juegos</a>
           <a href="#confirmar" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-burgundy font-medium">Confirmar</a>
         </nav>
 
-        <button id="nav-replay-envelope" class="shrink-0 text-[9px] sm:text-[10px] tracking-[0.16em] uppercase text-stone hover:text-burgundy border border-dashed border-burgundy/35 rounded-full px-2.5 py-1 transition-colors" title="Volver a ver la apertura del sobre">
-          Sobre
+        <button id="nav-replay-envelope" type="button" class="shrink-0 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-stone hover:text-burgundy border border-dashed border-burgundy/35 rounded-full px-2.5 py-1 transition-colors whitespace-nowrap">
+          Ver sobre
         </button>
       </div>
     </div>
   </header>
 
   <!-- ============================================================
-       CONTENEDOR PRINCIPAL DE UNA ÚNICA VISTA + HILO CONDUCTOR
+       CONTENEDOR PRINCIPAL DE UNA ÚNICA VISTA
        ============================================================ -->
-  <main id="wedding-main" class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 pt-20 pb-20">
+  <main id="wedding-main" class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16">
 
-    <!-- Capa del Hilo Conductor en Puntada Espaciada "del revés" + Aguja siempre a media pantalla -->
-    <svg id="conductor-layer" aria-hidden="true"></svg>
+    <!-- Capa del Hilo Conductor Orgánico + 6 Motivos Bordados Progresivos + Aguja Realista (z-index: 2, DETRÁS de tarjetas) -->
+    <svg id="thread-layer" aria-hidden="true"></svg>
 
     <!-- ==========================================================
-         SECCIÓN 1 [TARJETA FÍSICA 1 — LA QUE SALE DEL SOBRE]: CUENTA ATRÁS
+         SECCIÓN 1 — TARJETA FÍSICA 1 (#hero-card, z-index: 12)
          ========================================================== -->
-    <section id="cuenta-atras" data-section="cuenta-atras" class="relative z-10 pt-2 pb-12 sm:pb-16">
-      <div id="hero-card" class="luxury-card px-5 py-11 sm:px-14 sm:py-16 text-center overflow-hidden">
-        <!-- Ramitas bordadas lineales (cero bolas) en esquinas -->
-        <div id="hero-sprig-tl" class="absolute top-3 left-3 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-90"></div>
-        <div id="hero-sprig-br" class="absolute bottom-3 right-3 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-90"></div>
+    <section id="cuenta-atras" data-section="cuenta-atras" class="relative pt-2 pb-10 sm:pb-14">
+      <div id="hero-card" class="physical-card px-5 py-10 sm:px-14 sm:py-14 text-center overflow-hidden">
+        <div id="hero-sprig-tl" class="absolute top-2.5 left-2.5 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-85"></div>
+        <div id="hero-sprig-br" class="absolute bottom-2.5 right-2.5 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-85"></div>
 
         <div class="relative z-10 max-w-xl mx-auto">
-          <!-- Copas brindando bordadas sobre ligerísimo lavado acuarela -->
-          <div class="relative w-40 h-32 sm:w-48 sm:h-36 mx-auto mb-2 flex items-center justify-center">
+          <div class="relative w-40 h-28 sm:w-48 sm:h-36 mx-auto mb-2 flex items-center justify-center">
             <svg viewBox="0 0 200 140" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <ellipse cx="100" cy="70" rx="82" ry="52" fill="url(#hero-wash-gold)" filter="url(#watercolor-wash)" />
+              <ellipse cx="100" cy="70" rx="80" ry="50" fill="url(#hero-wash-gold)" filter="url(#watercolor-wash)" />
             </svg>
             <div id="hero-clinking-glasses" class="relative z-10 w-36 h-28 sm:w-44 sm:h-32"></div>
           </div>
@@ -749,92 +772,91 @@
             ¡Nos casamos!
           </p>
 
-          <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-burgundy leading-none mb-4">
+          <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-burgundy leading-none mb-3">
             Carla &amp; Diego
           </h1>
 
-          <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 px-5 py-2 border-y border-dashed border-burgundy/30 mb-4">
-            <span class="font-sans text-xs sm:text-sm tracking-[0.24em] uppercase text-ink">10</span>
+          <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 px-5 py-2 border-y border-dashed border-burgundy/30 mb-3">
+            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase text-ink">10</span>
             <span class="text-ochre text-xs">·</span>
-            <span class="font-sans text-xs sm:text-sm tracking-[0.24em] uppercase text-ink">Septiembre</span>
+            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase text-ink">Septiembre</span>
             <span class="text-ochre text-xs">·</span>
-            <span class="font-sans text-xs sm:text-sm tracking-[0.24em] uppercase text-ink">2027</span>
+            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase text-ink">2027</span>
           </div>
 
-          <div class="space-y-1 mb-8">
-            <p class="font-serif italic text-lg sm:text-xl text-ink">
-              Ceremonia · Templo Votivo del Mar, Panxón
-            </p>
-            <p class="font-serif italic text-lg sm:text-xl text-stone">
-              Celebración · Pazo de Cea, Nigrán
-            </p>
-          </div>
+          <p class="font-serif italic text-base sm:text-xl text-stone mb-8 leading-relaxed">
+            Templo Votivo del Mar (Panxón) · Pazo de Cea (Nigrán)
+          </p>
 
           <!-- Cuenta atrás en vivo -->
-          <div class="relative py-5 px-2 sm:px-6 border-y border-dashed border-ochre/45 bg-ivory/70 rounded mb-8">
+          <div class="relative py-5 px-3 sm:px-6 border-y border-dashed border-ochre/45 bg-paper/80 rounded mb-8">
             <div class="grid grid-cols-4 gap-2 sm:gap-5">
               <div>
-                <div id="cd-days" class="font-serif text-3xl sm:text-5xl text-ink font-light leading-none">--</div>
+                <div id="cd-days" class="font-serif text-3xl sm:text-5xl text-ink font-normal leading-none">--</div>
                 <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stone mt-2">Días</div>
               </div>
               <div>
-                <div id="cd-hours" class="font-serif text-3xl sm:text-5xl text-ink font-light leading-none">--</div>
+                <div id="cd-hours" class="font-serif text-3xl sm:text-5xl text-ink font-normal leading-none">--</div>
                 <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stone mt-2">Horas</div>
               </div>
               <div>
-                <div id="cd-minutes" class="font-serif text-3xl sm:text-5xl text-ink font-light leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stone mt-2">Min</div>
+                <div id="cd-minutes" class="font-serif text-3xl sm:text-5xl text-ink font-normal leading-none">--</div>
+                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stone mt-2">Minutos</div>
               </div>
               <div>
-                <div id="cd-seconds" class="font-serif text-3xl sm:text-5xl text-ink font-light leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stone mt-2">Seg</div>
+                <div id="cd-seconds" class="font-serif text-3xl sm:text-5xl text-ink font-normal leading-none">--</div>
+                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-stone mt-2">Segundos</div>
               </div>
             </div>
           </div>
 
-          <button id="download-ics-btn" class="btn-stitched">
+          <button id="download-ics-btn" type="button" class="btn-stitched">
             <svg class="w-4 h-4 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="18" rx="2" stroke-dasharray="4 2" />
               <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
-            <span>Guardar en calendario (.ics)</span>
+            <span>Añadir al calendario (.ics)</span>
           </button>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 2 [LIENZO ABIERTO]: BIENVENIDA + MINI TARJETA 1
+         SECCIÓN 2 — LIENZO ABIERTO: "NOS CASAMOS" + MINI TARJETA 1
          ========================================================== -->
-    <section class="relative z-10 py-10 sm:py-14 pl-4 sm:pl-0">
-      <div class="max-w-xl mx-auto text-center mb-10 reveal-item">
+    <section id="nosotros" class="open-section py-10 sm:py-14">
+      <div class="max-w-xl mx-auto text-center px-2 reveal-item">
         <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-ochre block mb-2">
-          Bienvenidos a nuestro gran día
+          10 de septiembre de 2027
         </span>
-        <p class="font-serif text-xl sm:text-2xl text-ink leading-relaxed">
-          Qué ilusión poder celebrar con vosotros frente al mar en Panxón y seguir brindando sin prisas en los jardines del Pazo de Cea.
+        <h2 class="font-script text-5xl sm:text-6xl text-burgundy mb-4">
+          Nos casamos
+        </h2>
+        <p class="font-serif text-xl sm:text-2xl text-ink/90 leading-relaxed">
+          Qué ilusión poder reunir por fin a toda nuestra gente frente al mar en Panxón y celebrarlo después entre los jardines del Pazo de Cea.
+        </p>
+        <p class="font-sans text-xs sm:text-sm text-stone mt-4 leading-relaxed">
+          Hemos preparado esta web con todo lo que necesitáis para organizaros: horarios, autobuses desde Vigo y Pontevedra, mapas y algún que otro juego para ir entrando en calor.
         </p>
       </div>
 
-      <!-- Mini tarjeta 1 manuscrita inclinada -->
-      <div class="flex justify-center reveal-item">
-        <div class="phrase-card phrase-tilt-left w-full max-w-sm px-8 py-8 text-center overflow-hidden">
-          <svg viewBox="0 0 80 54" class="w-16 h-12 mx-auto mb-1 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M 35,34 L 35,47 C 35,49 45,49 45,47 L 45,34 Z" />
-            <path d="M 34,34 L 46,34" />
-            <path d="M 40,34 C 38,24 32,18 26,14 M 40,34 C 41,22 44,14 48,9 M 40,34 C 46,26 54,22 59,18" stroke="#6B7D5C" />
-            <path d="M 24,14 C 22,11 26,9 28,12 C 30,14 26,17 24,14 Z M 46,8 C 46,5 50,5 50,8 C 50,11 46,11 46,8 Z M 57,17 C 58,14 62,15 61,18 C 60,21 56,19 57,17 Z" />
+      <!-- Mini Tarjeta 1 (z-index: 12, tapa el hilo al pasar detrás) -->
+      <div id="mini-note-1" class="mt-10 sm:mt-12 flex justify-center reveal-item">
+        <div class="mini-note tilt-left w-full max-w-sm px-8 py-8 text-center overflow-hidden">
+          <svg viewBox="0 0 80 50" class="w-14 h-10 mx-auto mb-1 text-burgundy" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M 35,32 L 35,45 C 35,47 45,47 45,45 L 45,32 Z" stroke-dasharray="4 2" />
+            <path d="M 40,32 C 38,22 32,16 26,12 M 40,32 C 41,20 44,13 48,8 M 40,32 C 46,24 54,20 59,16" stroke="#6D7E63" stroke-dasharray="4 2.5" />
+            <path d="M 24,12 C 22,9 26,7 28,10 C 30,12 26,15 24,12 Z M 46,7 C 46,4 50,4 50,7 C 50,10 46,10 46,7 Z" />
           </svg>
 
-          <svg viewBox="0 0 70 70" class="absolute -left-2 bottom-7 w-16 h-16 text-burgundy opacity-85 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 70 70" class="absolute -left-2 bottom-6 w-14 h-14 text-burgundy opacity-80 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <g transform="rotate(34 25 45)">
-              <path d="M 18,12 L 26,12 L 26,24 C 31,27 33,31 33,37 L 33,64 L 11,64 L 11,37 C 11,31 13,27 18,24 Z" fill="#6E2634" fill-opacity="0.1" />
-              <rect x="15" y="38" width="14" height="16" fill="#FFFFFF" stroke="#6E2634" stroke-width="1.1" />
-              <line x1="17" y1="12" x2="27" y2="12" stroke-width="2.2" />
+              <path d="M 18,12 L 26,12 L 26,24 C 31,27 33,31 33,37 L 33,64 L 11,64 L 11,37 C 11,31 13,27 18,24 Z" stroke-dasharray="5 2.5" />
+              <rect x="15" y="38" width="14" height="16" stroke="#6E2330" stroke-width="1" />
             </g>
           </svg>
 
-          <p class="font-parisienne text-3xl sm:text-[34px] text-burgundy leading-snug relative z-10 pl-4">
+          <p class="font-parisienne text-3xl sm:text-[34px] text-burgundy leading-snug relative z-10 pl-3">
             Nos mueve el amor,<br />
             nos empuja el café<br />
             y nos salva el vino
@@ -847,181 +869,161 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 3 [LIENZO ABIERTO]: ITINERARIO CON ICONOS BORDADOS
+         SECCIÓN 3 — LIENZO ABIERTO: EL ITINERARIO (5 MOMENTOS)
          ========================================================== -->
-    <section id="itinerario" data-section="itinerario" class="relative z-10 py-12 sm:py-16 pl-5 sm:pl-0">
+    <section id="itinerario" data-section="itinerario" class="open-section py-12 sm:py-16">
       <div class="text-center mb-12 reveal-item">
-        <div class="inline-flex items-center justify-center gap-3 mb-1">
-          <div id="sprig-title-itinerario" class="w-10 h-10"></div>
-          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Itinerario</h2>
-        </div>
-        <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-stone">
-          Viernes 10 de septiembre · Puntada a puntada
-        </p>
+        <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-ochre block mb-1">
+          Viernes 10 de septiembre
+        </span>
+        <h2 class="font-script text-5xl sm:text-6xl text-burgundy">El Itinerario</h2>
+        <p class="font-serif italic text-lg text-stone mt-1">Puntada a puntada, así viviremos el gran día</p>
       </div>
 
-      <div class="max-w-2xl mx-auto relative space-y-10">
-        <!-- Línea vertical interior en puntada fina -->
-        <div class="absolute left-[23px] top-4 bottom-4 w-px pointer-events-none">
-          <svg class="w-4 h-full -ml-2" preserveAspectRatio="none">
-            <line x1="8" y1="0" x2="8" y2="100%" stroke="#6E2634" stroke-width="1.3" opacity="0.14" filter="url(#reverse-blur)" />
-            <line x1="8" y1="0" x2="8" y2="100%" stroke="#6E2634" stroke-width="1.3" stroke-dasharray="9 24" stroke-linecap="round" opacity="0.58" />
-          </svg>
+      <div class="max-w-2xl mx-auto space-y-10 sm:space-y-12 px-2">
+        <!-- 18:00 -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="ceremony"></div>
+          <div class="border-b border-dashed border-burgundy/20 pb-6 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">18:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Ceremonia</h3>
+            <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
+              <strong>Templo Votivo del Mar, Panxón (Nigrán).</strong> Nos damos el «sí, quiero» junto al mar. Los autobuses de Vigo y Pontevedra os dejarán puntuales en la puerta.
+            </p>
+          </div>
         </div>
 
-        <div class="reveal-item relative pl-16">
-          <div class="itinerary-icon absolute left-0 top-0 w-12 h-12" data-icon="ceremony"></div>
-          <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">18:00 h · Ceremonia</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Templo Votivo del Mar (Panxón, Nigrán)</h3>
-          <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
-            El «sí, quiero» junto al mar en una joya arquitectónica única.
-          </p>
+        <!-- 19:30 -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="cocktail"></div>
+          <div class="border-b border-dashed border-burgundy/20 pb-6 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">19:30 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Cóctel de bienvenida</h3>
+            <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
+              <strong>Jardines del Pazo de Cea, Nigrán.</strong> Traslado en bus y primeros brindis al atardecer con música en directo y aperitivos gallegos.
+            </p>
+          </div>
         </div>
 
-        <div class="reveal-item relative pl-16">
-          <div class="itinerary-icon absolute left-0 top-0 w-12 h-12" data-icon="cocktail"></div>
-          <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">19:30 h · Cóctel de bienvenida</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Pazo de Cea (Nigrán)</h3>
-          <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
-            Traslado al pazo, música en directo y los primeros brindis en los jardines.
-          </p>
+        <!-- 21:15 -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="dinner"></div>
+          <div class="border-b border-dashed border-burgundy/20 pb-6 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">21:15 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Cena</h3>
+            <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
+              Banquete y celebración en el Pazo de Cea: buen producto, risas compartidas y alguna sorpresa.
+            </p>
+          </div>
         </div>
 
-        <div class="reveal-item relative pl-16">
-          <div class="itinerary-icon absolute left-0 top-0 w-12 h-12" data-icon="dinner"></div>
-          <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">21:15 h · Banquete</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Cena en el pazo</h3>
-          <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
-            Pasamos a la mesa para disfrutar y celebrar sin prisas.
-          </p>
+        <!-- 23:30 -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="dance"></div>
+          <div class="border-b border-dashed border-burgundy/20 pb-6 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">23:30 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Brindis y primer baile</h3>
+            <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
+              Levantamos las copas juntos y abrimos la pista para dar paso a la noche.
+            </p>
+          </div>
         </div>
 
-        <div class="reveal-item relative pl-16">
-          <div class="itinerary-icon absolute left-0 top-0 w-12 h-12" data-icon="dance"></div>
-          <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">23:30 h · Brindis y primer baile</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Apertura oficial de la pista</h3>
-          <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
-            Levantamos las copas juntos y damos paso a la noche grande.
-          </p>
-        </div>
-
-        <div class="reveal-item relative pl-16">
-          <div class="itinerary-icon absolute left-0 top-0 w-12 h-12" data-icon="party"></div>
-          <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">00:00 h · Barra libre y fiesta</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">A darlo todo</h3>
-          <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
-            Temazos, buen ambiente y pista llena hasta que el cuerpo aguante.
-          </p>
-        </div>
-
-        <div class="reveal-item relative pl-16">
-          <div class="itinerary-icon absolute left-0 top-0 w-12 h-12" data-icon="bus"></div>
-          <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">03:30 h · Recena y autobuses de vuelta</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Vuelta cómoda a Vigo y Pontevedra</h3>
-          <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
-            Reponemos fuerzas con la recena y regresamos cómodos a ambas ciudades.
-          </p>
+        <!-- 00:00 -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="party"></div>
+          <div class="flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-burgundy font-medium">00:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl text-ink mt-0.5">Barra libre y recena</h3>
+            <p class="text-xs sm:text-sm text-stone mt-1 leading-relaxed">
+              Temazos de ayer y hoy, recena de madrugada y fiesta hasta que el cuerpo (o el último bus) aguante.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 4 [POSTAL ILUSTRADA EN TARJETA]: MAPA EN ACUARELA
+         SECCIÓN 4 — TARJETA POSTAL ILUSTRADA (.postal-card, z-index: 12)
          ========================================================== -->
-    <section id="mapa" data-section="mapa" class="relative z-10 py-12 sm:py-16">
-      <div class="text-center mb-10 reveal-item">
-        <div class="inline-flex items-center justify-center gap-3 mb-1">
-          <div id="sprig-title-mapa" class="w-10 h-10"></div>
-          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Mapa del Recorrido</h2>
+    <section id="como-llegar" data-section="como-llegar" class="relative py-12 sm:py-16">
+      <div id="postal-card" class="physical-card postal-card p-6 sm:p-11 reveal-item">
+        <div class="text-center mb-6">
+          <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-ochre block mb-1">
+            De Panxón a Nigrán
+          </span>
+          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Cómo llegar</h2>
         </div>
-        <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-stone">
-          Vigo &amp; Pontevedra → Panxón → Pazo de Cea
-        </p>
-      </div>
 
-      <div class="luxury-card p-5 sm:p-10 reveal-item">
+        <!-- Ilustración en acuarela SVG: Templo Votivo del Mar (Panxón) -> ruta bordada -> Pazo de Cea (Nigrán) -->
         <div class="w-full max-w-2xl mx-auto mb-7">
-          <!-- Mapa en Acuarela SVG + Rutas Bordadas -->
-          <svg viewBox="0 0 640 300" class="w-full h-auto overflow-visible" role="img" aria-label="Mapa ilustrado en acuarela desde Pontevedra y Vigo hacia el Templo Votivo del Mar en Panxón y Pazo de Cea en Nigrán">
-            <!-- Lavados suaves de acuarela: ría/mar + vegetación -->
-            <ellipse cx="115" cy="180" rx="95" ry="65" fill="#9EB08E" opacity="0.14" filter="url(#watercolor-wash)" />
-            <ellipse cx="325" cy="160" rx="110" ry="70" fill="#B8CDD8" opacity="0.18" filter="url(#watercolor-wash)" />
-            <ellipse cx="525" cy="155" rx="105" ry="82" fill="#9EB08E" opacity="0.16" filter="url(#watercolor-wash)" />
+          <svg viewBox="0 0 640 280" class="w-full h-auto overflow-visible" role="img" aria-label="Mapa ilustrado en acuarela desde el Templo Votivo del Mar en Panxón hasta el Pazo de Cea en Nigrán">
+            <!-- Lavados suaves de acuarela: mar en Panxón (izquierda) y jardines del pazo (derecha) -->
+            <ellipse cx="145" cy="195" rx="125" ry="52" fill="#8BA8B5" opacity="0.16" filter="url(#watercolor-wash)" />
+            <ellipse cx="485" cy="145" rx="135" ry="88" fill="#6D7E63" opacity="0.15" filter="url(#watercolor-wash)" />
+            <ellipse cx="315" cy="150" rx="95" ry="48" fill="#C69B3C" opacity="0.09" filter="url(#watercolor-wash)" />
 
-            <!-- Ruta bordada desde Pontevedra (arriba izq) hacia Panxón -->
-            <path d="M 78,56 C 145,62 182,115 245,134 C 272,142 292,142 315,138"
-              fill="none" stroke="#6E2634" stroke-width="1.6" stroke-dasharray="7 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
-
-            <!-- Ruta bordada desde Vigo (abajo izq) hacia Panxón -->
-            <path d="M 78,224 C 142,216 185,182 245,156 C 272,145 292,142 315,138"
-              fill="none" stroke="#6E2634" stroke-width="1.6" stroke-dasharray="7 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
-
-            <!-- Ruta bordada desde Templo Votivo del Mar (Panxón) hacia Pazo de Cea -->
-            <path d="M 358,138 C 402,132 426,154 468,144"
-              fill="none" stroke="#C89D46" stroke-width="1.9" stroke-dasharray="8 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
-
-            <!-- Nodos de salida: Pontevedra y Vigo -->
-            <g>
-              <path d="M 74,56 L 82,56 M 78,52 L 78,60" stroke="#6E2634" stroke-width="1.8" stroke-linecap="round" />
-              <text x="78" y="36" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#3A3532">Pontevedra</text>
-              <text x="78" y="76" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="#5A534E">SALIDA BUS</text>
-            </g>
-
-            <g>
-              <path d="M 74,224 L 82,224 M 78,220 L 78,228" stroke="#6E2634" stroke-width="1.8" stroke-linecap="round" />
-              <text x="78" y="250" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#3A3532">Vigo</text>
-              <text x="78" y="264" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="#5A534E">SALIDA BUS</text>
-            </g>
-
-            <!-- Ilustración acuarela: Templo Votivo del Mar (Panxón) -->
-            <g transform="translate(274, 58)">
+            <!-- Ilustración izquierda: Templo Votivo del Mar (Panxón) -->
+            <g transform="translate(36, 36)">
+              <!-- Silueta de piedra del templo junto al mar -->
               <g filter="url(#watercolor-wash)">
-                <!-- Silueta de piedra del Templo Votivo del Mar -->
-                <rect x="26" y="48" width="66" height="44" fill="#EDE7DC" stroke="#8C8072" stroke-width="1" />
-                <polygon points="44,48 59,16 74,48" fill="#D9CFC1" stroke="#8C8072" stroke-width="1" />
-                <path d="M 52,92 L 52,70 C 52,64 66,64 66,70 L 66,92 Z" fill="#6E2634" opacity="0.6" />
-                <!-- Ola suave de acuarela indicando el mar de Panxón -->
-                <path d="M 10,100 Q 35,93 60,100 T 110,100" fill="none" stroke="#7FA1B5" stroke-width="2.2" opacity="0.7" />
+                <rect x="44" y="88" width="88" height="62" fill="#EFEAE1" stroke="#8C8378" stroke-width="1" />
+                <polygon points="38,90 88,58 138,90" fill="#B59B82" opacity="0.72" />
+                <!-- Torre campanario característica -->
+                <rect x="74" y="28" width="28" height="44" fill="#E9E3D8" stroke="#8C8378" stroke-width="1" />
+                <polygon points="71,30 88,12 105,30" fill="#9E846C" opacity="0.78" />
+                <!-- Arco gótico/marino -->
+                <path d="M 79,150 L 79,122 C 79,113 97,113 97,122 L 97,150 Z" fill="#6E2330" opacity="0.62" />
+                <circle cx="88" cy="98" r="7" fill="#FFFFFF" stroke="#8C8378" stroke-width="0.9" />
               </g>
-              <text x="59" y="122" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="19" fill="#6E2634">Templo Votivo</text>
-              <text x="59" y="138" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" letter-spacing="1.2" fill="#5A534E">18:00 H · PANXÓN</text>
+              <!-- Olas suaves en puntada bordada -->
+              <path d="M 18,164 Q 36,156 54,164 T 90,164 T 126,164 T 162,164" fill="none" stroke="#6D7E63" stroke-width="1.3" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.75" />
+              <text x="88" y="190" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#6E2330">Templo Votivo del Mar</text>
+              <text x="88" y="206" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="#736C66">PANXÓN · 18:00 H</text>
             </g>
 
-            <!-- Ilustración acuarela: Pazo de Cea (Nigrán) -->
-            <g transform="translate(454, 48)">
-              <!-- Cipreses -->
-              <path d="M 24,116 C 14,94 14,62 24,24 C 34,62 34,94 26,116 Z" fill="#6B7D5C" opacity="0.65" filter="url(#watercolor-wash)" />
-              <path d="M 146,116 C 136,94 136,62 146,24 C 156,62 156,94 148,116 Z" fill="#6B7D5C" opacity="0.65" filter="url(#watercolor-wash)" />
-              <!-- Pazo -->
+            <!-- Camino en puntada bordada uniendo Panxón con Pazo de Cea -->
+            <path d="M 188,150 C 242,135 248,92 312,92 C 372,92 374,132 426,142"
+              fill="none" stroke="#6E2330" stroke-width="1.8" stroke-dasharray="8 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
+            <g transform="translate(310, 74)">
+              <rect x="-46" y="-11" width="92" height="21" rx="2" fill="#FFFFFF" stroke="#6E2330" stroke-width="0.85" opacity="0.94" />
+              <text x="0" y="3" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="13" fill="#6E2330">10 min en bus</text>
+            </g>
+
+            <!-- Ilustración derecha: Pazo de Cea (Nigrán) -->
+            <g transform="translate(400, 26)">
+              <!-- Cipreses en acuarela -->
+              <path d="M 28,176 C 16,144 18,98 30,44 C 42,98 42,144 34,176 Z" fill="#6D7E63" opacity="0.64" filter="url(#watercolor-wash)" />
+              <path d="M 176,176 C 164,144 166,98 178,46 C 190,98 190,144 182,176 Z" fill="#6D7E63" opacity="0.64" filter="url(#watercolor-wash)" />
+              <!-- Edificio del Pazo -->
               <g filter="url(#watercolor-wash)">
-                <rect x="42" y="64" width="86" height="52" fill="#F2ECE2" stroke="#9C8F7E" stroke-width="1" />
-                <polygon points="36,66 85,42 134,66" fill="#A66B56" opacity="0.72" />
-                <path d="M 77,116 L 77,94 C 77,88 93,88 93,94 L 93,116 Z" fill="#6E2634" opacity="0.65" />
-                <rect x="52" y="75" width="12" height="15" fill="#FFFFFF" stroke="#8C7E6D" stroke-width="0.9" />
-                <rect x="106" y="75" width="12" height="15" fill="#FFFFFF" stroke="#8C7E6D" stroke-width="0.9" />
+                <rect x="52" y="96" width="102" height="62" fill="#F2ECE2" stroke="#9C8F7E" stroke-width="1" />
+                <polygon points="46,98 103,72 160,98" fill="#A66B56" opacity="0.72" />
+                <path d="M 94,158 L 94,132 C 94,125 112,125 112,132 L 112,158 Z" fill="#6E2330" opacity="0.65" />
+                <rect x="64" y="108" width="14" height="17" fill="#FFFFFF" stroke="#8C7E6D" stroke-width="0.9" />
+                <rect x="128" y="108" width="14" height="17" fill="#FFFFFF" stroke="#8C7E6D" stroke-width="0.9" />
               </g>
-              <text x="85" y="140" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#6E2634">Pazo de Cea</text>
-              <text x="85" y="156" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8" letter-spacing="1.2" fill="#5A534E">19:30 H · NIGRÁN</text>
+              <ellipse cx="70" cy="160" rx="16" ry="6" fill="#843140" opacity="0.4" filter="url(#watercolor-wash)" />
+              <ellipse cx="136" cy="160" rx="16" ry="6" fill="#843140" opacity="0.4" filter="url(#watercolor-wash)" />
+
+              <text x="103" y="200" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="#6E2330">Pazo de Cea</text>
+              <text x="103" y="216" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="#736C66">NIGRÁN · 19:30 H</text>
             </g>
           </svg>
         </div>
 
-        <!-- Direcciones completas + 2 botones directos a Google Maps -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-dashed border-burgundy/20">
-          <div class="text-center">
-            <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-ochre block mb-1">Ceremonia · 18:00 h</span>
-            <h3 class="font-serif text-2xl text-ink">Templo Votivo del Mar</h3>
-            <p class="text-xs text-stone mt-1 mb-4">Rúa de Jesús Espinosa, 36340 Panxón, Nigrán (Pontevedra)</p>
-            <a href="https://maps.google.com/?q=Templo+Votivo+del+Mar+Panxon+Nigran" target="_blank" rel="noopener noreferrer" class="btn-stitched w-full sm:w-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center max-w-2xl mx-auto">
+          <div class="p-4 rounded bg-paper/75 border border-dashed border-burgundy/20">
+            <h3 class="font-serif text-xl text-ink">Templo Votivo del Mar</h3>
+            <p class="text-xs text-stone mt-1 mb-4">Rúa Gaiteiro, Panxón · 36340 Nigrán, Pontevedra</p>
+            <a href="https://maps.google.com/?q=Templo+Votivo+del+Mar+Panxon+Nigran" target="_blank" rel="noopener noreferrer" class="btn-stitched w-full">
               Abrir en Google Maps
             </a>
           </div>
-
-          <div class="text-center">
-            <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-ochre block mb-1">Celebración · 19:30 h</span>
-            <h3 class="font-serif text-2xl text-ink">Pazo de Cea</h3>
-            <p class="text-xs text-stone mt-1 mb-4">Camiño de Cea, 1, 36350 Nigrán (Pontevedra)</p>
-            <a href="https://maps.google.com/?q=Pazo+de+Cea+Nigran" target="_blank" rel="noopener noreferrer" class="btn-burgundy w-full sm:w-auto">
+          <div class="p-4 rounded bg-paper/75 border border-dashed border-burgundy/20">
+            <h3 class="font-serif text-xl text-ink">Pazo de Cea</h3>
+            <p class="text-xs text-stone mt-1 mb-4">Camiño de Cea, 1 · 36350 Nigrán, Pontevedra</p>
+            <a href="https://maps.google.com/?q=Pazo+de+Cea+Nigran" target="_blank" rel="noopener noreferrer" class="btn-burgundy w-full !py-2.5 !text-[11px]">
               Abrir en Google Maps
             </a>
           </div>
@@ -1030,52 +1032,53 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 5 [LIENZO ABIERTO]: GUÍA PRÁCTICA EN 3 COLUMNAS + MINI TARJETA 2
+         SECCIÓN 5 — LIENZO ABIERTO: GUÍA PRÁCTICA & AUTOBUSES + MINI TARJETA 2
          ========================================================== -->
-    <section id="guia-bus" data-section="guia-bus" class="relative z-10 py-12 sm:py-16 pl-5 sm:pl-0">
-      <div class="text-center mb-12 reveal-item">
-        <div class="inline-flex items-center justify-center gap-3 mb-1">
-          <div id="sprig-title-guia" class="w-10 h-10"></div>
-          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Guía Práctica &amp; Bus</h2>
+    <section id="guia-bus" data-section="guia-bus" class="open-section py-12 sm:py-16">
+      <div class="text-center mb-10 reveal-item">
+        <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-ochre block mb-1">
+          Todo pensado para disfrutar
+        </span>
+        <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Guía Práctica &amp; Bus</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 reveal-item">
+        <!-- Bloque 1: Autobuses -->
+        <div class="md:pr-7 md:border-r md:border-dashed md:border-burgundy/25 pb-7 md:pb-0 border-b md:border-b-0 border-dashed border-burgundy/25">
+          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-burgundy font-medium block mb-2">Autobuses</span>
+          <h3 class="font-serif text-2xl text-ink mb-2">Desde Vigo y Pontevedra</h3>
+          <p class="text-xs sm:text-sm text-stone leading-relaxed">
+            Habrá servicio de ida desde <strong>Vigo</strong> (Plaza de España, Plaza América y Urzáiz/Vialia) y desde <strong>Pontevedra</strong> (Plaza de Galicia / Estación) directos a la ceremonia en Panxón, traslado posterior al Pazo de Cea y regresos escalonados de madrugada.
+          </p>
         </div>
-        <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-stone">
-          Todo lo que necesitas saber para disfrutar sin preocuparte
-        </p>
+
+        <!-- Bloque 2: El tiempo -->
+        <div class="md:px-7 md:border-r md:border-dashed md:border-burgundy/25 pb-7 md:pb-0 border-b md:border-b-0 border-dashed border-burgundy/25">
+          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-burgundy font-medium block mb-2">Clima &amp; Calzado</span>
+          <h3 class="font-serif text-2xl text-ink mb-2">Septiembre en Nigrán</h3>
+          <p class="text-xs sm:text-sm text-stone leading-relaxed">
+            Septiembre en las Rías Baixas suele regalar tardes suaves y noches frescas cerca del mar. Recomendamos traer una <strong>chaqueta ligera o chal</strong> y <strong>calzado cómodo o tacón ancho</strong> para el jardín del pazo.
+          </p>
+        </div>
+
+        <!-- Bloque 3: Alojamiento -->
+        <div class="md:pl-7">
+          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-burgundy font-medium block mb-2">Descanso</span>
+          <h3 class="font-serif text-2xl text-ink mb-2">Alojamiento</h3>
+          <p class="text-xs sm:text-sm text-stone leading-relaxed">
+            Si venís de fuera, encontraréis opciones muy cómodas a pocos minutos en <strong>Panxón</strong>, <strong>Playa América</strong>, <strong>Baiona</strong> y <strong>Vigo centro</strong> (con parada directa de nuestros autobuses).
+          </p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-7 mb-12">
-        <article class="reveal-item pb-7 md:pb-0 border-b md:border-b-0 md:border-r border-dashed border-burgundy/25 md:pr-6">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-ochre font-medium block mb-2">01 · Autobuses</span>
-          <h3 class="font-serif text-2xl text-ink mb-3">Desde Vigo y Pontevedra</h3>
-          <p class="text-xs sm:text-sm text-stone leading-relaxed">
-            Habrá servicio de ida desde <strong>Pontevedra</strong> y desde <strong>Vigo</strong> directos a la ceremonia en el Templo Votivo del Mar (Panxón), traslado posterior al Pazo de Cea y autobuses de vuelta a ambas ciudades al finalizar la fiesta. Confirmaremos horarios y paradas exactas con vuestras respuestas.
-          </p>
-        </article>
-
-        <article class="reveal-item pb-7 md:pb-0 border-b md:border-b-0 md:border-r border-dashed border-burgundy/25 md:pr-6">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-ochre font-medium block mb-2">02 · Vestimenta y clima</span>
-          <h3 class="font-serif text-2xl text-ink mb-3">Elegante y cómodo</h3>
-          <p class="text-xs sm:text-sm text-stone leading-relaxed">
-            En septiembre en las Rías Baixas refresca al caer la noche y los jardines del Pazo combinan piedra y césped: recomendamos <strong>tacón ancho o cuña</strong> y algo de abrigo ligero para disfrutar del cóctel y la noche sin frío.
-          </p>
-        </article>
-
-        <article class="reveal-item">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-ochre font-medium block mb-2">03 · Alojamiento</span>
-          <h3 class="font-serif text-2xl text-ink mb-3">Rías Baixas</h3>
-          <p class="text-xs sm:text-sm text-stone leading-relaxed">
-            Panxón, Praia América, Nigrán y Vigo quedan a pocos minutos. Si venís de fuera, os aconsejamos reservar con antelación para aprovechar y disfrutar del fin de semana en las Rías Baixas.
-          </p>
-        </article>
-      </div>
-
-      <!-- Mini tarjeta 2 manuscrita inclinada -->
-      <div class="flex justify-center reveal-item">
-        <div class="phrase-card phrase-tilt-right w-full max-w-sm px-8 py-8 text-center">
+      <!-- Mini Tarjeta 2 (z-index: 12) -->
+      <div id="mini-note-2" class="mt-12 flex justify-center reveal-item">
+        <div class="mini-note tilt-right w-full max-w-sm px-8 py-8 text-center">
           <div id="phrase-2-icon" class="w-16 h-10 mx-auto mb-2"></div>
           <p class="font-parisienne text-3xl sm:text-[32px] text-burgundy leading-snug">
-            Si dudas entre tacón o bailar hasta el último autobús,<br />
-            elige siempre bailar
+            Prohibido quedarse sentado<br />
+            cuando suene un temazo<br />
+            de los 2000
           </p>
           <p class="font-serif italic text-xs tracking-[0.2em] text-burgundy/75 mt-4">
             C + D · 10.09.27
@@ -1085,122 +1088,108 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 6 [JUEGOS INTERCALADOS]: TEST ABIERTO + RASCA EN TARJETA
+         SECCIÓN 6 — INTERCALADO DE JUEGOS ("ZONA FIESTERA")
          ========================================================== -->
-    <section id="juegos" data-section="juegos" class="relative z-10 py-12 sm:py-16 space-y-16">
+    <section id="juegos" data-section="juegos" class="relative py-12 sm:py-16 space-y-14">
 
-      <!-- 6A. TEST FIESTERO [LIENZO ABIERTO] -->
-      <div class="pl-5 sm:pl-0">
-        <div class="text-center mb-10 reveal-item">
-          <div class="inline-flex items-center justify-center gap-3 mb-1">
-            <div id="sprig-title-test" class="w-10 h-10"></div>
-            <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Test Fiestero</h2>
-          </div>
-          <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-stone">
-            ¿Qué invitado serás en la barra libre?
-          </p>
+      <!-- 6A — LIENZO ABIERTO: TEST FIESTERO -->
+      <div class="open-section max-w-2xl mx-auto">
+        <div class="text-center mb-8 reveal-item">
+          <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-ochre block mb-1">
+            Zona Fiestera
+          </span>
+          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Test de la Barra Libre</h2>
+          <p class="font-serif italic text-lg text-stone mt-1">¿Qué invitado serás cuando empiece la música?</p>
         </div>
 
-        <div class="max-w-2xl mx-auto reveal-item">
-          <div id="quiz-container">
-            <div class="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-stone mb-2.5">
+        <div class="reveal-item px-1">
+          <div id="quiz-container" class="bg-white/70 backdrop-blur-[2px] border-y border-dashed border-burgundy/25 py-7 px-4 sm:px-8 rounded">
+            <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-stone mb-2.5">
               <span id="quiz-step-label">Pregunta 1 de 5</span>
               <span id="quiz-progress-pct">20%</span>
             </div>
-            <div class="w-full h-1 bg-burgundy/10 rounded-full overflow-hidden mb-7">
+            <div class="w-full h-1 bg-burgundy/10 rounded-full overflow-hidden mb-6">
               <div id="quiz-progress-bar" class="h-full bg-burgundy transition-all duration-300" style="width: 20%;"></div>
             </div>
 
-            <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl text-ink mb-6 leading-snug"></h3>
+            <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl text-ink mb-5 leading-snug"></h3>
             <div id="quiz-options" class="space-y-3"></div>
           </div>
 
-          <!-- Resultado en MESERO DOBLADO 3D -->
+          <!-- Resultado en Mesero Doblado 3D (z-index: 12) -->
           <div id="quiz-result" class="hidden text-center">
             <p class="font-sans text-[10px] tracking-[0.24em] uppercase text-stone mb-2">
               Tu mesero oficial de la barra libre
             </p>
-
             <div class="placecard-scene">
-              <div class="placecard-tent">
-                <div id="placecard-embroidery" class="w-24 h-12 mx-auto mb-1"></div>
-                <span class="font-sans text-[9px] tracking-[0.24em] uppercase text-ochre block mb-1">
-                  Perfil Fiestero
-                </span>
+              <div class="folded-placecard">
+                <div id="placecard-embroidery" class="w-24 h-11 mx-auto mb-1"></div>
+                <span class="font-sans text-[9px] tracking-[0.24em] uppercase text-ochre block mb-1">Perfil Fiestero</span>
                 <h3 id="result-title" class="font-script text-4xl sm:text-5xl text-burgundy leading-tight mb-3"></h3>
                 <p id="result-desc" class="text-xs sm:text-sm text-stone leading-relaxed mb-4"></p>
                 <div class="border-t border-dashed border-burgundy/30 pt-3 mt-3">
-                  <span class="font-sans text-[9px] tracking-[0.22em] uppercase text-burgundy block mb-1">Misión oficial de la noche</span>
+                  <span class="font-sans text-[9px] tracking-[0.22em] uppercase text-burgundy block mb-1">Misión secreta de la noche</span>
                   <p id="result-mission" class="font-serif italic text-lg text-ink"></p>
                 </div>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-              <button id="quiz-retry-btn" class="btn-stitched">Repetir test</button>
-              <button id="quiz-whatsapp-btn" class="btn-burgundy">Compartir por WhatsApp</button>
+              <button id="quiz-retry-btn" type="button" class="btn-stitched">Repetir test</button>
+              <button id="quiz-whatsapp-btn" type="button" class="btn-burgundy">Compartir por WhatsApp</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 6B. VALE RASCA Y GANA [TARJETA FÍSICA] -->
-      <div>
-        <div class="text-center mb-8 reveal-item">
-          <div class="inline-flex items-center justify-center gap-3 mb-1">
-            <div id="sprig-title-rasca" class="w-10 h-10"></div>
-            <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Vale Rasca y Gana</h2>
+      <!-- 6B — TARJETA FÍSICA (.scratch-card, z-index: 12): VALE RASCA Y GANA -->
+      <div id="scratch-card" class="physical-card scratch-card p-6 sm:p-10 text-center max-w-xl mx-auto reveal-item">
+        <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-ochre block mb-1">
+          Misión secreta · Rasca con el dedo
+        </span>
+        <h3 class="font-script text-5xl text-burgundy mb-6">Vale Rasca y Gana</h3>
+
+        <div class="relative max-w-sm mx-auto rounded overflow-hidden border border-dashed border-ochre shadow-md select-none" style="height: 200px;">
+          <div class="absolute inset-0 bg-white flex flex-col items-center justify-center p-5 text-center">
+            <span id="scratch-badge" class="font-sans text-[9px] tracking-[0.24em] uppercase text-ochre mb-1">Vale Secreto</span>
+            <h4 id="scratch-title" class="font-script text-4xl text-burgundy leading-tight mb-1.5"></h4>
+            <p id="scratch-desc" class="text-xs text-stone leading-relaxed"></p>
           </div>
-          <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-stone">
-            Rasca con el dedo o ratón para descubrir tu misión
-          </p>
+          <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full"></canvas>
         </div>
 
-        <div class="luxury-card p-6 sm:p-10 text-center reveal-item">
-          <div class="relative max-w-sm mx-auto rounded overflow-hidden border border-dashed border-ochre shadow-md select-none" style="height: 205px;">
-            <div class="absolute inset-0 bg-white flex flex-col items-center justify-center p-5 text-center">
-              <span id="scratch-badge" class="font-sans text-[9px] tracking-[0.24em] uppercase text-ochre mb-1">Vale Secreto</span>
-              <h3 id="scratch-title" class="font-script text-4xl text-burgundy leading-tight mb-1.5"></h3>
-              <p id="scratch-desc" class="text-xs text-stone leading-relaxed"></p>
-            </div>
-            <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full"></canvas>
-          </div>
+        <p id="scratch-status" class="font-sans text-[11px] text-stone mt-4 tracking-wide">
+          Desliza sobre la lámina dorada para descubrir tu misión...
+        </p>
 
-          <p id="scratch-status" class="font-sans text-[11px] text-stone mt-4 tracking-wide">
-            Desliza sobre la lámina de pan de oro para rascar...
-          </p>
-
-          <button id="scratch-reset-btn" class="btn-stitched mt-4">
-            Probar otro vale
-          </button>
-        </div>
+        <button id="scratch-reset-btn" type="button" class="btn-stitched mt-4">
+          Probar otro vale
+        </button>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 7 [TARJETA CLÁSICA DE RESPUESTA]: CONFIRMACIÓN Y AUTOBUSES
+         SECCIÓN 7 — TARJETÓN CLÁSICO DE RESPUESTA (.rsvp-card, z-index: 12)
          ========================================================== -->
-    <section id="confirmar" data-section="confirmar" class="relative z-10 py-12 sm:py-16">
-      <div class="text-center mb-10 reveal-item">
-        <div class="inline-flex items-center justify-center gap-3 mb-1">
-          <div id="sprig-title-rsvp" class="w-10 h-10"></div>
-          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Confirmación</h2>
+    <section id="confirmar" data-section="confirmar" class="relative py-12 sm:py-16">
+      <div id="rsvp-card" class="physical-card rsvp-card p-6 sm:p-12 reveal-item">
+        <div class="text-center mb-8">
+          <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-ochre block mb-1">
+            Antes del 15 de julio de 2027
+          </span>
+          <h2 class="font-script text-5xl sm:text-6xl text-burgundy">Confirmación &amp; Bus</h2>
+          <p class="font-serif italic text-lg text-stone mt-1">Cuéntanos si vienes y cómo te organizas</p>
         </div>
-        <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-stone">
-          Asistencia y autobuses · Antes del 15 de julio de 2027
-        </p>
-      </div>
 
-      <div class="luxury-card p-6 sm:p-12 reveal-item">
-        <form id="rsvp-form" class="space-y-6">
+        <form id="rsvp-form" class="space-y-5 max-w-xl mx-auto">
           <div>
-            <label for="rsvp-name" class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">Nombre y apellidos *</label>
+            <label for="rsvp-name" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Nombre y apellidos *</label>
             <input id="rsvp-name" name="nombre" type="text" required placeholder="Ej. Laura García Pérez"
-              class="rsvp-input w-full px-4 py-3 rounded-sm bg-ivory/80 border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy focus:bg-white transition-colors" />
+              class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white transition-colors" />
           </div>
 
           <div>
-            <span class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">¿Nos acompañas? *</span>
+            <span class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">¿Asistirás? *</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="cursor-pointer">
                 <input type="radio" name="asiste" value="Sí" checked class="peer sr-only" />
@@ -1211,18 +1200,18 @@
               <label class="cursor-pointer">
                 <input type="radio" name="asiste" value="No" class="peer sr-only" />
                 <div class="py-3 px-4 rounded-sm border border-dashed border-stone/40 text-center text-xs tracking-wider uppercase text-stone peer-checked:border-burgundy peer-checked:bg-burgundy/5 peer-checked:text-burgundy peer-checked:font-medium transition-all">
-                  No podré asistir
+                  Con pena, no puedo ir
                 </div>
               </label>
             </div>
           </div>
 
-          <div id="rsvp-extra-fields" class="space-y-6">
+          <div id="rsvp-extra-fields" class="space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="rsvp-guests" class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">Acompañantes</label>
-                <select id="rsvp-guests" name="numAcompanantes"
-                  class="rsvp-input w-full px-4 py-3 rounded-sm bg-ivory/80 border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy focus:bg-white">
+                <label for="rsvp-guests" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Acompañantes</label>
+                <select id="rsvp-guests" name="acompanantes"
+                  class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white">
                   <option value="0">Solo yo (0 acompañantes)</option>
                   <option value="1">1 acompañante</option>
                   <option value="2">2 acompañantes</option>
@@ -1230,52 +1219,41 @@
                   <option value="4">4 acompañantes</option>
                 </select>
               </div>
-              <div id="rsvp-guest-names-wrap" class="hidden">
-                <label for="rsvp-guest-names" class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">Nombres de acompañantes</label>
-                <input id="rsvp-guest-names" name="nombresAcompanantes" type="text" placeholder="Ej. Marcos y Sofía"
-                  class="rsvp-input w-full px-4 py-3 rounded-sm bg-ivory/80 border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy focus:bg-white" />
+              <div>
+                <label for="rsvp-bus" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Uso de autobús</label>
+                <select id="rsvp-bus" name="autobus"
+                  class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white">
+                  <option value="No">No necesito autobús</option>
+                  <option value="Vigo">Sí, desde Vigo</option>
+                  <option value="Pontevedra">Sí, desde Pontevedra</option>
+                </select>
               </div>
             </div>
 
-            <div>
-              <label for="rsvp-bus-city" class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">Servicio de autobús</label>
-              <select id="rsvp-bus-city" name="autobusCiudad"
-                class="rsvp-input w-full px-4 py-3 rounded-sm bg-ivory/80 border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy focus:bg-white">
-                <option value="No necesito autobús">No necesito autobús (voy por mi cuenta)</option>
-                <option value="Vigo">Sí, desde Vigo</option>
-                <option value="Pontevedra">Sí, desde Pontevedra</option>
+            <!-- Desplegable dinámico de parada según ciudad -->
+            <div id="rsvp-stop-wrap" class="hidden">
+              <label for="rsvp-bus-stop" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Parada preferida</label>
+              <select id="rsvp-bus-stop" name="paradaBus"
+                class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white">
               </select>
             </div>
 
-            <!-- Bloque dinámico al elegir Vigo o Pontevedra -->
-            <div id="rsvp-bus-details" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-ivory/75 rounded border border-dashed border-burgundy/25">
-              <div>
-                <label for="rsvp-bus-route" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-2">Trayecto deseado</label>
-                <select id="rsvp-bus-route" name="trayectoBus"
-                  class="rsvp-input w-full px-3 py-2.5 rounded-sm bg-white border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy">
-                  <option value="Ida a ceremonia + traslado al Pazo + vuelta">Ida a ceremonia + traslado al Pazo + vuelta</option>
-                  <option value="Solo traslado y vuelta">Solo traslado al Pazo y vuelta</option>
-                  <option value="Solo vuelta">Solo vuelta al finalizar la fiesta</option>
-                </select>
-              </div>
-              <div>
-                <label for="rsvp-bus-stop" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-2">Zona de recogida preferida</label>
-                <select id="rsvp-bus-stop" name="zonaRecogida"
-                  class="rsvp-input w-full px-3 py-2.5 rounded-sm bg-white border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy">
-                </select>
-              </div>
-            </div>
-
             <div>
-              <label for="rsvp-allergies" class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">Alergias o intolerancias alimentarias</label>
+              <label for="rsvp-allergies" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Alergias o intolerancias</label>
               <input id="rsvp-allergies" name="alergias" type="text" placeholder="Vegetariano, vegano, celíaco, frutos secos, ninguna..."
-                class="rsvp-input w-full px-4 py-3 rounded-sm bg-ivory/80 border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy focus:bg-white" />
+                class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white" />
             </div>
 
             <div>
-              <label for="rsvp-song" class="block text-[10px] tracking-[0.22em] uppercase text-stone mb-2">Canción que no puede faltar en la fiesta</label>
-              <input id="rsvp-song" name="cancionDJ" type="text" placeholder="Ese temazo con el que no podrás quedarte sentado/a"
-                class="rsvp-input w-full px-4 py-3 rounded-sm bg-ivory/80 border-b border-burgundy/25 text-ink focus:outline-none focus:border-burgundy focus:bg-white" />
+              <label for="rsvp-song" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Canción imprescindible para la pista</label>
+              <input id="rsvp-song" name="cancion" type="text" placeholder="Ese temazo con el que no podrás quedarte sentado/a"
+                class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white" />
+            </div>
+
+            <div>
+              <label for="rsvp-message" class="block text-[10px] tracking-[0.2em] uppercase text-stone mb-1.5">Mensaje para los novios</label>
+              <textarea id="rsvp-message" name="mensaje" rows="2" placeholder="¡Contadnos lo que queráis!"
+                class="w-full px-4 py-3 rounded-sm bg-paper border-b border-burgundy/25 text-sm text-ink focus:outline-none focus:border-burgundy focus:bg-white resize-none"></textarea>
             </div>
           </div>
 
@@ -1286,58 +1264,58 @@
           </div>
         </form>
 
-        <!-- Confirmación elegante -->
+        <!-- Confirmación bonita -->
         <div id="rsvp-success" class="hidden text-center py-6">
-          <div id="rsvp-success-embroidery" class="w-28 h-14 mx-auto mb-3"></div>
+          <div id="rsvp-success-embroidery" class="w-28 h-12 mx-auto mb-3"></div>
           <h3 class="font-script text-5xl text-burgundy mb-2">¡Confirmación recibida!</h3>
           <p id="rsvp-success-msg" class="text-sm text-stone max-w-md mx-auto leading-relaxed mb-6"></p>
-          <button id="rsvp-edit-btn" class="btn-stitched">Editar respuesta</button>
+          <button id="rsvp-edit-btn" type="button" class="btn-stitched">Editar respuesta</button>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 8 [CIERRE ABIERTO]: MINI TARJETA 3 + IBAN + FIRMA
+         SECCIÓN 8 — CIERRE ABIERTO (FOOTER)
          ========================================================== -->
-    <footer class="relative z-10 pt-10 pb-6 text-center pl-4 sm:pl-0">
-      <!-- Mini tarjeta 3 -->
-      <div class="flex justify-center mb-10 reveal-item">
-        <div class="phrase-card phrase-tilt-left w-full max-w-sm px-8 py-7 text-center">
-          <div id="phrase-3-icon" class="w-16 h-10 mx-auto mb-1"></div>
-          <p class="font-parisienne text-3xl sm:text-[32px] text-burgundy leading-snug">
-            El mejor regalo es compartir este día con vosotros
-          </p>
-        </div>
-      </div>
+    <footer id="footer-end" class="open-section pt-12 pb-16 px-4 text-center">
+      <div class="max-w-lg mx-auto">
+        <div id="footer-monogram" class="w-28 h-16 mx-auto mb-3"></div>
 
-      <!-- Desplegable discreto de Detalle / Número de cuenta -->
-      <div class="max-w-md mx-auto mb-10">
-        <button id="iban-toggle-btn" class="stitched-link text-[11px] tracking-[0.2em] uppercase text-stone hover:text-burgundy">
-          Detalle / Número de cuenta
-        </button>
-        <div id="iban-panel" class="hidden mt-5 bg-white/90 backdrop-blur-sm border border-burgundy/15 rounded p-6 text-center shadow-sm">
-          <p class="font-serif italic text-base text-stone mb-3">
-            Si deseáis tener un detalle con nosotros para nuestra luna de miel:
-          </p>
-          <div id="iban-text" class="bg-ivory border border-dashed border-burgundy/35 rounded-sm py-2.5 px-3 font-sans text-xs tracking-[0.14em] text-ink select-all mb-4">
-            ES12 2100 0418 4502 0005 1332
-          </div>
-          <button id="copy-iban-btn" class="btn-stitched !py-2 !px-4 !text-[10px]">
-            Copiar IBAN
+        <p class="font-serif italic text-xl sm:text-2xl text-ink leading-relaxed mb-7">
+          «Gracias por formar parte de nuestra historia. ¡Qué ganas de celebrar con todos vosotros!»
+        </p>
+
+        <!-- Desplegable discreto para IBAN -->
+        <div class="mb-8">
+          <button id="iban-toggle-btn" type="button" class="stitched-link text-[11px] tracking-[0.2em] uppercase text-stone hover:text-burgundy">
+            Detalle de boda / Número de cuenta
           </button>
+          <div id="iban-panel" class="hidden mt-5 physical-card p-6 text-center max-w-md mx-auto">
+            <p class="font-serif italic text-base text-stone mb-3">
+              Vuestra compañía es el mejor regalo, pero si deseáis tener un detalle con nosotros para nuestra luna de miel:
+            </p>
+            <div id="iban-text" class="bg-paper border border-dashed border-burgundy/35 rounded-sm py-2.5 px-3 font-sans text-xs tracking-[0.14em] text-ink select-all mb-4">
+              ES12 2100 0418 4502 0005 1332
+            </div>
+            <button id="copy-iban-btn" type="button" class="btn-stitched !py-2 !px-4 !text-[10px]">
+              Copiar IBAN
+            </button>
+          </div>
         </div>
-      </div>
 
-      <div id="footer-embroidery" class="w-28 h-12 mx-auto mb-3"></div>
-      <p class="font-script text-5xl text-burgundy leading-none">Carla &amp; Diego</p>
-      <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-stone mt-2">
-        10.09.2027 · Panxón &amp; Pazo de Cea
-      </p>
+        <p class="font-script text-5xl text-burgundy leading-none">Carla &amp; Diego</p>
+        <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-stone mt-2">
+          10 · 09 · 2027 · Panxón &amp; Pazo de Cea
+        </p>
+        <p class="font-serif italic text-sm text-stone/80 mt-4">
+          Hecho con mucho cariño para nuestra gente
+        </p>
+      </div>
     </footer>
   </main>
 
   <!-- Toast de notificaciones -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-white text-xs tracking-wider shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300"></div>
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] px-5 py-2.5 rounded-full bg-ink text-white text-xs tracking-wider shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300"></div>
 
   <!-- ============================================================
        LÓGICA JAVASCRIPT
@@ -1346,11 +1324,17 @@
     /* ============================================================
        CONFIGURACIÓN DE GOOGLE SHEETS (RSVP)
        Pega aquí la URL de tu Google Apps Script publicado como Web App.
-       Mientras esté vacía, guarda la confirmación en localStorage (modo pruebas).
+       Mientras esté vacía, guarda la confirmación en localStorage.
        ============================================================ */
     const GOOGLE_SCRIPT_URL = '';
 
     const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    }
 
     function showToast(msg) {
       const box = document.getElementById('toast-box');
@@ -1364,185 +1348,161 @@
       }, 2800);
     }
 
-    function createSvgEl(tag, attrs = {}) {
-      const el = document.createElementNS(SVG_NS, tag);
-      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-      return el;
-    }
-
     /* ============================================================
-       1. IMÁGENES SIN BOTONES DE SUBIDA (FALLBACKS SILENCIOSOS)
+       1. IMÁGENES SIN CARGA MANUAL: logo.png & fondo-acuarela.png/.jpg
        ============================================================ */
-    function setupSilentImages() {
-      // 1) Fondo acuarela global: fondo-acuarela.png -> fallback silencioso a fondo-acuarela.jpg
+    function setupStaticImages() {
+      // Fondo global de acuarela: intenta .png y cae automáticamente a .jpg
       const bgImg = document.getElementById('bg-watercolor-img');
       bgImg.addEventListener('error', () => {
         if (!bgImg.dataset.triedJpg) {
-          bgImg.dataset.triedJpg = 'true';
+          bgImg.dataset.triedJpg = '1';
           bgImg.src = 'fondo-acuarela.jpg';
         } else {
           bgImg.style.opacity = '0';
         }
       });
 
-      // 2) Logo en el lacre: logo.png -> fallback silencioso al monograma SVG
+      // Logo en el lacre: logo.png con fallback SVG elegante
       const sealImg = document.getElementById('seal-logo-img');
       const sealFallback = document.getElementById('seal-logo-fallback');
-      const showSealFallback = () => {
-        sealImg.classList.add('hidden');
+      const activateFallback = () => {
+        sealImg.style.display = 'none';
         sealFallback.style.opacity = '1';
       };
-      sealImg.addEventListener('error', showSealFallback);
-      sealImg.addEventListener('load', () => {
-        if (sealImg.naturalWidth > 0) {
-          sealImg.classList.remove('hidden');
-          sealFallback.style.opacity = '0';
-        }
-      });
-      if (sealImg.complete && sealImg.naturalWidth === 0) showSealFallback();
+      sealImg.addEventListener('error', activateFallback);
+      if (sealImg.complete && sealImg.naturalWidth === 0) activateFallback();
     }
 
     /* ============================================================
-       2. BORDADOS 100% LINEALES (CERO BOLAS / CERO CÍRCULOS RELLENOS)
+       2. BORDADOS 100 % LINEALES (CERO BOLAS / CERO CÍRCULOS RELLENOS)
        ============================================================ */
-    function createLazyDaisyFlower(cx, cy, size, color = '#6E2634', petals = 5) {
+    function createLazyDaisyFlower(cx, cy, size, color = '#6E2330', petals = 5) {
       const g = createSvgEl('g', {
         transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`,
-        fill: 'none',
-        stroke: color,
-        'stroke-linecap': 'round',
-        'stroke-linejoin': 'round',
+        fill: 'none', stroke: color, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
         filter: 'url(#stitch-shadow)'
       });
 
       for (let i = 0; i < petals; i++) {
-        const angle = (360 / petals) * i + (i % 2 === 0 ? 5 : -4);
-        const pGroup = createSvgEl('g', { transform: `rotate(${angle.toFixed(1)})` });
-        pGroup.appendChild(createSvgEl('path', {
-          d: `M 0,0 C ${(-size * 0.42).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.34).toFixed(1)},${(-size * 0.95).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.34).toFixed(1)},${(-size * 0.95).toFixed(1)} ${(size * 0.42).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`,
+        const angle = (360 / petals) * i + (i % 2 === 0 ? 4 : -4);
+        const p = createSvgEl('g', { transform: `rotate(${angle.toFixed(1)})` });
+        p.appendChild(createSvgEl('path', {
+          d: `M 0,0 C ${(-size * 0.4).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.32).toFixed(1)},${(-size * 0.95).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.32).toFixed(1)},${(-size * 0.95).toFixed(1)} ${(size * 0.4).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`,
           'stroke-width': '1.2'
         }));
-        pGroup.appendChild(createSvgEl('line', {
-          x1: '0', y1: (-size * 0.92).toFixed(1), x2: '0', y2: (-size * 1.18).toFixed(1), 'stroke-width': '1.15'
+        p.appendChild(createSvgEl('line', {
+          x1: '0', y1: (-size * 0.9).toFixed(1), x2: '0', y2: (-size * 1.15).toFixed(1), 'stroke-width': '1.1'
         }));
-        g.appendChild(pGroup);
+        g.appendChild(p);
       }
-
-      // Centro en cruz de puntada diminuta
-      g.appendChild(createSvgEl('line', { x1: '-1.5', y1: '-1.5', x2: '1.5', y2: '1.5', stroke: '#C89D46', 'stroke-width': '1.1' }));
-      g.appendChild(createSvgEl('line', { x1: '1.5', y1: '-1.5', x2: '-1.5', y2: '1.5', stroke: '#C89D46', 'stroke-width': '1.1' }));
+      g.appendChild(createSvgEl('line', { x1: '-1.5', y1: '-1.5', x2: '1.5', y2: '1.5', stroke: '#C69B3C', 'stroke-width': '1.1' }));
+      g.appendChild(createSvgEl('line', { x1: '1.5', y1: '-1.5', x2: '-1.5', y2: '1.5', stroke: '#C69B3C', 'stroke-width': '1.1' }));
       return g;
     }
 
-    function createStitchedLeaf(x, y, angle, size = 9, color = '#6B7D5C') {
+    function createStitchedLeaf(x, y, angle, size = 9, color = '#6D7E63') {
       const g = createSvgEl('g', {
         transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angle})`,
         fill: 'none', stroke: color, 'stroke-width': '1.2', 'stroke-linecap': 'round'
       });
       g.appendChild(createSvgEl('path', {
-        d: `M 0,0 C ${(-size * 0.36).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} ${(size * 0.36).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`
+        d: `M 0,0 C ${(-size * 0.35).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} ${(size * 0.35).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`
       }));
-      g.appendChild(createSvgEl('line', { x1: '0', y1: (-size * 0.85).toFixed(1), x2: '0', y2: (-size * 1.15).toFixed(1) }));
       return g;
     }
 
-    function createWildflowerSprig(variant = 'mini') {
+    function createWildflowerSprig(variant = 'corner') {
       const svg = createSvgEl('svg', {
-        viewBox: variant === 'corner' ? '0 0 150 150' : (variant === 'wide' ? '0 0 140 60' : '0 0 56 56'),
+        viewBox: variant === 'corner' ? '0 0 150 150' : '0 0 140 56',
         class: 'w-full h-full overflow-visible'
       });
 
       if (variant === 'corner') {
-        ['M 10,8 C 32,42 36,84 22,132', 'M 26,38 C 60,48 92,46 126,28', 'M 32,74 C 64,84 90,100 112,126'].forEach(d => {
+        ['M 10,8 C 32,42 36,84 22,132', 'M 26,38 C 60,48 92,46 126,28'].forEach(d => {
           svg.appendChild(createSvgEl('path', {
-            d, fill: 'none', stroke: '#6B7D5C', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
+            d, fill: 'none', stroke: '#6D7E63', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
           }));
         });
-        svg.appendChild(createStitchedLeaf(36, 42, 48, 10, '#6B7D5C'));
-        svg.appendChild(createStitchedLeaf(58, 46, 122, 9, '#6B7D5C'));
-        svg.appendChild(createStitchedLeaf(28, 92, -45, 10, '#6B7D5C'));
-        svg.appendChild(createLazyDaisyFlower(126, 28, 8.2, '#6E2634', 5));
-        svg.appendChild(createLazyDaisyFlower(92, 42, 6.6, '#C89D46', 5));
-        svg.appendChild(createLazyDaisyFlower(112, 126, 7.5, '#7D2E3D', 5));
-      } else if (variant === 'wide') {
-        svg.appendChild(createSvgEl('path', {
-          d: 'M 14,40 C 46,28 92,28 126,20',
-          fill: 'none', stroke: '#6B7D5C', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
-        }));
-        svg.appendChild(createStitchedLeaf(42, 32, -30, 9, '#6B7D5C'));
-        svg.appendChild(createStitchedLeaf(60, 31, 145, 8.5, '#6B7D5C'));
-        svg.appendChild(createStitchedLeaf(88, 26, -26, 9, '#6B7D5C'));
-        svg.appendChild(createLazyDaisyFlower(70, 22, 7.2, '#6E2634', 5));
-        svg.appendChild(createLazyDaisyFlower(126, 20, 6.2, '#C89D46', 5));
+        svg.appendChild(createStitchedLeaf(36, 42, 48, 10, '#6D7E63'));
+        svg.appendChild(createStitchedLeaf(28, 92, -45, 10, '#6D7E63'));
+        svg.appendChild(createLazyDaisyFlower(126, 28, 8, '#6E2330', 5));
+        svg.appendChild(createLazyDaisyFlower(92, 42, 6.2, '#C69B3C', 5));
       } else {
         svg.appendChild(createSvgEl('path', {
-          d: 'M 10,46 C 20,34 32,24 44,12',
-          fill: 'none', stroke: '#6B7D5C', 'stroke-width': '1.25', 'stroke-dasharray': '6 3.5', 'stroke-linecap': 'round'
+          d: 'M 14,38 C 46,26 92,26 126,18',
+          fill: 'none', stroke: '#6D7E63', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
         }));
-        svg.appendChild(createStitchedLeaf(22, 34, -20, 8, '#6B7D5C'));
-        svg.appendChild(createStitchedLeaf(31, 26, 118, 8, '#6B7D5C'));
-        svg.appendChild(createLazyDaisyFlower(44, 12, 6.8, '#6E2634', 5));
+        svg.appendChild(createStitchedLeaf(42, 30, -30, 9, '#6D7E63'));
+        svg.appendChild(createStitchedLeaf(88, 24, -26, 9, '#6D7E63'));
+        svg.appendChild(createLazyDaisyFlower(70, 20, 7, '#6E2330', 5));
+        svg.appendChild(createLazyDaisyFlower(126, 18, 5.8, '#C69B3C', 5));
       }
       return svg;
     }
 
     function createClinkingGlassesEmbroidery() {
       const svg = createSvgEl('svg', { viewBox: '0 0 200 140', class: 'w-full h-full overflow-visible' });
-      const glassStyle = { fill: 'none', stroke: '#6B7D5C', 'stroke-width': '1.55', 'stroke-linecap': 'round', 'stroke-dasharray': '6 3.5', filter: 'url(#stitch-shadow)' };
+      const glassStyle = { fill: 'none', stroke: '#6D7E63', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-dasharray': '6 3.5', filter: 'url(#stitch-shadow)' };
 
       const leftG = createSvgEl('g', glassStyle);
       leftG.appendChild(createSvgEl('path', { d: 'M 54,48 L 88,58 C 84,82 72,92 60,88 C 48,84 46,68 54,48 Z' }));
       leftG.appendChild(createSvgEl('path', { d: 'M 60,88 L 48,122 M 36,118 C 44,124 54,126 60,124' }));
-      leftG.appendChild(createSvgEl('path', { d: 'M 53,66 C 63,69 73,71 83,70', stroke: '#C89D46', 'stroke-dasharray': '4 3' }));
+      leftG.appendChild(createSvgEl('path', { d: 'M 53,66 C 63,69 73,71 83,70', stroke: '#C69B3C', 'stroke-dasharray': '4 3' }));
       svg.appendChild(leftG);
 
       const rightG = createSvgEl('g', glassStyle);
       rightG.appendChild(createSvgEl('path', { d: 'M 110,58 L 144,48 C 152,68 150,84 138,88 C 126,92 114,82 110,58 Z' }));
       rightG.appendChild(createSvgEl('path', { d: 'M 138,88 L 150,122 M 138,124 C 146,126 156,124 164,118' }));
-      rightG.appendChild(createSvgEl('path', { d: 'M 115,70 C 125,71 135,69 145,66', stroke: '#C89D46', 'stroke-dasharray': '4 3' }));
+      rightG.appendChild(createSvgEl('path', { d: 'M 115,70 C 125,71 135,69 145,66', stroke: '#C69B3C', 'stroke-dasharray': '4 3' }));
       svg.appendChild(rightG);
 
       ['M 99,36 L 99,22', 'M 86,40 L 76,28', 'M 112,40 L 122,28'].forEach(d => {
-        svg.appendChild(createSvgEl('path', { d, fill: 'none', stroke: '#C89D46', 'stroke-width': '1.25', 'stroke-dasharray': '4 3', 'stroke-linecap': 'round' }));
+        svg.appendChild(createSvgEl('path', { d, fill: 'none', stroke: '#C69B3C', 'stroke-width': '1.2', 'stroke-dasharray': '4 3', 'stroke-linecap': 'round' }));
       });
-      svg.appendChild(createLazyDaisyFlower(99, 18, 7.2, '#6E2634', 5));
-      svg.appendChild(createLazyDaisyFlower(72, 26, 5.8, '#C89D46', 5));
-      svg.appendChild(createLazyDaisyFlower(126, 26, 5.8, '#C89D46', 5));
+      svg.appendChild(createLazyDaisyFlower(99, 18, 7, '#6E2330', 5));
+      svg.appendChild(createLazyDaisyFlower(72, 26, 5.5, '#C69B3C', 5));
+      svg.appendChild(createLazyDaisyFlower(126, 26, 5.5, '#C69B3C', 5));
       return svg;
     }
 
     function createItineraryIcon(type) {
       const svg = createSvgEl('svg', { viewBox: '0 0 48 48', class: 'w-full h-full overflow-visible' });
-      const common = { fill: 'none', stroke: '#6E2634', 'stroke-width': '1.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '5 3' };
+      const common = { fill: 'none', stroke: '#6E2330', 'stroke-width': '1.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '5 3' };
 
       if (type === 'ceremony') {
-        svg.appendChild(createSvgEl('path', { d: 'M 13,36 L 13,22 L 24,12 L 35,22 L 35,36 Z', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 24,7 L 24,13 M 21,10 L 27,10', ...common, stroke: '#C89D46', 'stroke-dasharray': 'none' }));
-        svg.appendChild(createSvgEl('path', { d: 'M 21,36 L 21,28 C 21,25 27,25 27,28 L 27,36', ...common, stroke: '#6B7D5C' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 18,30 A 9,9 0 1,1 26,18 A 9,9 0 1,1 18,30', ...common }));
+        svg.appendChild(createSvgEl('path', { d: 'M 28,30 A 9,9 0 1,1 36,18 A 9,9 0 1,1 28,30', ...common, stroke: '#C69B3C' }));
       } else if (type === 'cocktail') {
         svg.appendChild(createSvgEl('path', { d: 'M 14,13 L 34,13 L 24,25 Z M 24,25 L 24,37 M 18,37 L 30,37', ...common }));
-        svg.appendChild(createLazyDaisyFlower(33, 13, 4.4, '#C89D46', 4));
+        svg.appendChild(createLazyDaisyFlower(33, 13, 4.2, '#C69B3C', 4));
       } else if (type === 'dinner') {
         svg.appendChild(createSvgEl('path', { d: 'M 16,12 L 16,36 M 13,12 L 13,20 M 19,12 L 19,20', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 32,12 L 32,36 M 32,12 C 36,15 36,21 32,24', ...common, stroke: '#6B7D5C' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 32,12 L 32,36 M 32,12 C 36,15 36,21 32,24', ...common, stroke: '#6D7E63' }));
       } else if (type === 'dance') {
         svg.appendChild(createSvgEl('path', { d: 'M 24,13 C 20,9 12,11 12,18 C 12,25 24,34 24,34 C 24,34 36,25 36,18 C 36,11 28,9 24,13 Z', ...common }));
-        svg.appendChild(createLazyDaisyFlower(24, 21, 4.2, '#C89D46', 4));
-      } else if (type === 'party') {
-        svg.appendChild(createSvgEl('path', { d: 'M 18,33 L 18,16 L 34,13 L 34,30', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 14,33 L 20,33 M 30,30 L 36,30', ...common, stroke: '#C89D46', 'stroke-width': '2' }));
+        svg.appendChild(createLazyDaisyFlower(24, 21, 4, '#C69B3C', 4));
       } else {
-        svg.appendChild(createSvgEl('path', { d: 'M 11,16 L 37,16 L 37,31 L 11,31 Z M 11,23 L 37,23 M 16,31 L 16,35 M 32,31 L 32,35', ...common, stroke: '#6B7D5C' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 18,33 L 18,16 L 34,13 L 34,30', ...common }));
+        svg.appendChild(createSvgEl('path', { d: 'M 14,33 L 20,33 M 30,30 L 36,30', ...common, stroke: '#C69B3C', 'stroke-width': '2' }));
       }
       return svg;
     }
 
-    function mountAllEmbroideries() {
+    function createFooterMonogram() {
+      const svg = createSvgEl('svg', { viewBox: '0 0 120 64', class: 'w-full h-full overflow-visible' });
+      svg.appendChild(createSvgEl('path', {
+        d: 'M 38,16 C 28,10 16,16 15,30 C 14,44 26,50 38,44 M 54,28 L 60,40 M 66,28 L 56,52 M 82,14 L 82,46 M 82,14 C 98,13 106,20 105,30 C 104,40 96,47 82,46',
+        fill: 'none', stroke: '#6E2330', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-dasharray': '5 2.5', filter: 'url(#stitch-shadow)'
+      }));
+      return svg;
+    }
+
+    function mountStaticEmbroideries() {
       const mount = (id, node) => {
         const el = document.getElementById(id);
         if (el) { el.innerHTML = ''; el.appendChild(node); }
       };
-
       mount('hero-clinking-glasses', createClinkingGlassesEmbroidery());
       mount('hero-sprig-tl', createWildflowerSprig('corner'));
       const heroBr = createWildflowerSprig('corner');
@@ -1550,13 +1510,9 @@
       mount('hero-sprig-br', heroBr);
 
       mount('phrase-2-icon', createClinkingGlassesEmbroidery());
-      mount('phrase-3-icon', createWildflowerSprig('wide'));
       mount('placecard-embroidery', createWildflowerSprig('wide'));
       mount('rsvp-success-embroidery', createWildflowerSprig('wide'));
-      mount('footer-embroidery', createWildflowerSprig('wide'));
-
-      ['sprig-title-itinerario', 'sprig-title-mapa', 'sprig-title-guia', 'sprig-title-test', 'sprig-title-rasca', 'sprig-title-rsvp']
-        .forEach(id => mount(id, createWildflowerSprig('mini')));
+      mount('footer-monogram', createFooterMonogram());
 
       document.querySelectorAll('.itinerary-icon').forEach(el => {
         el.innerHTML = '';
@@ -1565,10 +1521,10 @@
     }
 
     /* ============================================================
-       3. APERTURA DE SOBRE 3D EN 5 FASES (SOLAPA SOLDADA)
+       3. APERTURA DE SOBRE 3D ULTRARREALISTA (4 FASES SIN ATRAVESAR)
        ============================================================ */
     function spawnGoldSparks(x, y) {
-      const colors = ['#C89D46', '#E5C687', '#7D2E3D', '#FAF4E4'];
+      const colors = ['#C69B3C', '#E6C987', '#843140', '#FAF4E4'];
       for (let i = 0; i < 18; i++) {
         const s = document.createElement('span');
         s.className = 'gold-spark';
@@ -1576,8 +1532,8 @@
         const dist = 38 + Math.random() * 76;
         s.style.left = `${x}px`;
         s.style.top = `${y}px`;
-        s.style.width = `${3 + Math.random() * 3.5}px`;
-        s.style.height = `${3 + Math.random() * 3.5}px`;
+        s.style.width = `${3 + Math.random() * 4}px`;
+        s.style.height = `${3 + Math.random() * 4}px`;
         s.style.background = colors[i % colors.length];
         s.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
         s.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
@@ -1590,187 +1546,282 @@
 
     function finishEnvelopeTransition() {
       const overlay = document.getElementById('envelope-overlay');
-      const nav = document.getElementById('sticky-nav');
+      const nav = document.getElementById('top-nav');
       overlay.classList.add('is-hidden');
       document.body.classList.remove('envelope-locked');
       nav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
       nav.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-      buildConductorThread();
-      updateConductorOnScroll();
+      buildOrganicThreadPath();
+      updateThreadAndNeedle();
     }
 
-    function openEnvelopeCinematic() {
+    function openEnvelopeRealistic() {
       if (envelopeOpening) return;
       envelopeOpening = true;
 
       const sealBtn = document.getElementById('wax-seal-btn');
-      const flapWrap = document.getElementById('envelope-flap-wrap');
-      const innerCard = document.getElementById('envelope-inner-card');
-      const shell = document.getElementById('envelope-shell');
-      const heroCard = document.getElementById('hero-card');
+      const envBody = document.getElementById('envelope-body');
+      const envCard = document.getElementById('env-card');
 
-      // Fase 1: Pulsación táctil en el lacre + destellos
-      sealBtn.classList.add('is-pressed');
-      const sealRect = sealBtn.getBoundingClientRect();
-      spawnGoldSparks(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2);
+      // Fase 1: Despegue del lacre perlado
+      const rect = sealBtn.getBoundingClientRect();
+      spawnGoldSparks(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      sealBtn.classList.add('is-peeled');
 
-      // Fase 2: La solapa gira suavemente de 0° a 178° en 720ms (al cruzar 90° en 360ms pasa detrás)
+      // Fase 2: Solapa 3D gira 0->180deg cambiando de Z=+6/z=5 a Z=-5/z=2 al cruzar 90deg
       setTimeout(() => {
-        sealBtn.classList.remove('is-pressed');
-        flapWrap.classList.add('is-open');
-      }, 140);
+        envBody.classList.add('phase-flap');
+      }, 240);
 
+      // Fase 3: Tarjeta sale hacia arriba (-106%) 100% POR DELANTE de la solapa y desde dentro del bolsillo
       setTimeout(() => {
-        flapWrap.classList.add('is-behind');
-      }, 500); // 140ms + 360ms (exactamente al cruzar 90°)
+        envBody.classList.add('phase-extract');
+      }, 1050);
 
-      // Fase 3: La tarjeta interior se desliza hacia arriba saliendo del bolsillo en V
+      // Fase 4: Una vez librado el bolsillo, pasa a primer plano (z=20, Z=+36px) y hace zoom continuo hacia #hero-card
       setTimeout(() => {
-        innerCard.classList.add('phase-slide-out');
-      }, 860);
+        const cardRect = envCard.getBoundingClientRect();
+        const heroEl = document.getElementById('hero-card');
+        const heroRect = heroEl ? heroEl.getBoundingClientRect() : null;
 
-      // Fase 4: La tarjeta pasa al frente y hace zoom hacia #hero-card mientras el sobre retrocede
-      setTimeout(() => {
-        innerCard.classList.add('phase-front');
-        const cardRect = innerCard.getBoundingClientRect();
-        const heroRect = heroCard.getBoundingClientRect();
-        const dx = (heroRect.left + heroRect.width / 2) - (cardRect.left + cardRect.width / 2);
-        const dy = (heroRect.top + Math.min(heroRect.height, window.innerHeight * 0.72) / 2) - (cardRect.top + cardRect.height / 2);
-        const scale = Math.min(1.65, Math.max(1.15, heroRect.width / Math.max(1, cardRect.width)));
+        envBody.classList.add('phase-zoom');
 
-        innerCard.style.transform = `translate3d(${dx.toFixed(1)}px, calc(-68% + ${dy.toFixed(1)}px), 0) scale(${scale.toFixed(3)})`;
-        innerCard.style.opacity = '0';
-        shell.classList.add('is-receding');
-      }, 1520);
+        if (heroRect && cardRect.width > 0) {
+          const dx = (heroRect.left + heroRect.width / 2) - (cardRect.left + cardRect.width / 2);
+          const dy = (heroRect.top + Math.min(heroRect.height * 0.45, 220)) - (cardRect.top + cardRect.height / 2);
+          const scale = Math.min(1.55, Math.max(1.12, heroRect.width / cardRect.width));
+          envCard.style.transform = `translate3d(${dx.toFixed(1)}px, calc(-106% + ${dy.toFixed(1)}px), 36px) scale(${scale.toFixed(3)})`;
+        } else {
+          envCard.style.transform = 'translate3d(0px, -60%, 36px) scale(1.22)';
+        }
+      }, 1980);
 
-      // Fase 5: Revela la web interactiva
+      // Cierre suave del overlay mostrando la web lista
       setTimeout(() => {
         finishEnvelopeTransition();
-      }, 2220);
+      }, 2720);
     }
 
-    function resetEnvelopeReplay() {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+    function replayEnvelope() {
+      window.scrollTo({ top: 0, behavior: 'instant' });
       envelopeOpening = false;
-      const sealBtn = document.getElementById('wax-seal-btn');
-      const flapWrap = document.getElementById('envelope-flap-wrap');
-      const innerCard = document.getElementById('envelope-inner-card');
-      const shell = document.getElementById('envelope-shell');
       const overlay = document.getElementById('envelope-overlay');
-      const nav = document.getElementById('sticky-nav');
+      const nav = document.getElementById('top-nav');
+      const sealBtn = document.getElementById('wax-seal-btn');
+      const envBody = document.getElementById('envelope-body');
+      const envCard = document.getElementById('env-card');
 
       nav.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
       nav.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
 
-      shell.classList.remove('is-receding');
-      innerCard.classList.remove('phase-slide-out', 'phase-front');
-      innerCard.style.transform = '';
-      innerCard.style.opacity = '';
-      flapWrap.classList.remove('is-open', 'is-behind');
-      sealBtn.classList.remove('is-pressed');
-
+      envCard.style.transform = '';
+      envBody.classList.remove('phase-flap', 'phase-extract', 'phase-zoom');
+      sealBtn.classList.remove('is-peeled');
       overlay.classList.remove('is-hidden');
       document.body.classList.add('envelope-locked');
     }
 
     /* ============================================================
-       4. HILO CONDUCTOR + AGUJA SIEMPRE A MEDIA PANTALLA (BÚSQUEDA BINARIA)
+       4. HILO ORGÁNICO + 6 MOTIVOS BORDADOS EN DIRECTO + AGUJA A 50vh
        ============================================================ */
-    let conductorState = {
+    let threadState = {
       pathEl: null,
       reversePath: null,
       maskPath: null,
       needleGroup: null,
       totalLength: 0,
       pinholes: [],
-      bloomNodes: []
+      motifs: []
     };
 
     function createRealisticNeedleGroup() {
       const g = createSvgEl('g', { filter: 'url(#needle-drop-shadow)' });
       g.innerHTML = `
-        <path d="M -42,4 C -33,-7 -24,9 -15,1 C -11,-1 -8,0 -5.5,0" fill="none" stroke="#6E2634" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
-        <path d="M -38,6 C -29,13 -19,-4 -12,1" fill="none" stroke="#7D2E3D" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
-        <path d="M -11,-1.45 C -9,-2.35 -4,-2.35 -1.5,-1.65 L 26,-0.45 L 33,0 L 26,0.45 L -1.5,1.65 C -4,2.35 -9,2.35 -11,1.45 C -12.6,0.8 -12.6,-0.8 -11,-1.45 Z"
-          fill="url(#steel-cylinder)" stroke="#4B5563" stroke-width="0.34" />
-        <line x1="-8" y1="-0.85" x2="27" y2="-0.2" stroke="#FFFFFF" stroke-width="0.68" opacity="0.94" stroke-linecap="round" />
+        <path d="M -40,4 C -31,-7 -22,8 -14,1 C -10,-1 -8,0 -5.5,0" fill="none" stroke="#6E2330" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
+        <path d="M -36,6 C -27,12 -18,-4 -11,1" fill="none" stroke="#843140" stroke-width="0.9" stroke-linecap="round" opacity="0.65" />
+        <path d="M -11,-1.4 C -9,-2.3 -4,-2.3 -1.5,-1.6 L 26,-0.45 L 33,0 L 26,0.45 L -1.5,1.6 C -4,2.3 -9,2.3 -11,1.4 C -12.6,0.8 -12.6,-0.8 -11,-1.4 Z"
+          fill="url(#steel-cylinder)" stroke="#4B5563" stroke-width="0.32" />
+        <line x1="-8" y1="-0.85" x2="27" y2="-0.2" stroke="#FFFFFF" stroke-width="0.65" opacity="0.92" stroke-linecap="round" />
         <ellipse cx="-6.2" cy="0" rx="3.1" ry="0.72" fill="#FCFBF9" stroke="#4B5563" stroke-width="0.45" />
-        <path d="M -8.2,0.1 C -6.8,-0.5 -5.4,0.4 -4.1,-0.1" fill="none" stroke="#6E2634" stroke-width="1.05" stroke-linecap="round" />
-        <path d="M 30,0 L 35.5,0 M 32.8,-2.6 L 32.8,2.6" stroke="#FFFFFF" stroke-width="0.75" stroke-linecap="round" opacity="0.9" />
+        <path d="M -8.2,0.1 C -6.8,-0.5 -5.4,0.4 -4.1,-0.1" fill="none" stroke="#6E2330" stroke-width="1.05" stroke-linecap="round" />
+        <path d="M 30,0 L 35.5,0 M 32.8,-2.5 L 32.8,2.5" stroke="#FFFFFF" stroke-width="0.75" stroke-linecap="round" opacity="0.9" />
       `;
       return g;
     }
 
-    function buildConductorThread() {
+    // 6 motivos 100% lineales que se van bordando en directo conforme pasa la aguja
+    function createProgressiveMotif(type, x, y, side = 1) {
+      const g = createSvgEl('g', {
+        transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)})`,
+        fill: 'none',
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        filter: 'url(#stitch-shadow)'
+      });
+
+      const paths = [];
+      const addP = (d, stroke, sw = 1.35) => {
+        const p = createSvgEl('path', { d, stroke, 'stroke-width': sw });
+        g.appendChild(p);
+        paths.push(p);
+      };
+
+      const s = side;
+      if (type === 'sprig') {
+        // 1. Ramita silvestre bordada (Nosotros)
+        addP(`M 0,18 C ${8 * s},6 ${16 * s},-6 ${22 * s},-20`, '#6D7E63', 1.35);
+        addP(`M ${6 * s},8 C ${14 * s},10 ${18 * s},4 ${12 * s},0 C ${8 * s},-2 ${6 * s},4 ${6 * s},8`, '#6D7E63', 1.2);
+        addP(`M ${14 * s},-6 C ${6 * s},-10 ${8 * s},-18 ${14 * s},-14`, '#6D7E63', 1.2);
+        addP(`M ${22 * s},-20 C ${18 * s},-26 ${26 * s},-28 ${24 * s},-20 C ${30 * s},-22 ${30 * s},-14 ${22 * s},-20`, '#6E2330', 1.25);
+      } else if (type === 'heart') {
+        // 2. Pequeño corazón bordado en puntada lineal
+        addP('M 0,10 C -14,-1 -14,-14 -4,-14 C 0,-14 0,-9 0,-9 C 0,-9 0,-14 4,-14 C 14,-14 14,-1 0,10 Z', '#6E2330', 1.45);
+        addP('M -5,-5 C -1,-2 3,-5 5,-8', '#C69B3C', 1.1);
+      } else if (type === 'shell') {
+        // 3. Concha / ola sutil de Panxón
+        addP('M -18,6 Q -9,-2 0,6 T 18,6', '#6D7E63', 1.3);
+        addP('M -12,0 C -12,-14 12,-14 12,0 L 0,10 Z', '#6E2330', 1.25);
+        addP('M 0,10 L -6,-9 M 0,10 L 0,-11 M 0,10 L 6,-9', '#C69B3C', 1.05);
+      } else if (type === 'glasses') {
+        // 4. Dos copas brindando minimalistas
+        addP('M -16,-10 L -4,-6 C -5,4 -11,6 -14,2 C -17,-1 -17,-6 -16,-10 M -11,5 L -14,16 M -19,16 L -9,16', '#6D7E63', 1.3);
+        addP('M 4,-6 L 16,-10 C 17,-6 17,-1 14,2 C 11,6 5,4 4,-6 M 11,5 L 14,16 M 9,16 L 19,16', '#6D7E63', 1.3);
+        addP('M 0,-14 L 0,-21 M -6,-13 L -10,-18 M 6,-13 L 10,-18', '#C69B3C', 1.2);
+      } else if (type === 'daisy') {
+        // 5. Flor margarita hueca y hojitas bordadas
+        addP('M 0,16 C 2,6 2,-2 0,-6', '#6D7E63', 1.3);
+        addP('M 0,10 C -10,8 -10,1 0,6 M 0,6 C 10,4 10,-3 0,2', '#6D7E63', 1.15);
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 72 * Math.PI) / 180;
+          const px = Math.cos(a) * 10;
+          const py = -8 + Math.sin(a) * 10;
+          addP(`M 0,-8 Q ${(px * 0.5 - py * 0.2).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} Q ${(px * 0.5 + 3).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} 0,-8`, '#6E2330', 1.15);
+        }
+      } else {
+        // 6. Dos alianzas entrelazadas + estrellitas bordadas
+        addP('M -6,2 A 10,10 0 1,1 -5.9,2.1', '#C69B3C', 1.45);
+        addP('M 6,2 A 10,10 0 1,1 6.1,2.1', '#6E2330', 1.45);
+        addP('M -20,-10 L -14,-10 M -17,-13 L -17,-7 M 15,-12 L 21,-12 M 18,-15 L 18,-9', '#C69B3C', 1.15);
+      }
+
+      return { group: g, paths, y };
+    }
+
+    function buildOrganicThreadPath() {
       const main = document.getElementById('wedding-main');
-      const svg = document.getElementById('conductor-layer');
+      const svg = document.getElementById('thread-layer');
       if (!main || !svg) return;
 
       const w = main.clientWidth;
       const h = main.scrollHeight;
-      const isMobile = window.innerWidth < 768;
-
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.style.height = `${h}px`;
       svg.innerHTML = '';
 
-      // Trazado ESTRICTAMENTE monótono creciente en Y de arriba a abajo
-      const pts = [];
-      const startY = 30;
-      const endY = Math.max(startY + 200, h - 48);
-      const stepCount = Math.max(12, Math.round((endY - startY) / 260));
+      const isMobile = w < 640;
+      const px = (pct) => Math.max(18, Math.min(w - 18, w * pct));
 
-      for (let i = 0; i <= stepCount; i++) {
-        const t = i / stepCount;
-        const y = startY + t * (endY - startY);
-        let x;
-        if (isMobile) {
-          // En móvil serpentea suavemente cerca del margen izquierdo (18px - 36px) sin tapar texto
-          x = 27 + Math.sin(i * 1.15) * 9;
-        } else {
-          // En escritorio serpentea elegantemente por los bordes laterales
-          const leftEdge = Math.max(16, w * 0.024);
-          const rightEdge = Math.min(w - 16, w * 0.976);
-          if (i === 0 || i === stepCount) x = leftEdge + 24;
-          else x = (i % 2 === 1) ? rightEdge : leftEdge;
+      // Lectura de alturas reales de cada hito de la página
+      const relY = (id, ratio = 0.5) => {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        let top = 0;
+        let node = el;
+        while (node && node !== main) {
+          top += node.offsetTop;
+          node = node.offsetParent;
         }
-        pts.push({ x, y });
+        return top + el.offsetHeight * ratio;
+      };
+
+      const yHeroExit = relY('hero-card', 0.85) || 480;
+      const yNosotrosMid = relY('nosotros', 0.35) || (yHeroExit + 160);
+      const yMini1 = relY('mini-note-1', 0.5) || (yNosotrosMid + 180);
+      const yItinTop = relY('itinerario', 0.12) || (yMini1 + 140);
+      const yItin1 = relY('itinerario', 0.36) || (yItinTop + 180);
+      const yItin2 = relY('itinerario', 0.64) || (yItin1 + 180);
+      const yItinBot = relY('itinerario', 0.92) || (yItin2 + 160);
+      const yPostalTop = relY('postal-card', 0.25) || (yItinBot + 120);
+      const yPostalBot = relY('postal-card', 0.88) || (yPostalTop + 260);
+      const yGuiaMid = relY('guia-bus', 0.38) || (yPostalBot + 160);
+      const yMini2 = relY('mini-note-2', 0.5) || (yGuiaMid + 180);
+      const yJuegosMid = relY('juegos', 0.36) || (yMini2 + 180);
+      const yScratchMid = relY('scratch-card', 0.5) || (yJuegosMid + 220);
+      const yScratchBot = relY('scratch-card', 0.95) || (yScratchMid + 120);
+      const yRsvpMid = relY('rsvp-card', 0.45) || (yScratchBot + 220);
+      const yRsvpBot = relY('rsvp-card', 0.95) || (yRsvpMid + 200);
+      const yFooterEnd = Math.min(h - 90, (relY('footer-end', 0.22) || (h - 140)));
+
+      // Puntos orgánicos, asimétricos y variados (estrictamente crecientes en Y)
+      const rawPts = [
+        { x: px(0.58), y: Math.max(40, yHeroExit - 60) },                                  // Nace escondido detrás de #hero-card
+        { x: px(isMobile ? 0.86 : 0.82), y: yHeroExit + 24 },                               // Asoma por derecha de #hero-card
+        { x: px(isMobile ? 0.14 : 0.16), y: yNosotrosMid + 30 },                            // Curva amplia cruzando Nosotros
+        { x: px(0.46), y: yMini1 },                                                         // Se cuela detrás de Mini Tarjeta 1
+        { x: px(isMobile ? 0.14 : 0.16), y: yItinTop + 20 },                                // Sale por izquierda en Itinerario
+        { x: px(isMobile ? 0.84 : 0.72), y: yItin1 },                                       // Diagonal suave centro-derecha
+        { x: px(isMobile ? 0.18 : 0.34), y: yItin2 },                                       // Giro corto hacia izquierda
+        { x: px(isMobile ? 0.86 : 0.78), y: yItinBot },                                     // Curva larga hacia derecha
+        { x: px(0.32), y: yPostalTop },                                                     // Entra detrás de Postal Mapa
+        { x: px(isMobile ? 0.82 : 0.80), y: yPostalBot + 24 },                              // Asoma por borde inferior derecho
+        { x: px(isMobile ? 0.14 : 0.16), y: yGuiaMid + 40 },                                // Gran curva diagonal en Guía Práctica
+        { x: px(0.54), y: yMini2 },                                                         // Se esconde detrás de Mini Tarjeta 2
+        { x: px(isMobile ? 0.18 : 0.20), y: yJuegosMid - 20 },                              // Asoma en Juegos
+        { x: px(isMobile ? 0.84 : 0.82), y: yJuegosMid + 110 },                             // Barrido abierto bajo el Test
+        { x: px(0.48), y: yScratchMid },                                                    // Cruza detrás de Rasca y Gana
+        { x: px(isMobile ? 0.18 : 0.22), y: yScratchBot + 28 },                             // Emerge por abajo izquierda
+        { x: px(isMobile ? 0.78 : 0.72), y: yRsvpMid - 90 },                                // Curva suave hacia derecha
+        { x: px(0.46), y: yRsvpMid + 40 },                                                  // Entra detrás de Tarjetón RSVP
+        { x: px(isMobile ? 0.24 : 0.30), y: yRsvpBot + 24 },                                // Reaparece abajo izquierda
+        { x: px(0.50), y: Math.max(yRsvpBot + 70, yFooterEnd) }                             // Trazo final al centro del cierre
+      ];
+
+      // Garantizar monotonicidad estricta en Y para búsqueda binaria exacta
+      const pts = [];
+      for (let i = 0; i < rawPts.length; i++) {
+        const prevY = pts.length ? pts[pts.length - 1].y : 0;
+        pts.push({
+          x: rawPts[i].x,
+          y: Math.max(prevY + 26, rawPts[i].y)
+        });
       }
 
-      // Curvas cúbicas con puntos de control de Y estrictamente crecientes (monotonía garantizada)
+      // Construcción de curvas cúbicas suaves (tangentes verticales para evitar retrocesos en Y)
       let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
       for (let i = 0; i < pts.length - 1; i++) {
         const p0 = pts[i];
         const p1 = pts[i + 1];
-        const midY = (p0.y + p1.y) / 2;
-        d += ` C ${p0.x.toFixed(1)},${midY.toFixed(1)} ${p1.x.toFixed(1)},${midY.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
+        const dy = p1.y - p0.y;
+        const c1x = p0.x;
+        const c1y = p0.y + dy * 0.48;
+        const c2x = p1.x;
+        const c2y = p1.y - dy * 0.48;
+        d += ` C ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)}`;
       }
 
       const guidePath = createSvgEl('path', { d, fill: 'none', stroke: 'none' });
       svg.appendChild(guidePath);
-
       const totalLength = guidePath.getTotalLength();
 
-      // Capa 1: Hilo translúcido pasando "del revés" detrás del papel
+      // Capa 1: Rastro trasero translúcido ("del revés" detrás del papel)
       const reversePath = createSvgEl('path', {
-        d, fill: 'none', stroke: '#6E2634', 'stroke-width': '1.6', opacity: '0.12',
+        d, fill: 'none', stroke: '#6E2330', 'stroke-width': '1.6', opacity: '0.11',
         filter: 'url(#reverse-blur)', 'stroke-dasharray': `${totalLength}`, 'stroke-dashoffset': `${totalLength}`
       });
       svg.appendChild(reversePath);
 
-      // Capa 2: Agujeritos punzados de aguja (13px puntada, 34px espacio)
+      // Capa 2: Perforaciones de aguja en el papel
       const pinholesGroup = createSvgEl('g');
       const pinholes = [];
-      const stitchLen = 13;
-      const gapLen = 34;
+      const stitchLen = 12;
+      const gapLen = 24;
       const cycle = stitchLen + gapLen;
 
       for (let dist = 0; dist < totalLength; dist += cycle) {
         [dist, Math.min(dist + stitchLen, totalLength)].forEach(pDist => {
           const pt = guidePath.getPointAtLength(pDist);
           const gPin = createSvgEl('g', { class: 'pinhole-dot' });
-          gPin.appendChild(createSvgEl('circle', { cx: (pt.x + 0.4).toFixed(1), cy: (pt.y + 0.4).toFixed(1), r: '1.15', fill: '#FFFFFF', opacity: '0.85' }));
-          gPin.appendChild(createSvgEl('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: '1', fill: '#3A3532', opacity: '0.5' }));
+          gPin.appendChild(createSvgEl('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: '1.0', fill: '#3E3A37', opacity: '0.42' }));
           pinholesGroup.appendChild(gPin);
           pinholes.push({ dist: pDist, el: gPin });
         });
@@ -1790,72 +1841,84 @@
 
       const frontGroup = createSvgEl('g', { mask: 'url(#conductor-mask)' });
       frontGroup.appendChild(createSvgEl('path', {
-        d, fill: 'none', stroke: '#6E2634', 'stroke-width': '1.8', 'stroke-linecap': 'round',
+        d, fill: 'none', stroke: '#6E2330', 'stroke-width': '1.8', 'stroke-linecap': 'round',
         'stroke-dasharray': `${stitchLen} ${gapLen}`, filter: 'url(#stitch-shadow)'
       }));
       frontGroup.appendChild(createSvgEl('path', {
-        d, fill: 'none', stroke: '#CFA1AA', 'stroke-width': '0.55', 'stroke-linecap': 'round',
+        d, fill: 'none', stroke: '#C99AA2', 'stroke-width': '0.5', 'stroke-linecap': 'round',
         'stroke-dasharray': `${stitchLen - 2} ${gapLen + 2}`, opacity: '0.55'
       }));
       svg.appendChild(frontGroup);
 
-      // Capa 4: Brotes florales lineales que florecen al paso de la aguja
-      const bloomNodes = [];
-      const bloomColors = ['#6E2634', '#C89D46', '#6B7D5C'];
-      for (let i = 1; i <= 6; i++) {
-        const dist = (totalLength / 7) * i;
-        const pt = guidePath.getPointAtLength(dist);
-        const node = createSvgEl('g', { class: 'stitch-bloom-node', transform: `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})` });
-        node.appendChild(createStitchedLeaf(-4, 6, -35, 7.5, '#6B7D5C'));
-        node.appendChild(createLazyDaisyFlower(0, 0, 5.6, bloomColors[i % bloomColors.length], 5));
-        svg.appendChild(node);
-        bloomNodes.push({ dist, el: node });
-      }
+      // Capa 4: 6 Motivos que se van bordando en directo al pasar la aguja
+      const motifSpecs = [
+        { type: 'sprig',   targetY: yNosotrosMid + 10, offsetX: isMobile ? 22 : 28 },
+        { type: 'heart',   targetY: yItinTop - 22,     offsetX: isMobile ? 24 : 30 },
+        { type: 'shell',   targetY: yItin1 - 10,       offsetX: isMobile ? -26 : -34 },
+        { type: 'glasses', targetY: yItin2 + 12,       offsetX: isMobile ? 26 : 34 },
+        { type: 'daisy',   targetY: yGuiaMid + 26,     offsetX: isMobile ? 24 : 32 },
+        { type: 'rings',   targetY: yRsvpBot + 36,     offsetX: isMobile ? 28 : 38 }
+      ];
 
-      // Capa 5: Aguja metálica realista
+      const motifs = [];
+      const motifsGroup = createSvgEl('g');
+
+      motifSpecs.forEach(spec => {
+        const distAtY = findLengthForY(guidePath, totalLength, spec.targetY);
+        const pt = guidePath.getPointAtLength(distAtY);
+        const mx = Math.max(28, Math.min(w - 28, pt.x + spec.offsetX));
+        const side = mx >= pt.x ? 1 : -1;
+        const m = createProgressiveMotif(spec.type, mx, pt.y, side);
+        motifsGroup.appendChild(m.group);
+
+        // Inicializar stroke-dasharray y stroke-dashoffset de cada trazo
+        const pathData = m.paths.map(p => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len.toFixed(1)}`;
+          p.style.strokeDashoffset = `${len.toFixed(1)}`;
+          return { el: p, len };
+        });
+        motifs.push({ y: pt.y, paths: pathData });
+      });
+      svg.appendChild(motifsGroup);
+
+      // Capa 5: Aguja metálica realista (dentro de #thread-layer -> pasa DETRÁS de las tarjetas)
       const needleGroup = createRealisticNeedleGroup();
       svg.appendChild(needleGroup);
 
-      conductorState = { pathEl: guidePath, reversePath, maskPath, needleGroup, totalLength, pinholes, bloomNodes };
+      threadState = { pathEl: guidePath, reversePath, maskPath, needleGroup, totalLength, pinholes, motifs };
     }
 
-    function updateConductorOnScroll() {
-      const { pathEl, reversePath, maskPath, needleGroup, totalLength, pinholes, bloomNodes } = conductorState;
-      const svg = document.getElementById('conductor-layer');
-      if (!pathEl || !svg || totalLength <= 0) return;
-
-      // Micro-parallax suave del fondo acuarela
-      const bgImg = document.getElementById('bg-watercolor-img');
-      if (bgImg) {
-        const py = Math.min(45, window.scrollY * 0.03);
-        bgImg.style.transform = `translate3d(0, ${(-py).toFixed(1)}px, 0) scale(1.02)`;
+    // Búsqueda binaria sobre el trazado estrictamente creciente en Y
+    function findLengthForY(pathEl, totalLength, targetY) {
+      let lo = 0;
+      let hi = totalLength;
+      for (let i = 0; i < 20; i++) {
+        const mid = (lo + hi) * 0.5;
+        const pt = pathEl.getPointAtLength(mid);
+        if (pt.y < targetY) lo = mid;
+        else hi = mid;
       }
+      return (lo + hi) * 0.5;
+    }
 
-      // Coordenada Y exacta del centro vertical de la pantalla en coordenadas locales del SVG
-      const svgRect = svg.getBoundingClientRect();
-      const svgTop = svgRect.top + window.scrollY;
-      const viewportH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      let targetY = (window.scrollY + viewportH * 0.5) - svgTop;
+    function updateThreadAndNeedle() {
+      const { pathEl, reversePath, maskPath, needleGroup, totalLength, pinholes, motifs } = threadState;
+      const main = document.getElementById('wedding-main');
+      if (!pathEl || !main || totalLength <= 0) return;
 
-      // Suavizado al llegar al último tramo del footer para completar la última puntada
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - viewportH);
-      const bottomRatio = Math.max(0, (window.scrollY - (maxScroll - viewportH * 0.45)) / (viewportH * 0.45));
-      if (bottomRatio > 0) {
-        const endPt = pathEl.getPointAtLength(totalLength);
-        targetY = targetY + (endPt.y - targetY) * Math.min(1, bottomRatio);
-      }
+      // Altura real del centro de la pantalla (50vh respetando visualViewport y cualquier zoom)
+      const vpHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const vpOffsetTop = window.visualViewport ? window.visualViewport.offsetTop : 0;
+      const mainTopInDoc = main.getBoundingClientRect().top + window.scrollY;
+      const targetYInMain = (window.scrollY + vpOffsetTop + vpHeight * 0.5) - mainTopInDoc;
 
-      // Búsqueda binaria (15 iteraciones) para encontrar L donde pt.y coincide con targetY
-      let low = 0;
-      let high = totalLength;
-      for (let i = 0; i < 15; i++) {
-        const mid = (low + high) * 0.5;
-        const ptMid = pathEl.getPointAtLength(mid);
-        if (ptMid.y < targetY) low = mid;
-        else high = mid;
-      }
-      const currentDist = Math.max(8, Math.min(totalLength, (low + high) * 0.5));
-      const offset = totalLength - currentDist;
+      const startPt = pathEl.getPointAtLength(0);
+      const endPt = pathEl.getPointAtLength(totalLength);
+      const clampedY = Math.max(startPt.y, Math.min(endPt.y, targetYInMain));
+
+      const currentDist = findLengthForY(pathEl, totalLength, clampedY);
+      const offset = Math.max(0, totalLength - currentDist);
 
       reversePath.setAttribute('stroke-dashoffset', offset.toFixed(1));
       maskPath.setAttribute('stroke-dashoffset', offset.toFixed(1));
@@ -1865,16 +1928,32 @@
       const angle = Math.atan2(pt.y - ptPrev.y, pt.x - ptPrev.x) * (180 / Math.PI);
       needleGroup.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
 
+      // Perforaciones
       for (let i = 0; i < pinholes.length; i++) {
         pinholes[i].el.classList.toggle('is-pierced', pinholes[i].dist <= currentDist);
       }
-      for (let i = 0; i < bloomNodes.length; i++) {
-        if (bloomNodes[i].dist <= currentDist + 10) bloomNodes[i].el.classList.add('is-bloomed');
+
+      // Motivos bordándose progresivamente en ~150px de scroll al pasar la aguja
+      for (let i = 0; i < motifs.length; i++) {
+        const m = motifs[i];
+        const progress = Math.max(0, Math.min(1, (clampedY - (m.y - 25)) / 150));
+        for (let j = 0; j < m.paths.length; j++) {
+          const item = m.paths[j];
+          item.el.style.strokeDashoffset = (item.len * (1 - progress)).toFixed(1);
+        }
+      }
+
+      // Micro-parallax suave en la acuarela de fondo
+      const bgImg = document.getElementById('bg-watercolor-img');
+      if (bgImg) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const shift = (window.scrollY / maxScroll - 0.5) * -28;
+        bgImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.03)`;
       }
     }
 
     /* ============================================================
-       5. CUENTA ATRÁS EN VIVO + CALENDARIO (.ICS CON AMBOS LUGARES)
+       5. CUENTA ATRÁS (10/09/2027 18:00 CEST) + CALENDARIO .ICS
        ============================================================ */
     const WEDDING_DATE = new Date('2027-09-10T18:00:00+02:00');
 
@@ -1893,10 +1972,10 @@
         'PRODID:-//Carla y Diego//Boda 2027//ES',
         'BEGIN:VEVENT',
         'DTSTART:20270910T160000Z',
-        'DTEND:20270911T023000Z',
+        'DTEND:20270911T030000Z',
         'SUMMARY:Boda de Carla y Diego',
-        'DESCRIPTION:18:00 h Ceremonia en Templo Votivo del Mar (Panxón, Nigrán). 19:30 h Cóctel, banquete y fiesta en Pazo de Cea (Nigrán). Autobuses desde Vigo y Pontevedra.',
-        'LOCATION:Templo Votivo del Mar (Panxón) y Pazo de Cea (Nigrán), Pontevedra',
+        'DESCRIPTION:18:00 h Ceremonia en Templo Votivo del Mar (Panxón) · 19:30 h Cóctel, cena y fiesta en Pazo de Cea (Nigrán).',
+        'LOCATION:Templo Votivo del Mar (Panxón) y Pazo de Cea (Nigrán, Pontevedra)',
         'END:VEVENT',
         'END:VCALENDAR'
       ].join('\r\n');
@@ -1914,29 +1993,29 @@
     }
 
     /* ============================================================
-       6. TEST FIESTERO (5 PREGUNTAS -> MESERO DOBLADO 3D)
+       6. TEST FIESTERO -> MESERO DOBLADO 3D + WHATSAPP
        ============================================================ */
     const PARTY_QUIZ = [
       {
-        q: 'Arranca el cóctel en el Pazo de Cea y sale la primera bandeja recién hecha...',
+        q: 'Arranca el cóctel en el Pazo de Cea y sale una bandeja recién hecha...',
         options: [
-          { text: 'Tengo radar interno: intercepto al camarero antes de que dé dos pasos.', type: 'croqueta' },
+          { text: 'Tengo radar interno: intercepto al camarero al instante.', type: 'croqueta' },
           { text: 'Cojo un bocado con elegancia mientras brindo con Albariño.', type: 'brindis' },
           { text: 'Me acerco a fichar la cabina del DJ para ver qué temazos trae.', type: 'pista' },
-          { text: 'Reúno a mi grupo cerca de la estación de pulpo: estrategia pura.', type: 'bus' }
+          { text: 'Reúno a mi grupo cerca del pulpo: estrategia pura.', type: 'bus' }
         ]
       },
       {
-        q: 'Suena un himno mítico de los 2000 en plena barra libre. Tú...',
+        q: 'Suena un temazo mítico de los 2000 en plena barra libre. Tú...',
         options: [
           { text: 'Abro corro en mitad de la pista con coreografía incluida.', type: 'pista' },
           { text: 'Canto a pleno pulmón copa en mano sin derramar una gota.', type: 'brindis' },
           { text: 'Aprovecho para hidratarme y preparar el siguiente asalto.', type: 'croqueta' },
-          { text: 'Calculo cuántas horas quedan para el bus de vuelta.', type: 'bus' }
+          { text: 'Calculo cuántas horas quedan para el último bus.', type: 'bus' }
         ]
       },
       {
-        q: 'Es la 1:00 de la madrugada. ¿Qué pasa con tus zapatos de gala?',
+        q: 'Es la 1:00 de la madrugada. ¿Qué pasa con tus zapatos?',
         options: [
           { text: 'Ya llevo zapatillas o alpargatas de repuesto: nivel profesional.', type: 'pista' },
           { text: 'El dolor desaparece misteriosamente al segundo brindis.', type: 'brindis' },
@@ -1945,16 +2024,16 @@
         ]
       },
       {
-        q: 'Llega la recena a las 03:30 h. ¿Cuál es tu relación con ella?',
+        q: 'Llega la recena de madrugada. ¿Cuál es tu relación con ella?',
         options: [
           { text: 'Es mi momento favorito de la boda: doble ración sin dudarlo.', type: 'croqueta' },
           { text: 'Bocado rápido en una mano mientras sigo bailando con la otra.', type: 'pista' },
           { text: 'Brindo por los novios y por quien inventó la recena.', type: 'brindis' },
-          { text: 'Gasolina oficial para el viaje de vuelta en autobús.', type: 'bus' }
+          { text: 'Gasolina oficial para aguantar hasta el último bus.', type: 'bus' }
         ]
       },
       {
-        q: 'Anuncian el último autobús de vuelta hacia Vigo y Pontevedra...',
+        q: 'Anuncian el último autobús de vuelta a Vigo y Pontevedra...',
         options: [
           { text: 'Subo el último liderando los cánticos del viaje de vuelta.', type: 'bus' },
           { text: 'Le pido "una última canción" al DJ antes de salir corriendo.', type: 'pista' },
@@ -1982,7 +2061,7 @@
       },
       bus: {
         title: 'Leyenda del Último Bus',
-        desc: 'Incombustible y protagonista absoluto del autobús de vuelta rumbo a Vigo o Pontevedra.',
+        desc: 'Incombustible y protagonista absoluto del autobús de vuelta a Vigo o Pontevedra.',
         mission: 'Mantener el ánimo arriba hasta la última canción y dirigir el coro en el bus.'
       }
     };
@@ -2004,7 +2083,7 @@
       step.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-3.5 rounded-sm border border-dashed border-stone/35 bg-white/85 hover:bg-burgundy/5 hover:border-burgundy text-xs sm:text-sm text-ink transition-all duration-200';
+        btn.className = 'w-full text-left px-4 py-3.5 rounded-sm border border-dashed border-stone/35 bg-white/90 hover:bg-burgundy/5 hover:border-burgundy text-xs sm:text-sm text-ink transition-all duration-200';
         btn.textContent = opt.text;
         btn.addEventListener('click', () => {
           quizScores[opt.type]++;
@@ -2024,6 +2103,7 @@
       document.getElementById('result-title').textContent = res.title;
       document.getElementById('result-desc').textContent = res.desc;
       document.getElementById('result-mission').textContent = `«${res.mission}»`;
+      setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 60);
     }
 
     function resetQuiz() {
@@ -2032,16 +2112,17 @@
       document.getElementById('quiz-result').classList.add('hidden');
       document.getElementById('quiz-container').classList.remove('hidden');
       renderQuizStep();
+      setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 60);
     }
 
     /* ============================================================
-       7. RASCA Y GANA TÁCTIL (CANVAS CON TOUCH-ACTION: NONE)
+       7. RASCA Y GANA EN CANVAS TÁCTIL
        ============================================================ */
     const SCRATCH_PRIZES = [
       { badge: 'Vale VIP Barra Libre', title: 'Chupito con los Novios', desc: 'Vale por un chupito brindando mano a mano con Carla y Diego.' },
       { badge: 'Misión Secreta', title: 'Saca a Bailar', desc: 'Misión: sacar a la pista a alguien que jure que «hoy no baila».' },
       { badge: 'Pase Especial', title: 'Temazo al DJ', desc: 'Derecho oficial a pedir un himno de los 2000 en mitad de la barra libre.' },
-      { badge: 'Premio Gallego', title: 'Doble Recena', desc: 'Autorización oficial para repetir recena a las 03:30 h sin remordimientos.' },
+      { badge: 'Premio Gallego', title: 'Doble Recena', desc: 'Autorización oficial para repetir recena de madrugada sin remordimientos.' },
       { badge: 'Reto Fotográfico', title: 'Selfie Legendario', desc: 'Consigue el selfie más divertido de la noche con los novios.' }
     ];
 
@@ -2060,19 +2141,19 @@
       document.getElementById('scratch-badge').textContent = prize.badge;
       document.getElementById('scratch-title').textContent = prize.title;
       document.getElementById('scratch-desc').textContent = prize.desc;
-      document.getElementById('scratch-status').textContent = 'Desliza sobre la lámina de pan de oro para rascar...';
+      document.getElementById('scratch-status').textContent = 'Desliza sobre la lámina dorada para descubrir tu misión...';
 
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = Math.max(260, Math.floor(rect.width));
-      canvas.height = Math.max(190, Math.floor(rect.height));
+      canvas.height = Math.max(180, Math.floor(rect.height));
       scratchState.revealed = false;
       canvas.style.opacity = '1';
       canvas.style.transition = 'opacity 0.5s ease';
 
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#E9D4A2');
-      grad.addColorStop(0.5, '#F2E3BE');
-      grad.addColorStop(1, '#CFA355');
+      grad.addColorStop(0, '#E9D5A5');
+      grad.addColorStop(0.5, '#F4E6C3');
+      grad.addColorStop(1, '#CFA458');
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -2138,52 +2219,42 @@
     }
 
     /* ============================================================
-       8. FORMULARIO RSVP (VIGO Y PONTEVEDRA + GOOGLE SHEETS)
+       8. FORMULARIO RSVP CON PARADAS DINÁMICAS (VIGO / PONTEVEDRA)
        ============================================================ */
     const BUS_STOPS = {
-      Vigo: ['Plaza de España', 'Plaza América', 'Urzáiz - Vialia'],
-      Pontevedra: ['Plaza de Galicia', 'Estación de Autobuses', 'Centro - A Peregrina']
+      Vigo: ['Plaza de España', 'Plaza América', 'Urzáiz / Vialia'],
+      Pontevedra: ['Plaza de Galicia', 'Estación de Autobuses / Tren']
     };
 
     function setupRSVP() {
       const form = document.getElementById('rsvp-form');
       const extraFields = document.getElementById('rsvp-extra-fields');
-      const guestsSelect = document.getElementById('rsvp-guests');
-      const guestNamesWrap = document.getElementById('rsvp-guest-names-wrap');
-      const busCitySelect = document.getElementById('rsvp-bus-city');
-      const busDetails = document.getElementById('rsvp-bus-details');
-      const busStopSelect = document.getElementById('rsvp-bus-stop');
+      const busSelect = document.getElementById('rsvp-bus');
+      const stopWrap = document.getElementById('rsvp-stop-wrap');
+      const stopSelect = document.getElementById('rsvp-bus-stop');
       const successBox = document.getElementById('rsvp-success');
       const successMsg = document.getElementById('rsvp-success-msg');
       const submitBtn = document.getElementById('rsvp-submit-btn');
 
-      const syncGuests = () => {
-        guestNamesWrap.classList.toggle('hidden', guestsSelect.value === '0');
-      };
-      guestsSelect.addEventListener('change', syncGuests);
-      syncGuests();
-
-      const syncBusOptions = () => {
-        const city = busCitySelect.value;
+      const syncBusStops = () => {
+        const city = busSelect.value;
         if (city === 'Vigo' || city === 'Pontevedra') {
-          busDetails.classList.remove('hidden');
-          busStopSelect.innerHTML = '';
-          BUS_STOPS[city].forEach(stop => {
-            const opt = document.createElement('option');
-            opt.value = stop;
-            opt.textContent = stop;
-            busStopSelect.appendChild(opt);
-          });
+          stopSelect.innerHTML = BUS_STOPS[city].map(s => `<option value="${s}">${s}</option>`).join('');
+          stopWrap.classList.remove('hidden');
         } else {
-          busDetails.classList.add('hidden');
+          stopWrap.classList.add('hidden');
+          stopSelect.innerHTML = '';
         }
+        setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 50);
       };
-      busCitySelect.addEventListener('change', syncBusOptions);
-      syncBusOptions();
+
+      busSelect.addEventListener('change', syncBusStops);
+      syncBusStops();
 
       form.querySelectorAll('input[name="asiste"]').forEach(radio => {
         radio.addEventListener('change', () => {
           extraFields.style.display = radio.value === 'Sí' ? 'block' : 'none';
+          setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 50);
         });
       });
 
@@ -2212,14 +2283,14 @@
           const rect = successBox.getBoundingClientRect();
           spawnGoldSparks(rect.left + rect.width / 2, rect.top + 70);
 
-          const busSummary = (payload.autobusCiudad === 'Vigo' || payload.autobusCiudad === 'Pontevedra')
-            ? ` (Autobús desde ${payload.autobusCiudad} · ${payload.zonaRecogida})`
+          const busNote = payload.autobus && payload.autobus !== 'No'
+            ? ` (Autobús desde ${payload.autobus} · ${payload.paradaBus})`
             : '';
-
           successMsg.textContent = payload.asiste === 'Sí'
-            ? `¡Qué alegría, ${payload.nombre}! Hemos guardado tu confirmación${busSummary}. ¡Nos vemos en Panxón y en el Pazo de Cea!`
+            ? `¡Qué alegría, ${payload.nombre}! Hemos guardado tu confirmación${busNote}. ¡Nos vemos en Panxón y en el Pazo de Cea!`
             : `Gracias por avisarnos, ${payload.nombre}. Te echaremos mucho de menos, pero brindaremos por ti.`;
           showToast('Confirmación registrada correctamente');
+          setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 60);
         } catch (err) {
           showToast('Hubo un problema al enviar. Inténtalo de nuevo.');
         } finally {
@@ -2231,11 +2302,12 @@
       document.getElementById('rsvp-edit-btn').addEventListener('click', () => {
         successBox.classList.add('hidden');
         form.classList.remove('hidden');
+        setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 60);
       });
     }
 
     /* ============================================================
-       9. OBSERVADORES DE SCROLL Y RESIZE
+       9. OBSERVADORES DE SCROLL Y NAVEGACIÓN ACTIVA
        ============================================================ */
     function setupObservers() {
       const revealObserver = new IntersectionObserver((entries) => {
@@ -2255,38 +2327,24 @@
             });
           }
         });
-      }, { rootMargin: '-35% 0px -55% 0px' });
+      }, { rootMargin: '-32% 0px -56% 0px' });
 
       document.querySelectorAll('section[data-section]').forEach(sec => sectionObserver.observe(sec));
-
-      // ResizeObserver en el body para recalcular el hilo si cambia la altura (desplegables, formulario, etc.)
-      if ('ResizeObserver' in window) {
-        let roTimer;
-        const ro = new ResizeObserver(() => {
-          clearTimeout(roTimer);
-          roTimer = setTimeout(() => {
-            buildConductorThread();
-            updateConductorOnScroll();
-          }, 120);
-        });
-        ro.observe(document.body);
-      }
     }
 
     /* ============================================================
        INICIALIZACIÓN GLOBAL
        ============================================================ */
     window.addEventListener('DOMContentLoaded', () => {
-      setupSilentImages();
-      mountAllEmbroideries();
+      setupStaticImages();
+      mountStaticEmbroideries();
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      document.getElementById('wax-seal-btn').addEventListener('click', openEnvelopeCinematic);
-      document.getElementById('flap-front').addEventListener('click', openEnvelopeCinematic);
-      document.getElementById('open-hint-btn').addEventListener('click', openEnvelopeCinematic);
+      document.getElementById('wax-seal-btn').addEventListener('click', openEnvelopeRealistic);
+      document.getElementById('open-hint-btn').addEventListener('click', openEnvelopeRealistic);
       document.getElementById('skip-envelope-btn').addEventListener('click', finishEnvelopeTransition);
-      document.getElementById('nav-replay-envelope').addEventListener('click', resetEnvelopeReplay);
+      document.getElementById('nav-replay-envelope').addEventListener('click', replayEnvelope);
       document.getElementById('download-ics-btn').addEventListener('click', downloadICS);
 
       renderQuizStep();
@@ -2305,9 +2363,11 @@
 
       document.getElementById('iban-toggle-btn').addEventListener('click', () => {
         document.getElementById('iban-panel').classList.toggle('hidden');
+        setTimeout(() => { buildOrganicThreadPath(); updateThreadAndNeedle(); }, 60);
       });
 
       document.getElementById('copy-iban-btn').addEventListener('click', () => {
+        const btn = document.getElementById('copy-iban-btn');
         const text = document.getElementById('iban-text').textContent.trim();
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -2317,42 +2377,54 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
+        btn.textContent = '¡Copiado!';
         showToast('IBAN copiado al portapapeles');
+        setTimeout(() => { btn.textContent = 'Copiar IBAN'; }, 2200);
       });
 
       setupObservers();
-      buildConductorThread();
-      updateConductorOnScroll();
+      buildOrganicThreadPath();
+      updateThreadAndNeedle();
 
-      let scrollTicking = false;
-      const onViewportMove = () => {
-        if (!scrollTicking) {
+      // Sincronización fluida a 60fps en scroll y visualViewport (zoom)
+      let rafPending = false;
+      const scheduleUpdate = () => {
+        if (!rafPending) {
+          rafPending = true;
           window.requestAnimationFrame(() => {
-            updateConductorOnScroll();
-            scrollTicking = false;
+            updateThreadAndNeedle();
+            rafPending = false;
           });
-          scrollTicking = true;
         }
       };
 
-      window.addEventListener('scroll', onViewportMove, { passive: true });
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
       if (window.visualViewport) {
-        window.visualViewport.addEventListener('resize', () => {
-          buildConductorThread();
-          updateConductorOnScroll();
-        });
-        window.visualViewport.addEventListener('scroll', onViewportMove, { passive: true });
+        window.visualViewport.addEventListener('resize', scheduleUpdate);
+        window.visualViewport.addEventListener('scroll', scheduleUpdate);
       }
 
+      // Recalcular el trazado si cambia la altura o el ancho de la página
       let resizeTimer;
-      window.addEventListener('resize', () => {
+      const rebuildAll = () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
-          buildConductorThread();
-          updateConductorOnScroll();
+          buildOrganicThreadPath();
+          updateThreadAndNeedle();
           initScratchCard(false);
         }, 160);
-      });
+      };
+
+      window.addEventListener('resize', rebuildAll);
+      window.addEventListener('orientationchange', rebuildAll);
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+          buildOrganicThreadPath();
+          updateThreadAndNeedle();
+        });
+        ro.observe(document.getElementById('wedding-main'));
+      }
     });
   </script>
 </body>
