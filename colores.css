@@ -1,7 +1,6 @@
---color-fondo: #8A997C;
-
---color-principal: #8A997C; 
-
---color-secundario: #64313E;
-
---color-acento: #2C4C60;
+:root {
+  --color-fondo: #8A997C;
+  --color-principal: #8A997C;
+  --color-secundario: #64313E;
+  --color-acento: #2C4C60;
+}
