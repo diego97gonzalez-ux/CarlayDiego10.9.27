@@ -29,19 +29,6 @@
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            paper: '#FCFDFC',
-            pure: '#FFFFFF',
-            aqua: '#7EB5B7',
-            aquamid: '#5E989B',
-            aquadeep: '#3F7377',
-            petrol: '#2B4E52',
-            aquawash: '#EAF3F3',
-            aquasoft: '#D6E9E9',
-            sand: '#C8B492',
-            sandsoft: '#DFD2BC',
-            ink: '#5A6566',
-          },
           fontFamily: {
             script: ['"Alex Brush"', 'cursive'],
             serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
@@ -53,18 +40,41 @@
   </script>
 
   <style>
+    /* ============================================================
+       ARQUITECTURA DINÁMICA DE 4 COLORES (PANTONE)
+       Para cambiar toda la web en el futuro, crea un archivo
+       "colores.css" en la raíz de GitHub redefiniendo solo estas
+       4 variables dentro de :root { ... }
+       ============================================================ */
     :root {
-      --paper: #FCFDFC;
-      --pure: #FFFFFF;
-      --aqua: #7EB5B7;
-      --aqua-mid: #5E989B;
-      --aqua-deep: #3F7377;
-      --petrol: #2B4E52;
-      --aqua-wash: #EAF3F3;
-      --aqua-soft: #D6E9E9;
-      --sand: #C8B492;
-      --sand-soft: #DFD2BC;
-      --ink: #5A6566;
+      --color-fondo: #FBF8F2;      /* Marfil papel algodón */
+      --color-principal: #8A997C;  /* PANTONE 17-0535 TCX (Green Milieu - verde salvia/oliva) */
+      --color-secundario: #64313E; /* PANTONE 19-1617 TCX (Burgundy - burdeos) */
+      --color-acento: #2C4C60;     /* PANTONE 19-4326 TCX (Azul petróleo profundo) */
+
+      /* Tokens derivados automáticamente con color-mix() */
+      --bg-table: color-mix(in srgb, var(--color-fondo) 92%, var(--color-principal) 8%);
+      --bg-card: color-mix(in srgb, var(--color-fondo) 65%, #FFFFFF 35%);
+      --bg-card-tint: color-mix(in srgb, var(--color-fondo) 88%, var(--color-principal) 12%);
+      --env-paper: color-mix(in srgb, var(--color-fondo) 94%, var(--color-principal) 6%);
+      --env-paper-dark: color-mix(in srgb, var(--color-fondo) 84%, var(--color-principal) 16%);
+
+      --primary-dark: color-mix(in srgb, var(--color-principal) 72%, #1C2119 28%);
+      --primary-soft: color-mix(in srgb, var(--color-principal) 45%, var(--color-fondo) 55%);
+      --primary-tint: color-mix(in srgb, var(--color-principal) 14%, var(--color-fondo) 86%);
+
+      --secondary-dark: color-mix(in srgb, var(--color-secundario) 76%, #14080B 24%);
+      --secondary-light: color-mix(in srgb, var(--color-secundario) 68%, var(--color-fondo) 32%);
+      --secondary-soft: color-mix(in srgb, var(--color-secundario) 28%, var(--color-fondo) 72%);
+
+      --accent-soft: color-mix(in srgb, var(--color-acento) 45%, var(--color-fondo) 55%);
+      --accent-tint: color-mix(in srgb, var(--color-acento) 12%, var(--color-fondo) 88%);
+
+      --ink: color-mix(in srgb, var(--color-acento) 55%, #1E2426 45%);
+      --ink-muted: color-mix(in srgb, var(--ink) 70%, var(--color-fondo) 30%);
+      --border-fine: color-mix(in srgb, var(--color-principal) 36%, transparent);
+      --border-secondary: color-mix(in srgb, var(--color-secundario) 30%, transparent);
+      --shadow-tint: color-mix(in srgb, var(--color-acento) 18%, transparent);
     }
 
     * {
@@ -73,15 +83,15 @@
     }
 
     html {
-      background-color: var(--paper);
+      background-color: var(--color-fondo);
       overflow-x: clip;
     }
 
     body {
       margin: 0;
       padding: 0;
-      background-color: var(--paper);
-      color: var(--ink);
+      background-color: var(--color-fondo);
+      color: var(--ink-muted);
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
       overflow-x: clip;
@@ -93,19 +103,36 @@
       height: 100dvh;
     }
 
-    /* Textura sutil de papel de algodón / acuarela blanca luminosa */
+    /* Textura sutil de papel de algodón marfil */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.032;
+      opacity: 0.036;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
+    ::selection {
+      background: color-mix(in srgb, var(--color-principal) 28%, transparent);
+      color: var(--color-secundario);
+    }
+
+    /* Utilidades semánticas dinámicas */
+    .c-primary { color: var(--color-principal); }
+    .c-primary-dark { color: var(--primary-dark); }
+    .c-secondary { color: var(--color-secundario); }
+    .c-accent { color: var(--color-acento); }
+    .c-ink { color: var(--ink); }
+    .c-muted { color: var(--ink-muted); }
+    .bg-paper-tint { background-color: var(--primary-tint); }
+    .bg-accent-tint { background-color: var(--accent-tint); }
+    .b-primary { border-color: var(--border-fine); }
+    .b-secondary { border-color: var(--border-secondary); }
+
     /* ============================================================
-       FONDO GLOBAL DE ACUARELA MUY DIFUMINADO Y ETÉREO (z-index: 0)
+       FONDO GLOBAL DE ACUARELA MUY DIFUMINADO (z-index: 0)
        ============================================================ */
     #bg-watercolor-layer {
       position: fixed;
@@ -122,8 +149,8 @@
       width: min(108vw, 760px);
       max-height: 92vh;
       object-fit: contain;
-      opacity: 0.14;
-      filter: blur(9px) saturate(0.75) brightness(1.06);
+      opacity: 0.13;
+      filter: blur(9px) saturate(0.78) brightness(1.04);
       mix-blend-mode: multiply;
       transform: translate3d(0, 0, 0) scale(1.04);
       will-change: transform;
@@ -134,12 +161,6 @@
 
     /* ============================================================
        CAPAS DE PROFUNDIDAD: HILO SIEMPRE DETRÁS DE LAS TARJETAS
-       - #bg-watercolor-layer : z-index 0
-       - #thread-layer        : z-index 2 (hilo + 6 motivos + aguja)
-       - .open-section        : z-index 5 (secciones abiertas sobre papel)
-       - .physical-card       : z-index 12 (tarjetas opacas que tapan el hilo)
-       - #top-nav             : z-index 50
-       - #envelope-overlay    : z-index 100
        ============================================================ */
     #thread-layer {
       position: absolute;
@@ -160,40 +181,40 @@
     .physical-card {
       position: relative;
       z-index: 12;
-      background: #FFFFFF;
+      background-color: var(--bg-card);
       border-radius: 6px;
-      border: 1px solid rgba(126, 181, 183, 0.34);
+      border: 1px solid var(--border-fine);
       box-shadow:
-        0 20px 48px -24px rgba(43, 78, 82, 0.12),
-        0 6px 16px -6px rgba(43, 78, 82, 0.06);
+        0 20px 48px -24px var(--shadow-tint),
+        0 6px 16px -6px color-mix(in srgb, var(--color-acento) 10%, transparent);
     }
 
     .physical-card::after {
       content: '';
       position: absolute;
       inset: 7px;
-      border: 1px solid rgba(200, 180, 146, 0.38);
+      border: 1px solid color-mix(in srgb, var(--color-principal) 24%, transparent);
       border-radius: 3px;
       pointer-events: none;
     }
 
-    /* Mini tarjetas de frases manuscritas inclinadas (z-index: 12) */
+    /* Mini tarjetas manuscritas inclinadas (z-index: 12) */
     .mini-note {
       position: relative;
       z-index: 12;
-      background: #FFFFFF;
-      border: 1px solid rgba(126, 181, 183, 0.55);
+      background-color: var(--bg-card);
+      border: 1px solid color-mix(in srgb, var(--color-secundario) 35%, transparent);
       border-radius: 4px;
       box-shadow:
-        0 16px 34px -16px rgba(43, 78, 82, 0.14),
-        0 4px 12px -4px rgba(126, 181, 183, 0.12);
+        0 16px 34px -16px var(--shadow-tint),
+        0 4px 12px -4px color-mix(in srgb, var(--color-secundario) 12%, transparent);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .mini-note::before {
       content: '';
       position: absolute;
       inset: 5px;
-      border: 1px solid rgba(200, 180, 146, 0.36);
+      border: 1px solid color-mix(in srgb, var(--color-principal) 28%, transparent);
       pointer-events: none;
     }
     .tilt-left { transform: rotate(-1.5deg); }
@@ -210,12 +231,12 @@
       z-index: 12;
       max-width: 400px;
       margin: 0 auto;
-      background: #FFFFFF;
+      background-color: var(--bg-card);
       border-radius: 4px;
-      border: 2px solid var(--aqua);
+      border: 2px solid var(--color-principal);
       box-shadow:
-        0 20px 38px -14px rgba(43, 78, 82, 0.16),
-        0 6px 14px -4px rgba(126, 181, 183, 0.15);
+        0 20px 38px -14px var(--shadow-tint),
+        0 6px 14px -4px color-mix(in srgb, var(--color-principal) 18%, transparent);
       transform: rotateX(6deg);
       transform-origin: bottom center;
       padding: 2rem 1.5rem 1.75rem;
@@ -227,15 +248,15 @@
       left: 6px;
       right: 6px;
       height: 9px;
-      background: linear-gradient(180deg, #E2ECEC 0%, #F4F9F9 100%);
+      background: linear-gradient(180deg, var(--env-paper-dark) 0%, var(--bg-card) 100%);
       border-radius: 3px 3px 0 0;
-      border-top: 2px solid var(--aqua);
+      border-top: 2px solid var(--color-principal);
       transform: skewX(-1deg);
       z-index: -1;
     }
 
     /* ============================================================
-       BOTONES Y ENLACES CON PESPUNTE AQUA SPLASH
+       BOTONES, INPUTS Y ENLACES DINÁMICOS
        ============================================================ */
     .stitched-link {
       position: relative;
@@ -252,20 +273,20 @@
       height: 1.5px;
       background-image: repeating-linear-gradient(
         90deg,
-        var(--aqua-mid) 0 6px,
+        var(--color-principal) 0 6px,
         transparent 6px 11px
       );
-      opacity: 0.32;
+      opacity: 0.35;
       transform: scaleX(0.85);
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .stitched-link:hover::after,
     .stitched-link.is-active::after {
-      opacity: 0.95;
+      opacity: 1;
       transform: scaleX(1);
     }
     .stitched-link.is-active {
-      color: var(--aqua-deep);
+      color: var(--color-secundario);
       font-weight: 500;
     }
 
@@ -276,9 +297,9 @@
       gap: 0.5rem;
       padding: 0.72rem 1.4rem;
       border-radius: 999px;
-      background: #FFFFFF;
-      color: var(--petrol);
-      border: 1px dashed rgba(94, 152, 155, 0.65);
+      background-color: var(--bg-card);
+      color: var(--color-secundario);
+      border: 1px dashed color-mix(in srgb, var(--color-principal) 75%, transparent);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.72rem;
       font-weight: 400;
@@ -288,38 +309,88 @@
       transition: transform 0.24s ease, background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
     }
     .btn-stitched:hover {
-      background: var(--aqua-wash);
-      border-color: var(--aqua-deep);
-      color: var(--aqua-deep);
+      background-color: var(--primary-tint);
+      border-color: var(--color-secundario);
       transform: translateY(-1px);
     }
 
-    .btn-aqua {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
       padding: 0.85rem 1.85rem;
       border-radius: 999px;
-      background: var(--aqua-deep);
-      color: #FFFFFF;
-      border: 1px solid var(--aqua-deep);
+      background-color: var(--color-secundario);
+      color: var(--color-fondo);
+      border: 1px solid var(--color-secundario);
       font-family: 'Montserrat', sans-serif;
       font-size: 0.73rem;
       font-weight: 400;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px -10px rgba(63, 115, 119, 0.45);
+      box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--color-secundario) 55%, transparent);
       transition: transform 0.24s ease, background-color 0.24s ease;
     }
-    .btn-aqua:hover {
-      background: var(--petrol);
+    .btn-secondary:hover {
+      background-color: var(--secondary-dark);
       transform: translateY(-1px);
     }
-    .btn-aqua:disabled {
+    .btn-secondary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 2px;
+      background-color: var(--primary-tint);
+      border: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-principal) 60%, transparent);
+      font-size: 0.875rem;
+      color: var(--ink);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .field-input:focus {
+      outline: none;
+      border-bottom-color: var(--color-secundario);
+      background-color: var(--bg-card);
+    }
+
+    .radio-pill {
+      padding: 0.75rem 1rem;
+      border-radius: 2px;
+      border: 1px dashed color-mix(in srgb, var(--color-principal) 55%, transparent);
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: all 0.2s ease;
+    }
+    .peer:checked + .radio-pill {
+      border-color: var(--color-secundario);
+      background-color: var(--primary-tint);
+      color: var(--color-secundario);
+      font-weight: 500;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.875rem 1rem;
+      border-radius: 2px;
+      border: 1px dashed color-mix(in srgb, var(--color-principal) 60%, transparent);
+      background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      color: var(--ink);
+      transition: all 0.2s ease;
+    }
+    .quiz-opt-btn:hover {
+      background-color: var(--primary-tint);
+      border-color: var(--color-secundario);
+      color: var(--color-secundario);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -337,7 +408,7 @@
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
-      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FAFDFD 60%, #EEF5F5 100%);
+      background: radial-gradient(circle at 50% 35%, var(--bg-card) 0%, var(--color-fondo) 62%, var(--bg-table) 100%);
       transition: opacity 0.26s ease-out, visibility 0.26s ease-out;
       will-change: opacity;
     }
@@ -350,13 +421,12 @@
 
     .envelope-scene {
       perspective: 1600px;
-      width: min(88vw, 480px);
+      width: min(88vw, 490px);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Contenedor 3D del sobre — sin overflow:hidden y sin animar sombras/blur */
     .envelope-body {
       position: relative;
       width: 100%;
@@ -370,7 +440,6 @@
       transform: translate3d(0, 14%, 0);
     }
 
-    /* Partes del sobre que retroceden suavemente en Fase 4 (solo transform y opacity) */
     .env-back,
     .env-pocket {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
@@ -390,21 +459,21 @@
       transform: translate3d(0, 32px, -24px) scale(0.92);
     }
 
-    /* 1. TRASERA INTERIOR DEL SOBRE (Z = -8px, z-index = 1) */
+    /* 1. Trasera interior del sobre */
     .env-back {
       position: absolute;
       inset: 0;
       z-index: 1;
       transform: translate3d(0, 0, -8px);
-      background: linear-gradient(165deg, #F7FAFA 0%, #EDF3F3 100%);
+      background: linear-gradient(165deg, var(--env-paper) 0%, var(--env-paper-dark) 100%);
       border-radius: 4px;
       box-shadow:
-        0 28px 56px -18px rgba(43, 78, 82, 0.16),
-        0 8px 18px -6px rgba(43, 78, 82, 0.08),
-        inset 0 0 0 1px rgba(200, 180, 146, 0.45);
+        0 28px 56px -18px var(--shadow-tint),
+        0 8px 18px -6px color-mix(in srgb, var(--color-acento) 12%, transparent),
+        inset 0 0 0 1px color-mix(in srgb, var(--color-principal) 32%, transparent);
     }
 
-    /* 2. SOLAPA SUPERIOR SOLDADA AL BORDE SUPERIOR (transform-origin: 50% 0%) */
+    /* 2. Solapa superior soldada al borde superior (transform-origin: 50% 0%) */
     .env-flap {
       position: absolute;
       top: 0;
@@ -423,7 +492,6 @@
       transform: translate3d(0, 0, 6px) rotateX(178deg);
     }
 
-    /* Al cruzar los 90deg (~400ms), JS añade .flap-behind para pasarla limpiamente detrás de la tarjeta */
     .envelope-body.flap-behind .env-flap {
       z-index: 2;
       transform: translate3d(0, 0, -5px) rotateX(178deg);
@@ -440,13 +508,13 @@
     .env-flap-front {
       transform: translate3d(0, 0, 0.5px);
       clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFC 82%, #EFF5F5 100%);
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--color-fondo) 82%, var(--env-paper-dark) 100%);
     }
 
     .env-flap-back {
       transform: rotateX(180deg) translate3d(0, 0, 0.5px);
       clip-path: polygon(0% 100%, 100% 100%, 50% 0%);
-      background: linear-gradient(0deg, #FFFFFF 0%, #F2F7F7 100%);
+      background: linear-gradient(0deg, var(--bg-card) 0%, var(--env-paper) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -454,7 +522,7 @@
       padding-bottom: 9%;
     }
 
-    /* 3. RANURA DE LA TARJETA INTERIOR (COPIA EXACTA 1:1 DE #hero-card) */
+    /* 3. Ranura de la tarjeta interior (clon exacto 1:1 de #hero-card) */
     .env-card-slot {
       position: absolute;
       left: 5%;
@@ -472,19 +540,16 @@
       border-radius: 4px;
     }
 
-    /* Fase 3: sale limpiamente POR DELANTE de la solapa abierta (z=2) y desde dentro del bolsillo (z=4) */
     .envelope-body.phase-extract .env-card-slot {
       transform: translate3d(0, -68%, 1px);
     }
 
-    /* Fase 4: pasa al plano frontal (z=30) y hace FLIP zoom fluido hacia #hero-card */
     .envelope-body.phase-zoom .env-card-slot {
       z-index: 30;
       overflow: visible;
       transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Clón 1:1 de #hero-card escalado proporcionalmente dentro del sobre */
     #env-hero-clone {
       transform-origin: center center;
       will-change: transform;
@@ -492,7 +557,7 @@
       flex-shrink: 0;
     }
 
-    /* 4. BOLSILLO FRONTAL EN V (Z = +4px, z-index = 4) */
+    /* 4. Bolsillo frontal en V */
     .env-pocket {
       position: absolute;
       inset: 0;
@@ -502,15 +567,15 @@
       border-radius: 4px;
     }
 
-    /* Sello de lacre marfil/champán perlado con logo.png en Aqua Splash */
+    /* Sello de lacre 3D en color secundario (19-1617 TCX) con logo-marfil.png */
     .wax-seal-btn {
       position: absolute;
       left: 50%;
       top: 56%;
       transform: translate3d(-50%, -50%, 9px);
       z-index: 10;
-      width: 92px;
-      height: 92px;
+      width: 94px;
+      height: 94px;
       border: none;
       background: transparent;
       cursor: pointer;
@@ -526,7 +591,6 @@
       pointer-events: none;
     }
 
-    /* Textos de ayuda del sobre */
     .env-hints {
       transition: opacity 0.25s ease;
       will-change: opacity;
@@ -536,9 +600,7 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       ANIMACIONES DE APARICIÓN SUAVE
-       ============================================================ */
+    /* Animaciones de aparición suave */
     .reveal-item {
       opacity: 0;
       transform: translate3d(0, 16px, 0);
@@ -562,12 +624,15 @@
       cursor: crosshair;
     }
   </style>
+
+  <!-- Hoja externa opcional para cambiar los 4 colores desde GitHub sin tocar este HTML -->
+  <link rel="stylesheet" href="colores.css" />
 </head>
 
-<body class="envelope-locked antialiased selection:bg-aqua/25 selection:text-petrol">
+<body class="envelope-locked antialiased">
 
   <!-- ============================================================
-       DEFINICIONES SVG GLOBALES (ACUARELA, HILO AQUA, AGUJA REALISTA)
+       DEFINICIONES SVG GLOBALES (100% DINÁMICAS CON CSS VARS)
        ============================================================ -->
   <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
     <defs>
@@ -576,11 +641,11 @@
       </filter>
 
       <filter id="stitch-shadow" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0.35" dy="0.65" stdDeviation="0.38" flood-color="#2B4E52" flood-opacity="0.22" />
+        <feDropShadow dx="0.35" dy="0.65" stdDeviation="0.38" flood-color="var(--color-acento)" flood-opacity="0.22" />
       </filter>
 
       <filter id="needle-drop-shadow" x="-40%" y="-80%" width="180%" height="260%">
-        <feDropShadow dx="1.8" dy="3.2" stdDeviation="1.5" flood-color="#2B4E52" flood-opacity="0.28" />
+        <feDropShadow dx="1.8" dy="3.2" stdDeviation="1.5" flood-color="var(--color-acento)" flood-opacity="0.28" />
       </filter>
 
       <linearGradient id="steel-cylinder" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -596,17 +661,18 @@
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
 
-      <radialGradient id="pearl-wax-grad" cx="34%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#FFFEFB" />
-        <stop offset="46%" stop-color="#F5EFE3" />
-        <stop offset="78%" stop-color="#E5D8C2" />
-        <stop offset="100%" stop-color="#CEBC9E" />
+      <!-- Lacre 3D derivado dinámicamente de --color-secundario (19-1617 TCX) -->
+      <radialGradient id="burgundy-wax-grad" cx="32%" cy="28%" r="74%">
+        <stop offset="0%" style="stop-color: var(--secondary-light);" />
+        <stop offset="42%" style="stop-color: var(--color-secundario);" />
+        <stop offset="82%" style="stop-color: var(--secondary-dark);" />
+        <stop offset="100%" style="stop-color: color-mix(in srgb, var(--color-secundario) 55%, #000 45%);" />
       </radialGradient>
 
-      <radialGradient id="hero-wash-aqua" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#7EB5B7" stop-opacity="0.16" />
-        <stop offset="60%" stop-color="#D6E9E9" stop-opacity="0.09" />
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+      <radialGradient id="hero-wash-primary" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color: var(--color-principal); stop-opacity: 0.16;" />
+        <stop offset="65%" style="stop-color: var(--color-principal); stop-opacity: 0.06;" />
+        <stop offset="100%" style="stop-color: var(--color-fondo); stop-opacity: 0;" />
       </radialGradient>
     </defs>
   </svg>
@@ -619,10 +685,10 @@
   </div>
 
   <!-- ============================================================
-       1. PANTALLA DE ENTRADA: SOBRE 3D ULTRA-FLUIDO 60FPS (z-index: 100)
+       1. PANTALLA DE ENTRADA: SOBRE 3D ULTRA-FLUIDO 60FPS
        ============================================================ -->
   <div id="envelope-overlay" role="dialog" aria-label="Abrir invitación de boda de Carla y Diego">
-    <p id="env-top-label" class="env-hints font-sans text-[10px] sm:text-xs tracking-[0.28em] uppercase text-ink mb-6 text-center">
+    <p id="env-top-label" class="env-hints font-sans text-[10px] sm:text-xs tracking-[0.28em] uppercase c-muted mb-6 text-center">
       Invitación de boda · 10 · 09 · 2027
     </p>
 
@@ -635,17 +701,17 @@
         <div class="env-flap">
           <div class="env-flap-front">
             <svg viewBox="0 0 400 160" preserveAspectRatio="none" class="w-full h-full">
-              <polyline points="18,8 200,146 382,8" fill="none" stroke="#5E989B" stroke-width="1.3" opacity="0.16" filter="url(#reverse-blur)" />
-              <polyline points="18,8 200,146 382,8" fill="none" stroke="#5E989B" stroke-width="1.25" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.72" />
+              <polyline points="18,8 200,146 382,8" fill="none" stroke="var(--color-principal)" stroke-width="1.3" opacity="0.16" filter="url(#reverse-blur)" />
+              <polyline points="18,8 200,146 382,8" fill="none" stroke="var(--color-principal)" stroke-width="1.25" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.78" />
             </svg>
           </div>
 
-          <!-- Forro interior con logo.png en Aqua Splash -->
+          <!-- Forro interior con logo-burdeos.png -->
           <div class="env-flap-back">
-            <img src="logo.png" alt="Logo Carla y Diego" data-logo="true"
+            <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
               class="h-11 sm:h-12 w-auto object-contain mb-1"
               style="mix-blend-mode: multiply;" />
-            <span class="font-sans text-[8px] tracking-[0.26em] uppercase text-ink/75">10 · 09 · 2027</span>
+            <span class="font-sans text-[8px] tracking-[0.26em] uppercase c-muted">10 · 09 · 2027</span>
           </div>
         </div>
 
@@ -657,35 +723,37 @@
         <!-- 4. Bolsillo frontal en V -->
         <div class="env-pocket">
           <svg viewBox="0 0 400 270" preserveAspectRatio="none" class="w-full h-full">
-            <polygon points="0,0 200,144 0,270" fill="#FAFDFD" stroke="#DCE7E7" stroke-width="0.9" />
-            <polygon points="400,0 200,144 400,270" fill="#F4F9F9" stroke="#DCE7E7" stroke-width="0.9" />
-            <polygon points="0,270 200,130 400,270" fill="#FFFFFF" stroke="#DCE7E7" stroke-width="0.9" />
-            <line x1="18" y1="258" x2="382" y2="258" stroke="#5E989B" stroke-width="1.2" opacity="0.16" filter="url(#reverse-blur)" />
-            <line x1="18" y1="258" x2="382" y2="258" stroke="#5E989B" stroke-width="1.2" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.68" />
+            <polygon points="0,0 200,144 0,270" fill="var(--color-fondo)" stroke="var(--border-fine)" stroke-width="0.9" />
+            <polygon points="400,0 200,144 400,270" fill="var(--env-paper)" stroke="var(--border-fine)" stroke-width="0.9" />
+            <polygon points="0,270 200,130 400,270" fill="var(--bg-card)" stroke="var(--border-fine)" stroke-width="0.9" />
+            <line x1="18" y1="258" x2="382" y2="258" stroke="var(--color-principal)" stroke-width="1.2" opacity="0.16" filter="url(#reverse-blur)" />
+            <line x1="18" y1="258" x2="382" y2="258" stroke="var(--color-principal)" stroke-width="1.2" stroke-dasharray="10 24" stroke-linecap="round" opacity="0.72" />
           </svg>
         </div>
 
-        <!-- Sello de lacre marfil/champán perlado con logo.png -->
+        <!-- Sello de lacre 3D burdeos (19-1617 TCX) con logo-marfil.png -->
         <button id="wax-seal-btn" class="wax-seal-btn" aria-label="Pulsar el sello de lacre para abrir la invitación">
           <div class="relative w-full h-full flex items-center justify-center">
-            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_6px_12px_rgba(43,78,82,0.18)]">
-              <path d="M60,7 C75,6 90,12 99,23 C109,34 114,48 112,63 C110,79 101,94 88,103 C74,112 58,115 43,110 C27,105 15,94 9,79 C4,64 7,47 16,33 C25,19 43,8 60,7 Z" fill="url(#pearl-wax-grad)" />
-              <circle cx="60" cy="60" r="42" fill="none" stroke="#C8B492" stroke-width="1.5" opacity="0.65" />
-              <circle cx="60" cy="60" r="39.5" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.78" />
+            <svg viewBox="0 0 120 120" class="w-full h-full" style="filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--color-secundario) 42%, transparent));">
+              <path d="M60,6 C76,5 91,11 100,22 C110,34 115,48 113,63 C111,79 102,94 88,104 C74,113 58,116 42,111 C26,106 14,94 8,79 C3,64 6,46 15,32 C25,18 43,7 60,6 Z" fill="url(#burgundy-wax-grad)" />
+              <!-- Relieve interno del borde de cera -->
+              <circle cx="60" cy="60" r="42" fill="none" stroke="var(--secondary-dark)" stroke-width="2" opacity="0.65" />
+              <circle cx="60" cy="60" r="39.5" fill="none" stroke="var(--color-fondo)" stroke-width="0.9" opacity="0.28" />
             </svg>
-            <img src="logo.png" alt="Logo Carla y Diego" data-logo="true"
-              class="absolute w-[62%] h-[62%] object-contain pointer-events-none"
-              style="mix-blend-mode: multiply; filter: contrast(1.08);" />
+            <!-- logo-marfil.png SIN mix-blend-mode: multiply -->
+            <img src="logo-marfil.png" alt="Logo Carla y Diego en marfil" data-logo="marfil"
+              class="absolute w-[60%] h-[60%] object-contain pointer-events-none"
+              style="filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));" />
           </div>
         </button>
       </div>
     </div>
 
     <div id="env-bottom-hints" class="env-hints mt-9 flex flex-col items-center gap-2.5">
-      <button id="open-hint-btn" class="font-sans text-[11px] tracking-[0.22em] uppercase text-petrol hover:text-aquadeep transition-colors stitched-link">
+      <button id="open-hint-btn" class="font-sans text-[11px] tracking-[0.22em] uppercase c-secondary stitched-link">
         Pulsa el lacre para abrir
       </button>
-      <button id="skip-envelope-btn" class="font-sans text-[10px] tracking-[0.18em] uppercase text-ink/75 hover:text-aquadeep transition-colors">
+      <button id="skip-envelope-btn" class="font-sans text-[10px] tracking-[0.18em] uppercase c-muted hover:opacity-100 opacity-80 transition-opacity">
         Ir directo a la invitación
       </button>
     </div>
@@ -695,24 +763,25 @@
        2. MENÚ SUPERIOR FIJO MOBILE-FIRST (z-index: 50)
        ============================================================ -->
   <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
-    <div class="bg-white/92 backdrop-blur-md border-b border-aqua/20 shadow-[0_4px_20px_-10px_rgba(43,78,82,0.08)]">
+    <div class="backdrop-blur-md border-b b-primary" style="background-color: color-mix(in srgb, var(--color-fondo) 92%, transparent); box-shadow: 0 4px 20px -10px var(--shadow-tint);">
       <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-        <a href="#cuenta-atras" class="shrink-0 flex items-center" aria-label="Inicio">
-          <img src="logo.png" alt="Carla y Diego" data-logo="true"
+        <a href="#inicio" class="shrink-0 flex items-center" aria-label="Inicio">
+          <img src="logo-burdeos.png" alt="Carla y Diego" data-logo="burdeos"
             class="h-8 sm:h-10 w-auto object-contain"
             style="mix-blend-mode: multiply;" />
         </a>
 
-        <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-1" aria-label="Navegación principal">
-          <a href="#cuenta-atras" class="nav-link stitched-link is-active whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-ink hover:text-aquadeep">Cuenta atrás</a>
-          <a href="#nosotros" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-ink hover:text-aquadeep">Nosotros</a>
-          <a href="#itinerario" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-ink hover:text-aquadeep">Itinerario</a>
-          <a href="#como-llegar" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-ink hover:text-aquadeep">Mapa &amp; Bus</a>
-          <a href="#juegos" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-ink hover:text-aquadeep">Juegos</a>
-          <a href="#rsvp" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.15em] uppercase text-aquadeep font-medium">Asistencia</a>
+        <nav class="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar py-1" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link stitched-link is-active whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Inicio</a>
+          <a href="#nosotros" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Nosotros</a>
+          <a href="#itinerario" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Itinerario</a>
+          <a href="#mapa" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Mapa</a>
+          <a href="#guia" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Guía</a>
+          <a href="#juegos" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Juegos</a>
+          <a href="#confirmar" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-secondary font-medium">Confirmar</a>
         </nav>
 
-        <button id="nav-replay-envelope" type="button" class="shrink-0 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase text-ink hover:text-aquadeep border border-dashed border-aqua rounded-full px-2.5 py-1 transition-colors whitespace-nowrap">
+        <button id="nav-replay-envelope" type="button" class="shrink-0 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase c-muted border border-dashed b-primary rounded-full px-2.5 py-1 transition-colors whitespace-nowrap hover:opacity-100">
           Ver sobre
         </button>
       </div>
@@ -724,78 +793,83 @@
        ============================================================ -->
   <main id="wedding-main" class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16">
 
-    <!-- Capa del Hilo Conductor Orgánico + 6 Motivos Bordados Progresivos + Aguja Realista (z-index: 2, DETRÁS de tarjetas) -->
+    <!-- Capa del Hilo Conductor Orgánico + 6 Motivos Bordados + Aguja Realista (z-index: 2, DETRÁS de tarjetas) -->
     <svg id="thread-layer" aria-hidden="true"></svg>
 
     <!-- ==========================================================
          SECCIÓN 1 — TARJETA FÍSICA 1 (#hero-card, z-index: 12)
-         Es la réplica exacta 1:1 de la tarjeta que sale del sobre.
+         Con logo-burdeos.png y el BRINDIS BORDADO recuperado.
          ========================================================== -->
-    <section id="cuenta-atras" data-section="cuenta-atras" class="relative pt-2 pb-10 sm:pb-14">
-      <div id="hero-card" class="physical-card px-5 py-10 sm:px-14 sm:py-14 text-center overflow-hidden">
-        <!-- Esquinas con puntada fina Aqua Splash -->
+    <section id="inicio" data-section="inicio" class="relative pt-2 pb-10 sm:pb-14">
+      <div id="hero-card" class="physical-card px-5 py-9 sm:px-14 sm:py-12 text-center overflow-hidden">
+        <!-- Esquinas con puntada fina -->
         <div id="hero-sprig-tl" class="absolute top-2.5 left-2.5 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-85"></div>
         <div id="hero-sprig-br" class="absolute bottom-2.5 right-2.5 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-85"></div>
 
         <div class="relative z-10 max-w-xl mx-auto">
-          <!-- Monograma bordado logo.png con halo acuarela Aqua Splash -->
-          <div class="relative w-32 h-24 sm:w-40 sm:h-28 mx-auto mb-3 flex items-center justify-center">
-            <svg viewBox="0 0 200 140" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <ellipse cx="100" cy="70" rx="82" ry="50" fill="url(#hero-wash-aqua)" filter="url(#watercolor-wash)" />
-            </svg>
-            <img src="logo.png" alt="Logo Carla y Diego" data-logo="true"
-              class="relative z-10 h-20 sm:h-24 w-auto object-contain"
+          <!-- Monograma compacto logo-burdeos.png -->
+          <div class="flex justify-center mb-2">
+            <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
+              class="h-12 sm:h-14 w-auto object-contain"
               style="mix-blend-mode: multiply;" />
           </div>
 
-          <p class="font-sans text-[10px] sm:text-xs tracking-[0.3em] uppercase text-aquamid mb-2">
+          <!-- BRINDIS BORDADO RECUPERADO: pieza central nada más abrir -->
+          <div class="relative w-44 h-32 sm:w-56 sm:h-40 mx-auto mb-2 flex items-center justify-center">
+            <svg viewBox="0 0 220 150" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+              <ellipse cx="110" cy="80" rx="92" ry="52" fill="url(#hero-wash-primary)" filter="url(#watercolor-wash)" />
+            </svg>
+            <div id="hero-brindis-mount" class="relative z-10 w-full h-full"></div>
+          </div>
+
+          <p class="font-sans text-[10px] sm:text-xs tracking-[0.3em] uppercase c-primary-dark mb-1.5">
             Nos casamos
           </p>
 
-          <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-petrol leading-none mb-3">
+          <h1 class="font-script text-6xl sm:text-7xl md:text-8xl c-secondary leading-none mb-3">
             Carla &amp; Diego
           </h1>
 
-          <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 px-5 py-2 border-y border-dashed border-aqua/65 mb-3">
-            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase text-petrol">10</span>
-            <span class="text-sand text-xs">·</span>
-            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase text-petrol">Septiembre</span>
-            <span class="text-sand text-xs">·</span>
-            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase text-petrol">2027</span>
+          <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 px-5 py-2 border-y border-dashed b-primary mb-3">
+            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase c-ink">10</span>
+            <span class="c-secondary text-xs">·</span>
+            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase c-ink">Septiembre</span>
+            <span class="c-secondary text-xs">·</span>
+            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase c-ink">2027</span>
           </div>
 
-          <p class="font-serif italic text-base sm:text-xl text-ink mb-8 leading-relaxed">
+          <p class="font-serif italic text-base sm:text-xl c-muted mb-7 leading-relaxed">
             Templo Votivo del Mar (Panxón) · Pazo de Cea (Nigrán)
           </p>
 
           <!-- Cuenta atrás en vivo -->
-          <div class="relative py-5 px-3 sm:px-6 border-y border-dashed border-sand/65 bg-aquawash/45 rounded mb-8">
+          <div class="relative py-5 px-3 sm:px-6 border-y border-dashed b-primary bg-paper-tint rounded mb-7">
             <div class="grid grid-cols-4 gap-2 sm:gap-5">
               <div>
-                <div data-cd="days" class="font-serif text-3xl sm:text-5xl text-petrol font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-ink mt-2">Días</div>
+                <div data-cd="days" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
+                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Días</div>
               </div>
               <div>
-                <div data-cd="hours" class="font-serif text-3xl sm:text-5xl text-petrol font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-ink mt-2">Horas</div>
+                <div data-cd="hours" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
+                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Horas</div>
               </div>
               <div>
-                <div data-cd="minutes" class="font-serif text-3xl sm:text-5xl text-petrol font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-ink mt-2">Minutos</div>
+                <div data-cd="minutes" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
+                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Min</div>
               </div>
               <div>
-                <div data-cd="seconds" class="font-serif text-3xl sm:text-5xl text-petrol font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-ink mt-2">Segundos</div>
+                <div data-cd="seconds" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
+                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Seg</div>
               </div>
             </div>
           </div>
 
           <button id="download-ics-btn" type="button" class="btn-stitched">
-            <svg class="w-4 h-4 text-aquadeep" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <svg class="w-4 h-4 c-accent" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
               <rect x="3" y="4" width="18" height="18" rx="2" stroke-dasharray="4 2" />
               <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
-            <span>Guardar fecha en el calendario</span>
+            <span>Añadir al calendario (.ics)</span>
           </button>
         </div>
       </div>
@@ -806,15 +880,14 @@
          ========================================================== -->
     <section id="nosotros" data-section="nosotros" class="open-section py-10 sm:py-16">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center reveal-item">
-        <!-- Retrato bordado Foto-carla.png mirando hacia la derecha -->
+        <!-- Retrato bordado Foto-carla.png -->
         <div class="md:col-span-5 flex justify-center">
           <div class="relative w-full max-w-[300px] sm:max-w-[340px] p-3">
-            <!-- Puntadas sutiles en las esquinas -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 380" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M 10,36 L 10,10 L 36,10" fill="none" stroke="#7EB5B7" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 264,10 L 290,10 L 290,36" fill="none" stroke="#C8B492" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 10,344 L 10,370 L 36,370" fill="none" stroke="#C8B492" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 264,370 L 290,370 L 290,344" fill="none" stroke="#7EB5B7" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" />
+              <path d="M 10,36 L 10,10 L 36,10" fill="none" stroke="var(--color-principal)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" />
+              <path d="M 264,10 L 290,10 L 290,36" fill="none" stroke="var(--color-secundario)" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="round" />
+              <path d="M 10,344 L 10,370 L 36,370" fill="none" stroke="var(--color-secundario)" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="round" />
+              <path d="M 264,370 L 290,370 L 290,344" fill="none" stroke="var(--color-principal)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" />
             </svg>
             <img id="carla-portrait-img" src="Foto-carla.png" alt="Retrato bordado de Carla"
               class="w-full h-auto object-contain block"
@@ -822,36 +895,36 @@
           </div>
         </div>
 
-        <!-- Texto editorial cercano + Mini Tarjeta 1 -->
+        <!-- Texto editorial + Mini Tarjeta 1 -->
         <div class="md:col-span-7 text-center md:text-left px-1">
-          <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-aquamid block mb-2">
+          <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-2">
             Dos hilos, una historia
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl text-aquadeep mb-4 leading-tight">
+          <h2 class="font-script text-5xl sm:text-6xl c-secondary mb-4 leading-tight">
             Cuenta atrás hacia Panxón
           </h2>
-          <p class="font-serif text-xl sm:text-2xl text-petrol/95 leading-relaxed mb-3">
+          <p class="font-serif text-xl sm:text-2xl c-ink leading-relaxed mb-3">
             Qué alegría compartir este día en nuestra tierra, frente al mar de Panxón y bajo los jardines del Pazo de Cea.
           </p>
-          <p class="font-sans text-xs sm:text-sm text-ink leading-relaxed mb-8">
+          <p class="font-sans text-xs sm:text-sm c-muted leading-relaxed mb-8">
             Hemos reunido aquí todo lo que necesitáis para organizaros: horarios, autobuses desde Vigo y Pontevedra, mapas y algún que otro juego para ir entrando en ambiente.
           </p>
 
-          <!-- Mini Tarjeta 1 (z-index: 12, tapa el hilo al pasar detrás) -->
+          <!-- Mini Tarjeta 1 (z-index: 12) -->
           <div id="mini-note-1" class="flex justify-center md:justify-start">
             <div class="mini-note tilt-left w-full max-w-sm px-7 py-7 text-center overflow-hidden">
-              <svg viewBox="0 0 80 42" class="w-14 h-8 mx-auto mb-1 text-aquamid" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M 35,26 L 35,38 C 35,40 45,40 45,38 L 45,26 Z" stroke-dasharray="4 2" />
-                <path d="M 40,26 C 38,18 32,12 26,9 M 40,26 C 41,16 44,10 48,6 M 40,26 C 46,19 54,16 59,12" stroke="#7EB5B7" stroke-dasharray="4 2.5" />
+              <svg viewBox="0 0 90 42" class="w-16 h-8 mx-auto mb-1" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M 28,24 L 28,36 C 28,38 36,38 36,36 L 36,24 L 34,18 L 34,12 L 30,12 L 30,18 Z" stroke="var(--color-secundario)" stroke-dasharray="4 2" />
+                <path d="M 48,34 C 52,24 58,16 66,10 M 54,26 C 60,26 64,22 60,18 M 58,18 C 52,16 52,10 58,12" stroke="var(--color-principal)" stroke-dasharray="4 2.5" />
               </svg>
-              <p class="font-script text-3xl sm:text-[34px] text-aquadeep leading-snug relative z-10">
+              <p class="font-script text-3xl sm:text-[34px] c-secondary leading-snug relative z-10">
                 Nos mueve el amor,<br />
                 nos empuja el café<br />
                 y nos salva el vino
               </p>
               <div class="mt-4 flex items-center justify-center gap-2">
-                <img src="logo.png" alt="Logo Carla y Diego" data-logo="true" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
-                <span class="font-serif italic text-xs tracking-[0.2em] text-aquadeep/80">· 10.09.27</span>
+                <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
+                <span class="font-serif italic text-xs tracking-[0.2em] c-secondary opacity-80">· 10.09.27</span>
               </div>
             </div>
           </div>
@@ -860,86 +933,74 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 3 — LIENZO ABIERTO: ITINERARIO DEL GRAN DÍA (6 MOMENTOS)
+         SECCIÓN 3 — LIENZO ABIERTO: ITINERARIO ZIG-ZAG (5 MOMENTOS)
          ========================================================== -->
     <section id="itinerario" data-section="itinerario" class="open-section py-12 sm:py-16">
       <div class="text-center mb-12 reveal-item">
-        <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-aquamid block mb-1">
+        <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-1">
           Viernes 10 de septiembre
         </span>
-        <h2 class="font-script text-5xl sm:text-6xl text-petrol">El Itinerario</h2>
-        <p class="font-serif italic text-lg text-ink mt-1">Puntada a puntada, así viviremos el gran día</p>
+        <h2 class="font-script text-5xl sm:text-6xl c-secondary">El Itinerario</h2>
+        <p class="font-serif italic text-lg c-muted mt-1">Puntada a puntada, así viviremos el gran día</p>
       </div>
 
-      <div class="max-w-2xl mx-auto space-y-9 sm:space-y-11 px-2">
-        <!-- 18:00 -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+      <div class="max-w-3xl mx-auto space-y-9 sm:space-y-12 px-2">
+        <!-- 18:00 Izquierda -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:mr-auto">
           <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="ceremony"></div>
-          <div class="border-b border-dashed border-aqua/45 pb-6 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-aquadeep font-medium">18:00 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-petrol mt-0.5">Ceremonia</h3>
-            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
-              <strong>Templo Votivo del Mar (Panxón, Nigrán).</strong> Nos damos el «sí, quiero» junto al mar. Los autobuses de Vigo y Pontevedra os dejarán puntuales en la puerta.
+          <div class="border-b border-dashed b-primary pb-5 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">18:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Ceremonia</h3>
+            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
+              <strong class="c-ink font-medium">Templo Votivo del Mar (Panxón).</strong> Nos damos el «sí, quiero» junto al mar. Los autobuses de Vigo y Pontevedra os dejarán puntuales en la puerta.
             </p>
           </div>
         </div>
 
-        <!-- 19:30 -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+        <!-- 19:30 Derecha -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:ml-auto">
           <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="cocktail"></div>
-          <div class="border-b border-dashed border-aqua/45 pb-6 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-aquadeep font-medium">19:30 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-petrol mt-0.5">Cóctel de bienvenida</h3>
-            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
-              <strong>Jardines del Pazo de Cea.</strong> Primeros brindis al atardecer con música en directo y aperitivos gallegos.
+          <div class="border-b border-dashed b-primary pb-5 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">19:30 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Cóctel de bienvenida</h3>
+            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
+              <strong class="c-ink font-medium">Jardines del Pazo de Cea (Nigrán).</strong> Primeros brindis al atardecer con música en directo y aperitivos gallegos.
             </p>
           </div>
         </div>
 
-        <!-- 21:30 -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+        <!-- 21:00 Izquierda -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:mr-auto">
           <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="dinner"></div>
-          <div class="border-b border-dashed border-aqua/45 pb-6 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-aquadeep font-medium">21:30 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-petrol mt-0.5">Cena</h3>
-            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
-              Celebración y sobremesa en el Pazo: buen producto, risas compartidas y alguna que otra sorpresa.
+          <div class="border-b border-dashed b-primary pb-5 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">21:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Cena y celebración</h3>
+            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
+              <strong class="c-ink font-medium">Pazo de Cea.</strong> Buen producto, sobremesa larga, risas compartidas y alguna que otra sorpresa.
             </p>
           </div>
         </div>
 
-        <!-- 23:30 -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+        <!-- 23:30 Derecha -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:ml-auto">
           <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="dance"></div>
-          <div class="border-b border-dashed border-aqua/45 pb-6 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-aquadeep font-medium">23:30 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-petrol mt-0.5">Brindis y primer baile</h3>
-            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
-              Comienza la magia: levantamos las copas juntos y abrimos la pista para dar paso a la noche.
+          <div class="border-b border-dashed b-primary pb-5 flex-1">
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">23:30 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Brindis y primer baile</h3>
+            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
+              Levantamos las copas juntos y abrimos la pista para dar paso a la noche.
             </p>
           </div>
         </div>
 
-        <!-- 00:00 -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-6">
+        <!-- 00:00 Izquierda -->
+        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:mr-auto">
           <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="party"></div>
-          <div class="border-b border-dashed border-aqua/45 pb-6 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-aquadeep font-medium">00:00 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-petrol mt-0.5">Barra libre y fiesta</h3>
-            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
-              Música sin pausa, temazos de ayer y hoy y ganas de gastar la suela hasta que el cuerpo aguante.
-            </p>
-          </div>
-        </div>
-
-        <!-- 02:30 -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-6">
-          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="bus"></div>
           <div class="flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase text-aquadeep font-medium">02:30 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl text-petrol mt-0.5">Recena y regreso</h3>
-            <p class="text-xs sm:text-sm text-ink mt-1 leading-relaxed">
-              Recena de madrugada para recargar fuerzas y servicios escalonados de autobús de vuelta a Vigo y Pontevedra.
+            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">00:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Barra libre, música y recena</h3>
+            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
+              Temazos de ayer y hoy, recena de madrugada para recargar fuerzas y autobuses escalonados de vuelta a Vigo y Pontevedra.
             </p>
           </div>
         </div>
@@ -947,80 +1008,79 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 4 — TARJETA POSTAL ILUSTRADA (.postal-card, z-index: 12)
+         SECCIÓN 4 — POSTAL ILUSTRADA EN ACUARELA (#mapa, z-index: 12)
          ========================================================== -->
-    <section id="como-llegar" data-section="como-llegar" class="relative py-12 sm:py-16">
+    <section id="mapa" data-section="mapa" class="relative py-12 sm:py-16">
       <div id="postal-card" class="physical-card postal-card p-6 sm:p-11 reveal-item">
         <div class="text-center mb-6">
-          <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-aquamid block mb-1">
+          <span class="font-sans text-[10px] tracking-[0.26em] uppercase c-primary-dark block mb-1">
             De Panxón a Nigrán
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl text-petrol">Mapa y Ubicaciones</h2>
+          <h2 class="font-script text-5xl sm:text-6xl c-secondary">Mapa y Ubicaciones</h2>
         </div>
 
-        <!-- Ilustración en acuarela SVG: Templo Votivo del Mar -> ruta bordada Aqua -> Pazo de Cea -->
+        <!-- Acuarela SVG con lavados dinámicos en los 3 colores del tema -->
         <div class="w-full max-w-2xl mx-auto mb-7">
           <svg viewBox="0 0 640 280" class="w-full h-auto overflow-visible" role="img" aria-label="Mapa ilustrado en acuarela desde el Templo Votivo del Mar en Panxón hasta el Pazo de Cea en Nigrán">
-            <!-- Lavados suaves de acuarela Aqua Splash, eucalipto y arena -->
-            <ellipse cx="145" cy="195" rx="128" ry="52" fill="#7EB5B7" opacity="0.2" filter="url(#watercolor-wash)" />
-            <ellipse cx="485" cy="145" rx="135" ry="88" fill="#89A99B" opacity="0.18" filter="url(#watercolor-wash)" />
-            <ellipse cx="315" cy="150" rx="95" ry="48" fill="#C8B492" opacity="0.13" filter="url(#watercolor-wash)" />
+            <ellipse cx="145" cy="195" rx="128" ry="52" fill="var(--color-acento)" opacity="0.14" filter="url(#watercolor-wash)" />
+            <ellipse cx="485" cy="145" rx="135" ry="88" fill="var(--color-principal)" opacity="0.22" filter="url(#watercolor-wash)" />
+            <ellipse cx="315" cy="150" rx="95" ry="48" fill="var(--color-secundario)" opacity="0.09" filter="url(#watercolor-wash)" />
 
             <!-- Izquierda: Templo Votivo del Mar (Panxón) -->
             <g transform="translate(36, 36)">
               <g filter="url(#watercolor-wash)">
-                <rect x="44" y="88" width="88" height="62" fill="#F2F0EC" stroke="#8C9696" stroke-width="1" />
-                <polygon points="38,90 88,58 138,90" fill="#C8B492" opacity="0.72" />
-                <rect x="74" y="28" width="28" height="44" fill="#ECEAE5" stroke="#8C9696" stroke-width="1" />
-                <polygon points="71,30 88,12 105,30" fill="#B49F7E" opacity="0.78" />
-                <path d="M 79,150 L 79,122 C 79,113 97,113 97,122 L 97,150 Z" fill="#5E989B" opacity="0.65" />
-                <circle cx="88" cy="98" r="7" fill="#FFFFFF" stroke="#8C9696" stroke-width="0.9" />
+                <rect x="44" y="88" width="88" height="62" fill="var(--color-fondo)" stroke="var(--ink-muted)" stroke-width="1" />
+                <polygon points="38,90 88,58 138,90" fill="var(--color-secundario)" opacity="0.58" />
+                <rect x="74" y="28" width="28" height="44" fill="var(--env-paper)" stroke="var(--ink-muted)" stroke-width="1" />
+                <polygon points="71,30 88,12 105,30" fill="var(--color-secundario)" opacity="0.68" />
+                <path d="M 79,150 L 79,122 C 79,113 97,113 97,122 L 97,150 Z" fill="var(--color-acento)" opacity="0.65" />
+                <circle cx="88" cy="98" r="7" fill="var(--bg-card)" stroke="var(--ink-muted)" stroke-width="0.9" />
               </g>
-              <path d="M 18,164 Q 36,156 54,164 T 90,164 T 126,164 T 162,164" fill="none" stroke="#5E989B" stroke-width="1.35" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.82" />
-              <text x="88" y="190" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="#2B4E52">Templo Votivo del Mar</text>
-              <text x="88" y="206" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="#5A6566">PANXÓN · 18:00 H</text>
+              <path d="M 18,164 Q 36,156 54,164 T 90,164 T 126,164 T 162,164" fill="none" stroke="var(--color-acento)" stroke-width="1.35" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.8" />
+              <text x="88" y="190" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="20" fill="var(--color-secundario)">Templo Votivo del Mar</text>
+              <text x="88" y="206" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="var(--ink-muted)">PANXÓN · 18:00 H</text>
             </g>
 
-            <!-- Carretera punteada bordada en Aqua Splash -->
+            <!-- Carretera punteada bordada -->
             <path d="M 188,150 C 242,135 248,92 312,92 C 372,92 374,132 426,142"
-              fill="none" stroke="#5E989B" stroke-width="1.85" stroke-dasharray="8 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
+              fill="none" stroke="var(--color-principal)" stroke-width="1.9" stroke-dasharray="8 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
             <g transform="translate(310, 74)">
-              <rect x="-46" y="-11" width="92" height="21" rx="2" fill="#FFFFFF" stroke="#7EB5B7" stroke-width="0.9" opacity="0.96" />
-              <text x="0" y="3" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="13" fill="#3F7377">10 min en bus</text>
+              <rect x="-46" y="-11" width="92" height="21" rx="2" fill="var(--bg-card)" stroke="var(--color-principal)" stroke-width="0.9" opacity="0.96" />
+              <text x="0" y="3" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="13" fill="var(--color-secundario)">10 min en bus</text>
             </g>
 
             <!-- Derecha: Pazo de Cea (Nigrán) -->
             <g transform="translate(400, 26)">
-              <path d="M 28,176 C 16,144 18,98 30,44 C 42,98 42,144 34,176 Z" fill="#6F948A" opacity="0.62" filter="url(#watercolor-wash)" />
-              <path d="M 176,176 C 164,144 166,98 178,46 C 190,98 190,144 182,176 Z" fill="#6F948A" opacity="0.62" filter="url(#watercolor-wash)" />
+              <path d="M 28,176 C 16,144 18,98 30,44 C 42,98 42,144 34,176 Z" fill="var(--color-principal)" opacity="0.62" filter="url(#watercolor-wash)" />
+              <path d="M 176,176 C 164,144 166,98 178,46 C 190,98 190,144 182,176 Z" fill="var(--color-principal)" opacity="0.62" filter="url(#watercolor-wash)" />
               <g filter="url(#watercolor-wash)">
-                <rect x="52" y="96" width="102" height="62" fill="#F4F2EE" stroke="#8C9696" stroke-width="1" />
-                <polygon points="46,98 103,72 160,98" fill="#C8B492" opacity="0.72" />
-                <path d="M 94,158 L 94,132 C 94,125 112,125 112,132 L 112,158 Z" fill="#5E989B" opacity="0.68" />
-                <rect x="64" y="108" width="14" height="17" fill="#FFFFFF" stroke="#8C9696" stroke-width="0.9" />
-                <rect x="128" y="108" width="14" height="17" fill="#FFFFFF" stroke="#8C9696" stroke-width="0.9" />
+                <rect x="52" y="96" width="102" height="62" fill="var(--color-fondo)" stroke="var(--ink-muted)" stroke-width="1" />
+                <polygon points="46,98 103,72 160,98" fill="var(--color-secundario)" opacity="0.58" />
+                <path d="M 94,158 L 94,132 C 94,125 112,125 112,132 L 112,158 Z" fill="var(--color-acento)" opacity="0.65" />
+                <rect x="64" y="108" width="14" height="17" fill="var(--bg-card)" stroke="var(--ink-muted)" stroke-width="0.9" />
+                <rect x="128" y="108" width="14" height="17" fill="var(--bg-card)" stroke="var(--ink-muted)" stroke-width="0.9" />
               </g>
-              <ellipse cx="70" cy="160" rx="16" ry="6" fill="#7EB5B7" opacity="0.4" filter="url(#watercolor-wash)" />
-              <ellipse cx="136" cy="160" rx="16" ry="6" fill="#7EB5B7" opacity="0.4" filter="url(#watercolor-wash)" />
+              <ellipse cx="70" cy="160" rx="16" ry="6" fill="var(--color-principal)" opacity="0.45" filter="url(#watercolor-wash)" />
+              <ellipse cx="136" cy="160" rx="16" ry="6" fill="var(--color-principal)" opacity="0.45" filter="url(#watercolor-wash)" />
 
-              <text x="103" y="200" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="#2B4E52">Pazo de Cea</text>
-              <text x="103" y="216" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="#5A6566">NIGRÁN · 19:30 H</text>
+              <text x="103" y="200" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="var(--color-secundario)">Pazo de Cea</text>
+              <text x="103" y="216" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="var(--ink-muted)">NIGRÁN · 19:30 H</text>
             </g>
           </svg>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center max-w-2xl mx-auto">
-          <div class="p-4 rounded bg-aquawash/40 border border-dashed border-aqua/50">
-            <h3 class="font-serif text-xl text-petrol">Templo Votivo del Mar</h3>
-            <p class="text-xs text-ink mt-1 mb-4">Rúa Gaiteiro, Panxón · 36340 Nigrán, Pontevedra</p>
+          <div class="p-4 rounded bg-paper-tint border border-dashed b-primary">
+            <h3 class="font-serif text-xl c-secondary">Templo Votivo del Mar</h3>
+            <p class="text-xs c-muted mt-1 mb-4">Rúa Gaiteiro, Panxón · 36340 Nigrán</p>
             <a href="https://maps.google.com/?q=Templo+Votivo+del+Mar+Panxon+Nigran" target="_blank" rel="noopener noreferrer" class="btn-stitched w-full">
               Abrir en Google Maps
             </a>
           </div>
-          <div class="p-4 rounded bg-aquawash/40 border border-dashed border-aqua/50">
-            <h3 class="font-serif text-xl text-petrol">Pazo de Cea</h3>
-            <p class="text-xs text-ink mt-1 mb-4">Camiño de Cea, 1 · 36350 Nigrán, Pontevedra</p>
-            <a href="https://maps.google.com/?q=Pazo+de+Cea+Nigran" target="_blank" rel="noopener noreferrer" class="btn-aqua w-full !py-2.5 !text-[11px]">
+          <div class="p-4 rounded bg-paper-tint border border-dashed b-primary">
+            <h3 class="font-serif text-xl c-secondary">Pazo de Cea</h3>
+            <p class="text-xs c-muted mt-1 mb-4">Camiño de Cea, 1 · 36350 Nigrán</p>
+            <a href="https://maps.google.com/?q=Pazo+de+Cea+Nigran" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full !py-2.5 !text-[11px]">
               Abrir en Google Maps
             </a>
           </div>
@@ -1029,41 +1089,38 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 5 — LIENZO ABIERTO: GUÍA PRÁCTICA & AUTOBUSES + MINI TARJETA 2
+         SECCIÓN 5 — LIENZO ABIERTO: GUÍA PRÁCTICA + MINI TARJETA 2
          ========================================================== -->
-    <section id="guia-bus" class="open-section py-12 sm:py-16">
+    <section id="guia" data-section="guia" class="open-section py-12 sm:py-16">
       <div class="text-center mb-10 reveal-item">
-        <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-aquamid block mb-1">
+        <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-1">
           Todo pensado para disfrutar
         </span>
-        <h2 class="font-script text-5xl sm:text-6xl text-petrol">Guía Práctica &amp; Autobuses</h2>
+        <h2 class="font-script text-5xl sm:text-6xl c-secondary">Guía Práctica</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 reveal-item">
-        <!-- Bloque 1: Vigo -->
-        <div class="md:pr-7 md:border-r md:border-dashed md:border-aqua/60 pb-7 md:pb-0 border-b md:border-b-0 border-dashed border-aqua/60">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-aquadeep font-medium block mb-2">Autobuses · Vigo</span>
-          <h3 class="font-serif text-2xl text-petrol mb-2">Desde Vigo</h3>
-          <p class="text-xs sm:text-sm text-ink leading-relaxed">
-            Ida directa al Templo Votivo del Mar con paradas estimadas en <strong>Plaza de España</strong>, <strong>Plaza América</strong> y <strong>Urzáiz / Vialia</strong>. Traslado posterior al Pazo de Cea y vueltas escalonadas de madrugada.
+        <div class="md:pr-7 md:border-r md:border-dashed b-primary pb-7 md:pb-0 border-b md:border-b-0 border-dashed">
+          <span class="font-sans text-[10px] tracking-[0.22em] uppercase c-accent font-medium block mb-2">Transporte</span>
+          <h3 class="font-serif text-2xl c-secondary mb-2">Autobuses (Vigo y Pontevedra)</h3>
+          <p class="text-xs sm:text-sm c-muted leading-relaxed">
+            Ida directa a la ceremonia en Panxón desde <strong class="c-ink font-medium">Vigo</strong> y <strong class="c-ink font-medium">Pontevedra</strong>, traslado posterior al Pazo de Cea y regresos escalonados de madrugada.
           </p>
         </div>
 
-        <!-- Bloque 2: Pontevedra -->
-        <div class="md:px-7 md:border-r md:border-dashed md:border-aqua/60 pb-7 md:pb-0 border-b md:border-b-0 border-dashed border-aqua/60">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-aquadeep font-medium block mb-2">Autobuses · Pontevedra</span>
-          <h3 class="font-serif text-2xl text-petrol mb-2">Desde Pontevedra</h3>
-          <p class="text-xs sm:text-sm text-ink leading-relaxed">
-            Ida directa al Templo Votivo del Mar con salida desde zona <strong>Estación / Plaza de Galicia / Campolongo</strong>, traslado posterior al Pazo de Cea y regreso al finalizar la fiesta.
+        <div class="md:px-7 md:border-r md:border-dashed b-primary pb-7 md:pb-0 border-b md:border-b-0 border-dashed">
+          <span class="font-sans text-[10px] tracking-[0.22em] uppercase c-accent font-medium block mb-2">Vestimenta</span>
+          <h3 class="font-serif text-2xl c-secondary mb-2">Dress code y brisa atlántica</h3>
+          <p class="text-xs sm:text-sm c-muted leading-relaxed">
+            Elegante y cómodo para jardín de piedra y césped. En septiembre la brisa atlántica refresca al caer la noche: recomendamos <strong class="c-ink font-medium">algo de abrigo ligero</strong>.
           </p>
         </div>
 
-        <!-- Bloque 3: Clima & Calzado -->
         <div class="md:pl-7">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-aquadeep font-medium block mb-2">Consejos</span>
-          <h3 class="font-serif text-2xl text-petrol mb-2">Clima y calzado</h3>
-          <p class="text-xs sm:text-sm text-ink leading-relaxed">
-            Septiembre en las Rías Baixas refresca al caer la noche cerca del mar. Recomendamos traer <strong>algo de abrigo ligero</strong> y <strong>calzado cómodo o tacón ancho</strong> para el jardín de piedra y césped del Pazo.
+          <span class="font-sans text-[10px] tracking-[0.22em] uppercase c-accent font-medium block mb-2">Logística</span>
+          <h3 class="font-serif text-2xl c-secondary mb-2">Parking y alojamiento</h3>
+          <p class="text-xs sm:text-sm c-muted leading-relaxed">
+            El Pazo de Cea cuenta con <strong class="c-ink font-medium">aparcamiento privado</strong>, y disponéis de múltiples hoteles y alojamientos cercanos en Panxón, Nigrán y Vigo.
           </p>
         </div>
       </div>
@@ -1072,14 +1129,14 @@
       <div id="mini-note-2" class="mt-12 flex justify-center reveal-item">
         <div class="mini-note tilt-right w-full max-w-sm px-8 py-8 text-center">
           <div id="phrase-2-icon" class="w-16 h-10 mx-auto mb-2"></div>
-          <p class="font-script text-3xl sm:text-[34px] text-aquadeep leading-snug">
-            Venid con ganas de brindar,<br />
-            reír sin medida y gastar<br />
-            la suela en la pista
+          <p class="font-script text-3xl sm:text-[34px] c-secondary leading-snug">
+            Trae ganas de bailar;<br />
+            del resto nos encargamos<br />
+            nosotros
           </p>
           <div class="mt-4 flex items-center justify-center gap-2">
-            <img src="logo.png" alt="Logo Carla y Diego" data-logo="true" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
-            <span class="font-serif italic text-xs tracking-[0.2em] text-aquadeep/80">· 10.09.27</span>
+            <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
+            <span class="font-serif italic text-xs tracking-[0.2em] c-secondary opacity-80">· 10.09.27</span>
           </div>
         </div>
       </div>
@@ -1093,50 +1150,50 @@
       <!-- 6A — LIENZO ABIERTO: TEST FIESTERO -->
       <div class="open-section max-w-2xl mx-auto">
         <div class="text-center mb-8 reveal-item">
-          <span class="font-sans text-[10px] tracking-[0.28em] uppercase text-aquamid block mb-1">
+          <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-1">
             Zona Fiestera
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl text-petrol">¿Qué invitado serás en la barra libre?</h2>
-          <p class="font-serif italic text-lg text-ink mt-1">5 preguntas rápidas para descubrir tu perfil oficial</p>
+          <h2 class="font-script text-5xl sm:text-6xl c-secondary">¿Qué invitado serás en la barra libre?</h2>
+          <p class="font-serif italic text-lg c-muted mt-1">5 preguntas rápidas para descubrir tu perfil oficial</p>
         </div>
 
         <div class="reveal-item px-1">
-          <div id="quiz-container" class="bg-white/75 backdrop-blur-[2px] border-y border-dashed border-aqua/55 py-7 px-4 sm:px-8 rounded">
-            <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase text-ink mb-2.5">
+          <div id="quiz-container" class="backdrop-blur-[2px] border-y border-dashed b-primary py-7 px-4 sm:px-8 rounded" style="background-color: color-mix(in srgb, var(--bg-card) 75%, transparent);">
+            <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase c-muted mb-2.5">
               <span id="quiz-step-label">Pregunta 1 de 5</span>
               <span id="quiz-progress-pct">20%</span>
             </div>
-            <div class="w-full h-1 bg-aqua/20 rounded-full overflow-hidden mb-6">
-              <div id="quiz-progress-bar" class="h-full bg-aquadeep transition-all duration-300" style="width: 20%;"></div>
+            <div class="w-full h-1 rounded-full overflow-hidden mb-6" style="background-color: color-mix(in srgb, var(--color-principal) 22%, transparent);">
+              <div id="quiz-progress-bar" class="h-full transition-all duration-300" style="width: 20%; background-color: var(--color-secundario);"></div>
             </div>
 
-            <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl text-petrol mb-5 leading-snug"></h3>
+            <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl c-ink mb-5 leading-snug"></h3>
             <div id="quiz-options" class="space-y-3"></div>
           </div>
 
           <!-- Resultado en Mesero Doblado 3D (z-index: 12) -->
           <div id="quiz-result" class="hidden text-center">
-            <p class="font-sans text-[10px] tracking-[0.24em] uppercase text-ink mb-2">
+            <p class="font-sans text-[10px] tracking-[0.24em] uppercase c-muted mb-2">
               Tu mesero oficial de la barra libre
             </p>
             <div class="placecard-scene">
               <div class="folded-placecard">
-                <img src="logo.png" alt="Logo Carla y Diego" data-logo="true"
+                <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
                   class="h-10 w-auto object-contain mx-auto mb-2"
                   style="mix-blend-mode: multiply;" />
-                <span class="font-sans text-[9px] tracking-[0.24em] uppercase text-aquamid block mb-1">Arquetipo Fiestero</span>
-                <h3 id="result-title" class="font-script text-4xl sm:text-5xl text-petrol leading-tight mb-3"></h3>
-                <p id="result-desc" class="text-xs sm:text-sm text-ink leading-relaxed mb-4"></p>
-                <div class="border-t border-dashed border-aqua/55 pt-3 mt-3">
-                  <span class="font-sans text-[9px] tracking-[0.22em] uppercase text-aquadeep block mb-1">Misión oficial para la boda</span>
-                  <p id="result-mission" class="font-serif italic text-lg text-petrol"></p>
+                <span class="font-sans text-[9px] tracking-[0.24em] uppercase c-primary-dark block mb-1">Arquetipo Fiestero</span>
+                <h3 id="result-title" class="font-script text-4xl sm:text-5xl c-secondary leading-tight mb-3"></h3>
+                <p id="result-desc" class="text-xs sm:text-sm c-muted leading-relaxed mb-4"></p>
+                <div class="border-t border-dashed b-primary pt-3 mt-3">
+                  <span class="font-sans text-[9px] tracking-[0.22em] uppercase c-accent block mb-1">Misión oficial para la boda</span>
+                  <p id="result-mission" class="font-serif italic text-lg c-ink"></p>
                 </div>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
               <button id="quiz-retry-btn" type="button" class="btn-stitched">Repetir test</button>
-              <button id="quiz-whatsapp-btn" type="button" class="btn-aqua">Compartir por WhatsApp</button>
+              <button id="quiz-whatsapp-btn" type="button" class="btn-secondary">Compartir por WhatsApp</button>
             </div>
           </div>
         </div>
@@ -1144,22 +1201,22 @@
 
       <!-- 6B — TARJETA FÍSICA (.scratch-card, z-index: 12): VALE RASCA Y GANA -->
       <div id="scratch-card" class="physical-card scratch-card p-6 sm:p-10 text-center max-w-xl mx-auto reveal-item">
-        <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-aquamid block mb-1">
+        <span class="font-sans text-[10px] tracking-[0.26em] uppercase c-primary-dark block mb-1">
           Misión secreta · Rasca con el dedo
         </span>
-        <h3 class="font-script text-5xl text-petrol mb-6">Vale Rasca y Gana</h3>
+        <h3 class="font-script text-5xl c-secondary mb-6">Vale Rasca y Gana</h3>
 
-        <div class="relative max-w-sm mx-auto rounded overflow-hidden border border-dashed border-sand shadow-md select-none" style="height: 200px;">
-          <div class="absolute inset-0 bg-white flex flex-col items-center justify-center p-5 text-center">
-            <span id="scratch-badge" class="font-sans text-[9px] tracking-[0.24em] uppercase text-aquamid mb-1">Vale Secreto</span>
-            <h4 id="scratch-title" class="font-script text-4xl text-petrol leading-tight mb-1.5"></h4>
-            <p id="scratch-desc" class="text-xs text-ink leading-relaxed"></p>
+        <div class="relative max-w-sm mx-auto rounded overflow-hidden border border-dashed b-primary shadow-md select-none" style="height: 200px;">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center" style="background-color: var(--bg-card);">
+            <span id="scratch-badge" class="font-sans text-[9px] tracking-[0.24em] uppercase c-accent mb-1">Vale Secreto</span>
+            <h4 id="scratch-title" class="font-script text-4xl c-secondary leading-tight mb-1.5"></h4>
+            <p id="scratch-desc" class="text-xs c-muted leading-relaxed"></p>
           </div>
           <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full"></canvas>
         </div>
 
-        <p id="scratch-status" class="font-sans text-[11px] text-ink mt-4 tracking-wide">
-          Desliza sobre la lámina perlada para descubrir tu misión...
+        <p id="scratch-status" class="font-sans text-[11px] c-muted mt-4 tracking-wide">
+          Desliza sobre la lámina para descubrir tu misión...
         </p>
 
         <button id="scratch-reset-btn" type="button" class="btn-stitched mt-4">
@@ -1169,39 +1226,34 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 7 — TARJETÓN CLÁSICO DE RESPUESTA (#rsvp, z-index: 12)
+         SECCIÓN 7 — TARJETÓN CLÁSICO DE RESPUESTA (#confirmar, z-index: 12)
          ========================================================== -->
-    <section id="rsvp" data-section="rsvp" class="relative py-12 sm:py-16">
+    <section id="confirmar" data-section="confirmar" class="relative py-12 sm:py-16">
       <div id="rsvp-card" class="physical-card rsvp-card p-6 sm:p-12 reveal-item">
         <div class="text-center mb-8">
-          <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-aquamid block mb-1">
+          <span class="font-sans text-[10px] tracking-[0.26em] uppercase c-primary-dark block mb-1">
             Antes del 15 de julio de 2027
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl text-petrol">Asistencia &amp; Autobuses</h2>
-          <p class="font-serif italic text-lg text-ink mt-1">Confírmanos si vienes y dinos cómo te organizas</p>
+          <h2 class="font-script text-5xl sm:text-6xl c-secondary">Asistencia &amp; Autobuses</h2>
+          <p class="font-serif italic text-lg c-muted mt-1">Confírmanos si vienes y dinos cómo te organizas</p>
         </div>
 
         <form id="rsvp-form" class="space-y-5 max-w-xl mx-auto">
           <div>
-            <label for="rsvp-name" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Nombre y apellidos *</label>
-            <input id="rsvp-name" name="nombre" type="text" required placeholder="Ej. Laura García Pérez"
-              class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white transition-colors" />
+            <label for="rsvp-name" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Nombre y apellidos *</label>
+            <input id="rsvp-name" name="nombre" type="text" required placeholder="Ej. Laura García Pérez" class="field-input" />
           </div>
 
           <div>
-            <span class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">¿Asistirás? *</span>
+            <span class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">¿Asistirás? *</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label class="cursor-pointer">
                 <input type="radio" name="asiste" value="Sí" checked class="peer sr-only" />
-                <div class="py-3 px-4 rounded-sm border border-dashed border-ink/35 text-center text-xs tracking-wider uppercase text-ink peer-checked:border-aquadeep peer-checked:bg-aquawash peer-checked:text-petrol peer-checked:font-medium transition-all">
-                  Sí, allí estaré
-                </div>
+                <div class="radio-pill">Sí, allí estaré</div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="asiste" value="No" class="peer sr-only" />
-                <div class="py-3 px-4 rounded-sm border border-dashed border-ink/35 text-center text-xs tracking-wider uppercase text-ink peer-checked:border-aquadeep peer-checked:bg-aquawash peer-checked:text-petrol peer-checked:font-medium transition-all">
-                  Con pena, no puedo ir
-                </div>
+                <div class="radio-pill">Con pena, no puedo ir</div>
               </label>
             </div>
           </div>
@@ -1209,9 +1261,8 @@
           <div id="rsvp-extra-fields" class="space-y-5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="rsvp-guests" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Acompañantes</label>
-                <select id="rsvp-guests" name="acompanantes"
-                  class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white">
+                <label for="rsvp-guests" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Acompañantes</label>
+                <select id="rsvp-guests" name="acompanantes" class="field-input">
                   <option value="0">Solo yo (0 acompañantes)</option>
                   <option value="1">1 acompañante</option>
                   <option value="2">2 acompañantes</option>
@@ -1220,35 +1271,28 @@
                 </select>
               </div>
               <div>
-                <label for="rsvp-bus" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">¿Necesitas autobús?</label>
-                <select id="rsvp-bus" name="autobus"
-                  class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white">
-                  <option value="No">No, voy por mi cuenta</option>
-                  <option value="Vigo">Sí, desde Vigo</option>
-                  <option value="Pontevedra">Sí, desde Pontevedra</option>
+                <label for="rsvp-bus" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">¿Necesitas autobús?</label>
+                <select id="rsvp-bus" name="autobus" class="field-input">
+                  <option value="No">No necesito</option>
+                  <option value="Vigo">Desde Vigo</option>
+                  <option value="Pontevedra">Desde Pontevedra</option>
                 </select>
               </div>
             </div>
 
-            <!-- Nombres de acompañantes (visible si > 0) -->
             <div id="rsvp-companion-names-wrap" class="hidden">
-              <label for="rsvp-companion-names" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Nombres de los acompañantes</label>
-              <input id="rsvp-companion-names" name="nombresAcompanantes" type="text" placeholder="Ej. Carlos López y Sofía López"
-                class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white" />
+              <label for="rsvp-companion-names" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Nombres de los acompañantes</label>
+              <input id="rsvp-companion-names" name="nombresAcompanantes" type="text" placeholder="Ej. Carlos López y Sofía López" class="field-input" />
             </div>
 
-            <!-- Desplegables dinámicos de autobús (parada + trayecto) -->
             <div id="rsvp-bus-details-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="rsvp-bus-stop" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Parada preferida</label>
-                <select id="rsvp-bus-stop" name="paradaBus"
-                  class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white">
-                </select>
+                <label for="rsvp-bus-stop" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Parada preferida</label>
+                <select id="rsvp-bus-stop" name="paradaBus" class="field-input"></select>
               </div>
               <div>
-                <label for="rsvp-bus-trip" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Trayecto</label>
-                <select id="rsvp-bus-trip" name="trayectoBus"
-                  class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white">
+                <label for="rsvp-bus-trip" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Trayecto</label>
+                <select id="rsvp-bus-trip" name="trayectoBus" class="field-input">
                   <option value="Ida y vuelta">Ida y vuelta</option>
                   <option value="Solo ida">Solo ida</option>
                   <option value="Solo vuelta">Solo vuelta</option>
@@ -1257,26 +1301,18 @@
             </div>
 
             <div>
-              <label for="rsvp-allergies" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Alergias, intolerancias o menú especial</label>
-              <input id="rsvp-allergies" name="alergias" type="text" placeholder="Vegetariano, vegano, celíaco, frutos secos, ninguna..."
-                class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white" />
+              <label for="rsvp-allergies" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Alergias, intolerancias o menú especial</label>
+              <input id="rsvp-allergies" name="alergias" type="text" placeholder="Vegetariano, vegano, celíaco, frutos secos, ninguna..." class="field-input" />
             </div>
 
             <div>
-              <label for="rsvp-song" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Canción imprescindible para la fiesta</label>
-              <input id="rsvp-song" name="cancion" type="text" placeholder="Ese temazo con el que no podrás quedarte sentado/a"
-                class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white" />
-            </div>
-
-            <div>
-              <label for="rsvp-message" class="block text-[10px] tracking-[0.2em] uppercase text-ink mb-1.5">Mensaje para Carla &amp; Diego</label>
-              <textarea id="rsvp-message" name="mensaje" rows="2" placeholder="¡Contadnos lo que queráis!"
-                class="w-full px-4 py-3 rounded-sm bg-aquawash/35 border-b border-aqua/55 text-sm text-petrol focus:outline-none focus:border-aquadeep focus:bg-white resize-none"></textarea>
+              <label for="rsvp-song" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Canción imprescindible para la fiesta</label>
+              <input id="rsvp-song" name="cancion" type="text" placeholder="Ese temazo con el que no podrás quedarte sentado/a" class="field-input" />
             </div>
           </div>
 
           <div class="pt-3 text-center">
-            <button id="rsvp-submit-btn" type="submit" class="btn-aqua w-full sm:w-auto min-w-[240px]">
+            <button id="rsvp-submit-btn" type="submit" class="btn-secondary w-full sm:w-auto min-w-[240px]">
               Enviar confirmación
             </button>
           </div>
@@ -1285,43 +1321,41 @@
         <!-- Confirmación visual -->
         <div id="rsvp-success" class="hidden text-center py-6">
           <div id="rsvp-success-embroidery" class="w-28 h-12 mx-auto mb-3"></div>
-          <h3 class="font-script text-5xl text-petrol mb-2">¡Confirmación recibida!</h3>
-          <p id="rsvp-success-msg" class="text-sm text-ink max-w-md mx-auto leading-relaxed mb-6"></p>
+          <h3 class="font-script text-5xl c-secondary mb-2">¡Confirmación recibida!</h3>
+          <p id="rsvp-success-msg" class="text-sm c-muted max-w-md mx-auto leading-relaxed mb-6"></p>
           <button id="rsvp-edit-btn" type="button" class="btn-stitched">Editar respuesta</button>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 8 — CIERRE ABIERTO + MINI TARJETA 3 + REGALO DISCRETO
+         SECCIÓN 8 — CIERRE ABIERTO + MINI TARJETA 3 + IBAN DISCRETO
          ========================================================== -->
     <footer id="footer-end" class="open-section pt-10 pb-16 px-4 text-center">
-      <!-- Mini Tarjeta 3 (z-index: 12) -->
       <div id="mini-note-3" class="mb-12 flex justify-center reveal-item">
         <div class="mini-note tilt-left w-full max-w-sm px-8 py-8 text-center">
-          <p class="font-script text-3xl sm:text-[34px] text-aquadeep leading-snug">
-            Lo mejor de este día es<br />
-            compartirlo con nuestra<br />
-            gente favorita
+          <p class="font-script text-3xl sm:text-[34px] c-secondary leading-snug">
+            Nuestro mejor regalo es<br />
+            celebrar este día a<br />
+            vuestro lado
           </p>
           <div class="mt-4 flex items-center justify-center gap-2">
-            <img src="logo.png" alt="Logo Carla y Diego" data-logo="true" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
-            <span class="font-serif italic text-xs tracking-[0.2em] text-aquadeep/80">· 10.09.27</span>
+            <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
+            <span class="font-serif italic text-xs tracking-[0.2em] c-secondary opacity-80">· 10.09.27</span>
           </div>
         </div>
       </div>
 
       <div class="max-w-lg mx-auto">
-        <!-- Botón desplegable discreto para IBAN -->
         <div class="mb-10">
-          <button id="iban-toggle-btn" type="button" class="stitched-link text-[11px] tracking-[0.2em] uppercase text-ink hover:text-aquadeep">
+          <button id="iban-toggle-btn" type="button" class="stitched-link text-[11px] tracking-[0.2em] uppercase c-muted">
             Detalle / Lista de bodas
           </button>
           <div id="iban-panel" class="hidden mt-5 physical-card p-6 text-center max-w-md mx-auto">
-            <p class="font-serif italic text-base text-ink mb-3">
+            <p class="font-serif italic text-base c-muted mb-3">
               Vuestra compañía es el mejor regalo, pero si deseáis tener un detalle con nosotros para nuestra luna de miel:
             </p>
-            <div id="iban-text" class="bg-aquawash/50 border border-dashed border-aqua/65 rounded-sm py-2.5 px-3 font-sans text-xs tracking-[0.14em] text-petrol select-all mb-4">
+            <div id="iban-text" class="bg-paper-tint border border-dashed b-primary rounded-sm py-2.5 px-3 font-sans text-xs tracking-[0.14em] c-ink select-all mb-4">
               ES12 2100 0418 4502 0005 1332
             </div>
             <button id="copy-iban-btn" type="button" class="btn-stitched !py-2 !px-4 !text-[10px]">
@@ -1330,12 +1364,12 @@
           </div>
         </div>
 
-        <img src="logo.png" alt="Logo Carla y Diego" data-logo="true"
+        <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
           class="h-14 sm:h-16 w-auto object-contain mx-auto mb-3"
           style="mix-blend-mode: multiply;" />
 
-        <p class="font-script text-5xl text-petrol leading-none">Carla &amp; Diego</p>
-        <p class="font-sans text-[10px] tracking-[0.26em] uppercase text-ink mt-2">
+        <p class="font-script text-5xl c-secondary leading-none">Carla &amp; Diego</p>
+        <p class="font-sans text-[10px] tracking-[0.26em] uppercase c-muted mt-2">
           10.09.2027 · Panxón &amp; Pazo de Cea
         </p>
       </div>
@@ -1343,7 +1377,7 @@
   </main>
 
   <!-- Toast de notificaciones -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] px-5 py-2.5 rounded-full bg-petrol text-white text-xs tracking-wider shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300"></div>
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] px-5 py-2.5 rounded-full text-xs tracking-wider shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300" style="background-color: var(--color-secundario); color: var(--color-fondo);"></div>
 
   <!-- ============================================================
        LÓGICA JAVASCRIPT
@@ -1351,17 +1385,19 @@
   <script>
     /* ============================================================
        CONFIGURACIÓN DE GOOGLE SHEETS (RSVP)
-       Pega aquí la URL de tu Google Apps Script publicado como Web App.
-       Mientras esté vacía, guarda la confirmación en localStorage.
        ============================================================ */
     const GOOGLE_SCRIPT_URL = '';
-
     const SVG_NS = 'http://www.w3.org/2000/svg';
 
     function createSvgEl(tag, attrs = {}) {
       const el = document.createElementNS(SVG_NS, tag);
       Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
       return el;
+    }
+
+    function getThemeVar(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
     }
 
     function showToast(msg) {
@@ -1377,19 +1413,20 @@
     }
 
     /* ============================================================
-       1. FALLBACKS ELEGANTES PARA IMÁGENES EXTERNAS
-          (logo.png, Foto-carla.png, fondo-acuarela.png/.jpg)
+       1. FALLBACKS PARA logo-marfil.png, logo-burdeos.png,
+          Foto-carla.png y fondo-acuarela.png/.jpg
        ============================================================ */
-    function createLogoFallbackSvg(className = '') {
+    function createLogoFallbackSvg(variant = 'burdeos', className = '') {
+      const strokeColor = variant === 'marfil' ? 'var(--color-fondo)' : 'var(--color-secundario)';
       const svg = createSvgEl('svg', {
         viewBox: '0 0 120 84',
         class: className || 'h-10 w-auto',
         'aria-label': 'Monograma C y D'
       });
       svg.innerHTML = `
-        <g fill="none" stroke="#5E989B" stroke-linecap="round" stroke-linejoin="round" filter="url(#stitch-shadow)">
-          <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="3.6" stroke-dasharray="4.5 1.4" />
-          <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke="#7EB5B7" stroke-width="2.4" stroke-dasharray="4 1.3" />
+        <g fill="none" stroke="${strokeColor}" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="3.4" />
+          <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke-width="2.2" />
         </g>
       `;
       return svg;
@@ -1399,24 +1436,23 @@
       const svg = createSvgEl('svg', {
         viewBox: '0 0 260 320',
         class: 'w-full h-auto',
-        'aria-label': 'Ilustración bordada en Aqua Splash'
+        'aria-label': 'Ilustración bordada'
       });
       svg.innerHTML = `
-        <g fill="none" stroke="#5E989B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3">
+        <g fill="none" stroke="var(--color-principal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3">
           <path d="M 130,275 C 128,210 124,150 132,72" />
-          <path d="M 130,220 C 92,202 74,174 68,142" stroke="#7EB5B7" />
-          <path d="M 130,178 C 166,162 184,136 192,106" stroke="#7EB5B7" />
-          <path d="M 130,130 C 102,118 88,96 86,74" stroke="#7EB5B7" />
-          <path d="M 68,142 C 58,132 66,120 76,130 C 84,138 74,148 68,142 Z" />
-          <path d="M 192,106 C 184,96 194,86 202,96 C 210,106 198,114 192,106 Z" />
-          <path d="M 132,72 C 122,58 134,46 142,60 C 150,72 138,80 132,72 Z" stroke="#3F7377" />
+          <path d="M 130,220 C 92,202 74,174 68,142" />
+          <path d="M 130,178 C 166,162 184,136 192,106" />
+          <path d="M 130,130 C 102,118 88,96 86,74" />
+          <path d="M 68,142 C 58,132 66,120 76,130 C 84,138 74,148 68,142 Z" stroke="var(--color-secundario)" />
+          <path d="M 192,106 C 184,96 194,86 202,96 C 210,106 198,114 192,106 Z" stroke="var(--color-secundario)" />
+          <path d="M 132,72 C 122,58 134,46 142,60 C 150,72 138,80 132,72 Z" stroke="var(--color-acento)" />
         </g>
       `;
       return svg;
     }
 
     function setupStaticImages() {
-      // 1. Fondo global de acuarela: .png -> .jpg -> oculto
       const bgImg = document.getElementById('bg-watercolor-img');
       if (bgImg) {
         bgImg.addEventListener('error', () => {
@@ -1429,7 +1465,6 @@
         });
       }
 
-      // 2. Foto-carla.png -> foto-carla.png -> SVG lineal Aqua Splash
       const carlaImg = document.getElementById('carla-portrait-img');
       if (carlaImg) {
         carlaImg.addEventListener('error', () => {
@@ -1442,45 +1477,50 @@
         });
       }
 
-      // 3. Todos los logo.png de la web
-      document.querySelectorAll('img[data-logo="true"]').forEach(img => {
-        const replaceWithFallback = () => {
-          const svg = createLogoFallbackSvg(img.className);
+      document.querySelectorAll('img[data-logo]').forEach(img => {
+        const variant = img.getAttribute('data-logo');
+        const handleError = () => {
+          if (variant === 'burdeos' && !img.dataset.triedLegacy) {
+            img.dataset.triedLegacy = '1';
+            img.src = 'logo.png';
+            return;
+          }
+          const svg = createLogoFallbackSvg(variant, img.className);
           img.replaceWith(svg);
         };
-        img.addEventListener('error', replaceWithFallback);
-        if (img.complete && img.naturalWidth === 0) replaceWithFallback();
+        img.addEventListener('error', handleError);
+        if (img.complete && img.naturalWidth === 0) handleError();
       });
     }
 
     /* ============================================================
-       2. BORDADOS 100 % LINEALES EN AQUA SPLASH (CERO BOLAS)
+       2. BORDADOS 100 % LINEALES (BRINDIS BORDADO + FLORES + ICONOS)
+          Todos usan exclusivamente var(--color-principal/secundario/acento)
        ============================================================ */
-    function createLazyDaisyFlower(cx, cy, size, color = '#5E989B', petals = 5) {
+    function createLazyDaisyFlower(cx, cy, size, color = 'var(--color-secundario)', petals = 5) {
       const g = createSvgEl('g', {
         transform: `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`,
         fill: 'none', stroke: color, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
         filter: 'url(#stitch-shadow)'
       });
-
       for (let i = 0; i < petals; i++) {
         const angle = (360 / petals) * i + (i % 2 === 0 ? 4 : -4);
         const p = createSvgEl('g', { transform: `rotate(${angle.toFixed(1)})` });
         p.appendChild(createSvgEl('path', {
           d: `M 0,0 C ${(-size * 0.4).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.32).toFixed(1)},${(-size * 0.95).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.32).toFixed(1)},${(-size * 0.95).toFixed(1)} ${(size * 0.4).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`,
-          'stroke-width': '1.2'
+          'stroke-width': '1.15'
         }));
         p.appendChild(createSvgEl('line', {
-          x1: '0', y1: (-size * 0.9).toFixed(1), x2: '0', y2: (-size * 1.15).toFixed(1), 'stroke-width': '1.1'
+          x1: '0', y1: (-size * 0.9).toFixed(1), x2: '0', y2: (-size * 1.15).toFixed(1), 'stroke-width': '1.05'
         }));
         g.appendChild(p);
       }
-      g.appendChild(createSvgEl('line', { x1: '-1.5', y1: '-1.5', x2: '1.5', y2: '1.5', stroke: '#C8B492', 'stroke-width': '1.1' }));
-      g.appendChild(createSvgEl('line', { x1: '1.5', y1: '-1.5', x2: '-1.5', y2: '1.5', stroke: '#C8B492', 'stroke-width': '1.1' }));
+      g.appendChild(createSvgEl('line', { x1: '-1.5', y1: '-1.5', x2: '1.5', y2: '1.5', stroke: 'var(--color-acento)', 'stroke-width': '1.1' }));
+      g.appendChild(createSvgEl('line', { x1: '1.5', y1: '-1.5', x2: '-1.5', y2: '1.5', stroke: 'var(--color-acento)', 'stroke-width': '1.1' }));
       return g;
     }
 
-    function createStitchedLeaf(x, y, angle, size = 9, color = '#7EB5B7') {
+    function createStitchedLeaf(x, y, angle, size = 9, color = 'var(--color-principal)') {
       const g = createSvgEl('g', {
         transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angle})`,
         fill: 'none', stroke: color, 'stroke-width': '1.2', 'stroke-linecap': 'round'
@@ -1489,6 +1529,50 @@
         d: `M 0,0 C ${(-size * 0.35).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} ${(size * 0.35).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`
       }));
       return g;
+    }
+
+    /* BRINDIS BORDADO: Copas brindando con flores y destellos en puntada lineal */
+    function createClinkingGlassesEmbroidery(large = false) {
+      const svg = createSvgEl('svg', { viewBox: '0 0 220 150', class: 'w-full h-full overflow-visible' });
+      const sw = large ? '1.7' : '1.5';
+      const glassStyle = {
+        fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': sw,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'stroke-dasharray': '6 3.5', filter: 'url(#stitch-shadow)'
+      };
+
+      // Copa izquierda
+      const leftG = createSvgEl('g', glassStyle);
+      leftG.appendChild(createSvgEl('path', { d: 'M 60,54 L 98,64 C 94,90 80,102 67,98 C 54,94 52,76 60,54 Z' }));
+      leftG.appendChild(createSvgEl('path', { d: 'M 67,98 L 54,134 M 41,130 C 50,136 60,138 67,136' }));
+      leftG.appendChild(createSvgEl('path', { d: 'M 59,74 C 70,77 81,79 92,78', stroke: 'var(--color-secundario)', 'stroke-dasharray': '4 3' }));
+      svg.appendChild(leftG);
+
+      // Copa derecha
+      const rightG = createSvgEl('g', glassStyle);
+      rightG.appendChild(createSvgEl('path', { d: 'M 122,64 L 160,54 C 168,76 166,94 153,98 C 140,102 126,90 122,64 Z' }));
+      rightG.appendChild(createSvgEl('path', { d: 'M 153,98 L 166,134 M 153,136 C 162,138 172,136 181,130' }));
+      rightG.appendChild(createSvgEl('path', { d: 'M 128,78 C 139,79 150,77 161,74', stroke: 'var(--color-secundario)', 'stroke-dasharray': '4 3' }));
+      svg.appendChild(rightG);
+
+      // Destellos de brindis en acento y secundario
+      ['M 110,44 L 110,28', 'M 95,48 L 84,35', 'M 125,48 L 136,35'].forEach((d, idx) => {
+        svg.appendChild(createSvgEl('path', {
+          d, fill: 'none',
+          stroke: idx === 0 ? 'var(--color-secundario)' : 'var(--color-acento)',
+          'stroke-width': '1.25', 'stroke-dasharray': '4 3', 'stroke-linecap': 'round'
+        }));
+      });
+
+      // Pequeñas flores bordadas y hojas brotando del brindis
+      svg.appendChild(createLazyDaisyFlower(110, 20, large ? 7.5 : 6.5, 'var(--color-secundario)', 5));
+      if (large) {
+        svg.appendChild(createStitchedLeaf(82, 32, -40, 8, 'var(--color-principal)'));
+        svg.appendChild(createStitchedLeaf(138, 32, 40, 8, 'var(--color-principal)'));
+        svg.appendChild(createLazyDaisyFlower(76, 46, 5, 'var(--color-acento)', 4));
+        svg.appendChild(createLazyDaisyFlower(144, 46, 5, 'var(--color-acento)', 4));
+      }
+      return svg;
     }
 
     function createWildflowerSprig(variant = 'corner') {
@@ -1500,72 +1584,46 @@
       if (variant === 'corner') {
         ['M 10,8 C 32,42 36,84 22,132', 'M 26,38 C 60,48 92,46 126,28'].forEach(d => {
           svg.appendChild(createSvgEl('path', {
-            d, fill: 'none', stroke: '#7EB5B7', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
+            d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
           }));
         });
-        svg.appendChild(createStitchedLeaf(36, 42, 48, 10, '#7EB5B7'));
-        svg.appendChild(createStitchedLeaf(28, 92, -45, 10, '#7EB5B7'));
-        svg.appendChild(createLazyDaisyFlower(126, 28, 8, '#5E989B', 5));
-        svg.appendChild(createLazyDaisyFlower(92, 42, 6.2, '#C8B492', 5));
+        svg.appendChild(createStitchedLeaf(36, 42, 48, 10, 'var(--color-principal)'));
+        svg.appendChild(createStitchedLeaf(28, 92, -45, 10, 'var(--color-principal)'));
+        svg.appendChild(createLazyDaisyFlower(126, 28, 7.5, 'var(--color-secundario)', 5));
+        svg.appendChild(createLazyDaisyFlower(92, 42, 5.8, 'var(--color-acento)', 5));
       } else {
         svg.appendChild(createSvgEl('path', {
           d: 'M 14,38 C 46,26 92,26 126,18',
-          fill: 'none', stroke: '#7EB5B7', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
+          fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
         }));
-        svg.appendChild(createStitchedLeaf(42, 30, -30, 9, '#7EB5B7'));
-        svg.appendChild(createStitchedLeaf(88, 24, -26, 9, '#7EB5B7'));
-        svg.appendChild(createLazyDaisyFlower(70, 20, 7, '#5E989B', 5));
-        svg.appendChild(createLazyDaisyFlower(126, 18, 5.8, '#C8B492', 5));
+        svg.appendChild(createStitchedLeaf(42, 30, -30, 9, 'var(--color-principal)'));
+        svg.appendChild(createStitchedLeaf(88, 24, -26, 9, 'var(--color-principal)'));
+        svg.appendChild(createLazyDaisyFlower(70, 20, 6.8, 'var(--color-secundario)', 5));
+        svg.appendChild(createLazyDaisyFlower(126, 18, 5.5, 'var(--color-acento)', 5));
       }
-      return svg;
-    }
-
-    function createClinkingGlassesEmbroidery() {
-      const svg = createSvgEl('svg', { viewBox: '0 0 200 140', class: 'w-full h-full overflow-visible' });
-      const glassStyle = { fill: 'none', stroke: '#5E989B', 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-dasharray': '6 3.5', filter: 'url(#stitch-shadow)' };
-
-      const leftG = createSvgEl('g', glassStyle);
-      leftG.appendChild(createSvgEl('path', { d: 'M 54,48 L 88,58 C 84,82 72,92 60,88 C 48,84 46,68 54,48 Z' }));
-      leftG.appendChild(createSvgEl('path', { d: 'M 60,88 L 48,122 M 36,118 C 44,124 54,126 60,124' }));
-      leftG.appendChild(createSvgEl('path', { d: 'M 53,66 C 63,69 73,71 83,70', stroke: '#C8B492', 'stroke-dasharray': '4 3' }));
-      svg.appendChild(leftG);
-
-      const rightG = createSvgEl('g', glassStyle);
-      rightG.appendChild(createSvgEl('path', { d: 'M 110,58 L 144,48 C 152,68 150,84 138,88 C 126,92 114,82 110,58 Z' }));
-      rightG.appendChild(createSvgEl('path', { d: 'M 138,88 L 150,122 M 138,124 C 146,126 156,124 164,118' }));
-      rightG.appendChild(createSvgEl('path', { d: 'M 115,70 C 125,71 135,69 145,66', stroke: '#C8B492', 'stroke-dasharray': '4 3' }));
-      svg.appendChild(rightG);
-
-      ['M 99,36 L 99,22', 'M 86,40 L 76,28', 'M 112,40 L 122,28'].forEach(d => {
-        svg.appendChild(createSvgEl('path', { d, fill: 'none', stroke: '#C8B492', 'stroke-width': '1.2', 'stroke-dasharray': '4 3', 'stroke-linecap': 'round' }));
-      });
-      svg.appendChild(createLazyDaisyFlower(99, 18, 7, '#5E989B', 5));
       return svg;
     }
 
     function createItineraryIcon(type) {
       const svg = createSvgEl('svg', { viewBox: '0 0 48 48', class: 'w-full h-full overflow-visible' });
-      const common = { fill: 'none', stroke: '#5E989B', 'stroke-width': '1.45', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '5 3' };
+      const common = { fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.45', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '5 3' };
 
       if (type === 'ceremony') {
         svg.appendChild(createSvgEl('path', { d: 'M 14,34 L 14,22 L 24,13 L 34,22 L 34,34 Z', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 24,8 L 24,13 M 21,10.5 L 27,10.5', ...common, stroke: '#C8B492' }));
-        svg.appendChild(createSvgEl('path', { d: 'M 10,38 Q 17,34 24,38 T 38,38', ...common, stroke: '#7EB5B7' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 24,8 L 24,13 M 21,10.5 L 27,10.5', ...common, stroke: 'var(--color-secundario)' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 10,38 Q 17,34 24,38 T 38,38', ...common, stroke: 'var(--color-acento)' }));
       } else if (type === 'cocktail') {
         svg.appendChild(createSvgEl('path', { d: 'M 14,13 L 34,13 L 24,25 Z M 24,25 L 24,37 M 18,37 L 30,37', ...common }));
-        svg.appendChild(createLazyDaisyFlower(33, 13, 4.2, '#C8B492', 4));
+        svg.appendChild(createLazyDaisyFlower(33, 13, 4.2, 'var(--color-secundario)', 4));
       } else if (type === 'dinner') {
         svg.appendChild(createSvgEl('path', { d: 'M 16,12 L 16,36 M 13,12 L 13,20 M 19,12 L 19,20', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 32,12 L 32,36 M 32,12 C 36,15 36,21 32,24', ...common, stroke: '#7EB5B7' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 32,12 L 32,36 M 32,12 C 36,15 36,21 32,24', ...common, stroke: 'var(--color-secundario)' }));
       } else if (type === 'dance') {
-        svg.appendChild(createSvgEl('path', { d: 'M 24,13 C 20,9 12,11 12,18 C 12,25 24,34 24,34 C 24,34 36,25 36,18 C 36,11 28,9 24,13 Z', ...common }));
-        svg.appendChild(createLazyDaisyFlower(24, 21, 4, '#C8B492', 4));
-      } else if (type === 'party') {
-        svg.appendChild(createSvgEl('path', { d: 'M 18,33 L 18,16 L 34,13 L 34,30', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 14,33 L 20,33 M 30,30 L 36,30', ...common, stroke: '#C8B492', 'stroke-width': '2' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 24,13 C 20,9 12,11 12,18 C 12,25 24,34 24,34 C 24,34 36,25 36,18 C 36,11 28,9 24,13 Z', ...common, stroke: 'var(--color-secundario)' }));
+        svg.appendChild(createLazyDaisyFlower(24, 21, 4, 'var(--color-principal)', 4));
       } else {
-        svg.appendChild(createSvgEl('rect', { x: '11', y: '14', width: '26', height: '18', rx: '3', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 11,23 L 37,23 M 16,32 L 16,36 M 32,32 L 32,36', ...common, stroke: '#7EB5B7' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 18,33 L 18,16 L 34,13 L 34,30', ...common }));
+        svg.appendChild(createSvgEl('path', { d: 'M 14,33 L 20,33 M 30,30 L 36,30', ...common, stroke: 'var(--color-acento)', 'stroke-width': '2' }));
       }
       return svg;
     }
@@ -1575,12 +1633,13 @@
         const el = document.getElementById(id);
         if (el) { el.innerHTML = ''; el.appendChild(node); }
       };
+      mount('hero-brindis-mount', createClinkingGlassesEmbroidery(true));
       mount('hero-sprig-tl', createWildflowerSprig('corner'));
       const heroBr = createWildflowerSprig('corner');
       heroBr.style.transform = 'rotate(180deg)';
       mount('hero-sprig-br', heroBr);
 
-      mount('phrase-2-icon', createClinkingGlassesEmbroidery());
+      mount('phrase-2-icon', createClinkingGlassesEmbroidery(false));
       mount('rsvp-success-embroidery', createWildflowerSprig('wide'));
 
       document.querySelectorAll('.itinerary-icon').forEach(el => {
@@ -1605,16 +1664,12 @@
       const slotRect = slot.getBoundingClientRect();
       if (heroRect.width === 0 || slotRect.width === 0) return;
 
-      // Clonar exactamente el contenido visual de #hero-card
       cloneHost.innerHTML = heroCard.innerHTML;
       cloneHost.className = heroCard.className;
       cloneHost.style.width = `${heroRect.width}px`;
       cloneHost.style.height = `${heroRect.height}px`;
-
-      // Quitar IDs duplicados dentro del clon
       cloneHost.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
 
-      // Escalar proporcionalmente para que encaje exacto dentro del bolsillo
       const scaleX = slotRect.width / heroRect.width;
       const scaleY = slotRect.height / heroRect.height;
       envelopeCloneScale = Math.min(scaleX, scaleY);
@@ -1644,10 +1699,8 @@
       const topLabel = document.getElementById('env-top-label');
       const bottomHints = document.getElementById('env-bottom-hints');
 
-      // Precalcular coordenadas FLIP ANTES de iniciar cualquier animación CSS (0 layout thrashing)
       const heroRect = heroCard.getBoundingClientRect();
       const slotRect = cardSlot.getBoundingClientRect();
-      const targetScale = heroRect.width / (slotRect.width * (1 / (envelopeCloneScale * (heroRect.width / slotRect.width))));
       const finalSlotScale = heroRect.width / (heroRect.width * envelopeCloneScale);
       const dx = (heroRect.left + heroRect.width / 2) - (slotRect.left + slotRect.width / 2);
       const dy = (heroRect.top + heroRect.height / 2) - (slotRect.top + slotRect.height / 2);
@@ -1655,32 +1708,24 @@
       topLabel.classList.add('is-fading');
       bottomHints.classList.add('is-fading');
 
-      // Fase 1 (0ms-180ms): Presión táctil y despegue limpio del lacre
       sealBtn.classList.add('is-pressed');
       setTimeout(() => {
         sealBtn.classList.remove('is-pressed');
         sealBtn.classList.add('is-peeled');
       }, 90);
 
-      // Fase 2 (120ms-780ms): Solapa gira 0 -> 178deg y pasa detrás de la tarjeta al cruzar 90deg (~400ms)
       setTimeout(() => {
-        requestAnimationFrame(() => {
-          envBody.classList.add('phase-flap');
-        });
+        requestAnimationFrame(() => envBody.classList.add('phase-flap'));
       }, 120);
 
       setTimeout(() => {
         envBody.classList.add('flap-behind');
       }, 420);
 
-      // Fase 3 (680ms-1280ms): La tarjeta sale limpiamente por delante de la solapa abierta
       setTimeout(() => {
-        requestAnimationFrame(() => {
-          envBody.classList.add('phase-extract');
-        });
+        requestAnimationFrame(() => envBody.classList.add('phase-extract'));
       }, 680);
 
-      // Fase 4 (1260ms-1950ms): Tarjeta al plano frontal (z=30) + FLIP zoom exacto 1:1 sobre #hero-card
       setTimeout(() => {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
@@ -1690,10 +1735,7 @@
         });
       }, 1260);
 
-      // Fase 5 (1920ms-2150ms): Crossfade imperceptible con #hero-card ya visible detrás
-      setTimeout(() => {
-        finishEnvelopeTransition();
-      }, 1930);
+      setTimeout(() => finishEnvelopeTransition(), 1930);
     }
 
     function replayEnvelope() {
@@ -1722,7 +1764,7 @@
     }
 
     /* ============================================================
-       4. HILO ORGÁNICO AQUA SPLASH + 6 MOTIVOS + AGUJA A 50vh
+       4. HILO ORGÁNICO + 6 MOTIVOS PROGRESIVOS + AGUJA A 50vh
        ============================================================ */
     let threadState = {
       pathEl: null,
@@ -1737,13 +1779,13 @@
     function createRealisticNeedleGroup() {
       const g = createSvgEl('g', { filter: 'url(#needle-drop-shadow)' });
       g.innerHTML = `
-        <path d="M -40,4 C -31,-7 -22,8 -14,1 C -10,-1 -8,0 -5.5,0" fill="none" stroke="#5E989B" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
-        <path d="M -36,6 C -27,12 -18,-4 -11,1" fill="none" stroke="#7EB5B7" stroke-width="0.95" stroke-linecap="round" opacity="0.72" />
+        <path d="M -40,4 C -31,-7 -22,8 -14,1 C -10,-1 -8,0 -5.5,0" fill="none" stroke="var(--color-principal)" stroke-width="1.35" stroke-linecap="round" opacity="0.92" />
+        <path d="M -36,6 C -27,12 -18,-4 -11,1" fill="none" stroke="var(--primary-soft)" stroke-width="0.95" stroke-linecap="round" opacity="0.72" />
         <path d="M -11,-1.4 C -9,-2.3 -4,-2.3 -1.5,-1.6 L 26,-0.45 L 33,0 L 26,0.45 L -1.5,1.6 C -4,2.3 -9,2.3 -11,1.4 C -12.6,0.8 -12.6,-0.8 -11,-1.4 Z"
           fill="url(#steel-cylinder)" stroke="#4B5563" stroke-width="0.32" />
         <line x1="-8" y1="-0.85" x2="27" y2="-0.2" stroke="#FFFFFF" stroke-width="0.65" opacity="0.92" stroke-linecap="round" />
-        <ellipse cx="-6.2" cy="0" rx="3.1" ry="0.72" fill="#FCFDFC" stroke="#4B5563" stroke-width="0.45" />
-        <path d="M -8.2,0.1 C -6.8,-0.5 -5.4,0.4 -4.1,-0.1" fill="none" stroke="#5E989B" stroke-width="1.05" stroke-linecap="round" />
+        <ellipse cx="-6.2" cy="0" rx="3.1" ry="0.72" fill="var(--color-fondo)" stroke="#4B5563" stroke-width="0.45" />
+        <path d="M -8.2,0.1 C -6.8,-0.5 -5.4,0.4 -4.1,-0.1" fill="none" stroke="var(--color-principal)" stroke-width="1.05" stroke-linecap="round" />
         <path d="M 30,0 L 35.5,0 M 32.8,-2.5 L 32.8,2.5" stroke="#FFFFFF" stroke-width="0.75" stroke-linecap="round" opacity="0.9" />
       `;
       return g;
@@ -1767,34 +1809,34 @@
 
       const s = side;
       if (type === 'sprig') {
-        addP(`M 0,18 C ${8 * s},6 ${16 * s},-6 ${22 * s},-20`, '#7EB5B7', 1.35);
-        addP(`M ${6 * s},8 C ${14 * s},10 ${18 * s},4 ${12 * s},0 C ${8 * s},-2 ${6 * s},4 ${6 * s},8`, '#7EB5B7', 1.2);
-        addP(`M ${14 * s},-6 C ${6 * s},-10 ${8 * s},-18 ${14 * s},-14`, '#7EB5B7', 1.2);
-        addP(`M ${22 * s},-20 C ${18 * s},-26 ${26 * s},-28 ${24 * s},-20 C ${30 * s},-22 ${30 * s},-14 ${22 * s},-20`, '#5E989B', 1.25);
+        addP(`M 0,18 C ${8 * s},6 ${16 * s},-6 ${22 * s},-20`, 'var(--color-principal)', 1.35);
+        addP(`M ${6 * s},8 C ${14 * s},10 ${18 * s},4 ${12 * s},0 C ${8 * s},-2 ${6 * s},4 ${6 * s},8`, 'var(--color-principal)', 1.2);
+        addP(`M ${14 * s},-6 C ${6 * s},-10 ${8 * s},-18 ${14 * s},-14`, 'var(--color-principal)', 1.2);
+        addP(`M ${22 * s},-20 C ${18 * s},-26 ${26 * s},-28 ${24 * s},-20 C ${30 * s},-22 ${30 * s},-14 ${22 * s},-20`, 'var(--color-principal)', 1.25);
       } else if (type === 'heart') {
-        addP('M 0,10 C -14,-1 -14,-14 -4,-14 C 0,-14 0,-9 0,-9 C 0,-9 0,-14 4,-14 C 14,-14 14,-1 0,10 Z', '#5E989B', 1.45);
-        addP('M -5,-5 C -1,-2 3,-5 5,-8', '#C8B492', 1.1);
+        addP('M 0,10 C -14,-1 -14,-14 -4,-14 C 0,-14 0,-9 0,-9 C 0,-9 0,-14 4,-14 C 14,-14 14,-1 0,10 Z', 'var(--color-secundario)', 1.45);
+        addP('M -5,-5 C -1,-2 3,-5 5,-8', 'var(--color-secundario)', 1.1);
       } else if (type === 'shell') {
-        addP('M -18,6 Q -9,-2 0,6 T 18,6', '#7EB5B7', 1.3);
-        addP('M -12,0 C -12,-14 12,-14 12,0 L 0,10 Z', '#5E989B', 1.25);
-        addP('M 0,10 L -6,-9 M 0,10 L 0,-11 M 0,10 L 6,-9', '#C8B492', 1.05);
+        addP('M -18,6 Q -9,-2 0,6 T 18,6', 'var(--color-acento)', 1.3);
+        addP('M -12,0 C -12,-14 12,-14 12,0 L 0,10 Z', 'var(--color-acento)', 1.25);
+        addP('M 0,10 L -6,-9 M 0,10 L 0,-11 M 0,10 L 6,-9', 'var(--color-acento)', 1.05);
       } else if (type === 'glasses') {
-        addP('M -16,-10 L -4,-6 C -5,4 -11,6 -14,2 C -17,-1 -17,-6 -16,-10 M -11,5 L -14,16 M -19,16 L -9,16', '#5E989B', 1.3);
-        addP('M 4,-6 L 16,-10 C 17,-6 17,-1 14,2 C 11,6 5,4 4,-6 M 11,5 L 14,16 M 9,16 L 19,16', '#5E989B', 1.3);
-        addP('M 0,-14 L 0,-21 M -6,-13 L -10,-18 M 6,-13 L 10,-18', '#C8B492', 1.2);
+        addP('M -16,-10 L -4,-6 C -5,4 -11,6 -14,2 C -17,-1 -17,-6 -16,-10 M -11,5 L -14,16 M -19,16 L -9,16', 'var(--color-principal)', 1.3);
+        addP('M 4,-6 L 16,-10 C 17,-6 17,-1 14,2 C 11,6 5,4 4,-6 M 11,5 L 14,16 M 9,16 L 19,16', 'var(--color-principal)', 1.3);
+        addP('M 0,-14 L 0,-21 M -6,-13 L -10,-18 M 6,-13 L 10,-18', 'var(--color-secundario)', 1.2);
       } else if (type === 'daisy') {
-        addP('M 0,16 C 2,6 2,-2 0,-6', '#7EB5B7', 1.3);
-        addP('M 0,10 C -10,8 -10,1 0,6 M 0,6 C 10,4 10,-3 0,2', '#7EB5B7', 1.15);
+        addP('M 0,16 C 2,6 2,-2 0,-6', 'var(--color-principal)', 1.3);
+        addP('M 0,10 C -10,8 -10,1 0,6 M 0,6 C 10,4 10,-3 0,2', 'var(--color-principal)', 1.15);
         for (let i = 0; i < 5; i++) {
           const a = (i * 72 * Math.PI) / 180;
           const px = Math.cos(a) * 10;
           const py = -8 + Math.sin(a) * 10;
-          addP(`M 0,-8 Q ${(px * 0.5 - py * 0.2).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} Q ${(px * 0.5 + 3).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} 0,-8`, '#5E989B', 1.15);
+          addP(`M 0,-8 Q ${(px * 0.5 - py * 0.2).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} Q ${(px * 0.5 + 3).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} 0,-8`, 'var(--color-secundario)', 1.15);
         }
       } else {
-        addP('M -6,2 A 10,10 0 1,1 -5.9,2.1', '#C8B492', 1.45);
-        addP('M 6,2 A 10,10 0 1,1 6.1,2.1', '#5E989B', 1.45);
-        addP('M -20,-10 L -14,-10 M -17,-13 L -17,-7 M 15,-12 L 21,-12 M 18,-15 L 18,-9', '#C8B492', 1.15);
+        addP('M -6,2 A 10,10 0 1,1 -5.9,2.1', 'var(--color-acento)', 1.45);
+        addP('M 6,2 A 10,10 0 1,1 6.1,2.1', 'var(--color-secundario)', 1.45);
+        addP('M -20,-10 L -14,-10 M -17,-13 L -17,-7 M 15,-12 L 21,-12 M 18,-15 L 18,-9', 'var(--color-secundario)', 1.15);
       }
 
       return { group: g, paths, y };
@@ -1842,12 +1884,12 @@
       const yNosotrosMid = relY('nosotros', 0.35) || (yHeroExit + 160);
       const yMini1 = relY('mini-note-1', 0.5) || (yNosotrosMid + 180);
       const yItinTop = relY('itinerario', 0.12) || (yMini1 + 140);
-      const yItin1 = relY('itinerario', 0.36) || (yItinTop + 180);
-      const yItin2 = relY('itinerario', 0.64) || (yItin1 + 180);
+      const yItin1 = relY('itinerario', 0.38) || (yItinTop + 180);
+      const yItin2 = relY('itinerario', 0.66) || (yItin1 + 180);
       const yItinBot = relY('itinerario', 0.92) || (yItin2 + 160);
       const yPostalTop = relY('postal-card', 0.25) || (yItinBot + 120);
       const yPostalBot = relY('postal-card', 0.88) || (yPostalTop + 260);
-      const yGuiaMid = relY('guia-bus', 0.38) || (yPostalBot + 160);
+      const yGuiaMid = relY('guia', 0.38) || (yPostalBot + 160);
       const yMini2 = relY('mini-note-2', 0.5) || (yGuiaMid + 180);
       const yJuegosMid = relY('juegos', 0.36) || (yMini2 + 180);
       const yScratchMid = relY('scratch-card', 0.5) || (yJuegosMid + 220);
@@ -1897,14 +1939,12 @@
       svg.appendChild(guidePath);
       const totalLength = guidePath.getTotalLength();
 
-      // Capa 1: Rastro trasero translúcido ("del revés")
       const reversePath = createSvgEl('path', {
-        d, fill: 'none', stroke: '#5E989B', 'stroke-width': '1.6', opacity: '0.13',
+        d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.6', opacity: '0.15',
         filter: 'url(#reverse-blur)', 'stroke-dasharray': `${totalLength}`, 'stroke-dashoffset': `${totalLength}`
       });
       svg.appendChild(reversePath);
 
-      // Capa 2: Agujeros de aguja en el papel
       const pinholesGroup = createSvgEl('g');
       const pinholes = [];
       const stitchLen = 12;
@@ -1915,14 +1955,13 @@
         [dist, Math.min(dist + stitchLen, totalLength)].forEach(pDist => {
           const pt = guidePath.getPointAtLength(pDist);
           const gPin = createSvgEl('g', { class: 'pinhole-dot' });
-          gPin.appendChild(createSvgEl('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: '1.0', fill: '#2B4E52', opacity: '0.38' }));
+          gPin.appendChild(createSvgEl('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: '1.0', fill: 'var(--ink)', opacity: '0.36' }));
           pinholesGroup.appendChild(gPin);
           pinholes.push({ dist: pDist, el: gPin });
         });
       }
       svg.appendChild(pinholesGroup);
 
-      // Capa 3: Puntadas delanteras en Aqua Splash con máscara de progreso
       const defs = createSvgEl('defs');
       const mask = createSvgEl('mask', { id: 'conductor-mask' });
       const maskPath = createSvgEl('path', {
@@ -1935,16 +1974,15 @@
 
       const frontGroup = createSvgEl('g', { mask: 'url(#conductor-mask)' });
       frontGroup.appendChild(createSvgEl('path', {
-        d, fill: 'none', stroke: '#5E989B', 'stroke-width': '1.85', 'stroke-linecap': 'round',
+        d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.85', 'stroke-linecap': 'round',
         'stroke-dasharray': `${stitchLen} ${gapLen}`, filter: 'url(#stitch-shadow)'
       }));
       frontGroup.appendChild(createSvgEl('path', {
-        d, fill: 'none', stroke: '#B6D9DA', 'stroke-width': '0.55', 'stroke-linecap': 'round',
-        'stroke-dasharray': `${stitchLen - 2} ${gapLen + 2}`, opacity: '0.65'
+        d, fill: 'none', stroke: 'var(--primary-soft)', 'stroke-width': '0.55', 'stroke-linecap': 'round',
+        'stroke-dasharray': `${stitchLen - 2} ${gapLen + 2}`, opacity: '0.7'
       }));
       svg.appendChild(frontGroup);
 
-      // Capa 4: 6 Motivos bordados en directo en Aqua Splash
       const motifSpecs = [
         { type: 'sprig',   targetY: yNosotrosMid + 10, offsetX: isMobile ? 22 : 28 },
         { type: 'heart',   targetY: yItinTop - 22,     offsetX: isMobile ? 24 : 30 },
@@ -1975,7 +2013,6 @@
       });
       svg.appendChild(motifsGroup);
 
-      // Capa 5: Aguja metálica realista (pasa siempre DETRÁS de las tarjetas)
       const needleGroup = createRealisticNeedleGroup();
       svg.appendChild(needleGroup);
 
@@ -2030,7 +2067,7 @@
     }
 
     /* ============================================================
-       5. CUENTA ATRÁS SINCRONIZADA (HERO + CLON DEL SOBRE) + .ICS
+       5. CUENTA ATRÁS + .ICS
        ============================================================ */
     const WEDDING_DATE = new Date('2027-09-10T18:00:00+02:00');
 
@@ -2166,7 +2203,7 @@
       step.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'w-full text-left px-4 py-3.5 rounded-sm border border-dashed border-aqua/55 bg-white/95 hover:bg-aquawash hover:border-aquadeep text-xs sm:text-sm text-petrol transition-all duration-200';
+        btn.className = 'quiz-opt-btn text-xs sm:text-sm';
         btn.textContent = opt.text;
         btn.addEventListener('click', () => {
           quizScores[opt.type]++;
@@ -2199,7 +2236,7 @@
     }
 
     /* ============================================================
-       7. RASCA Y GANA EN CANVAS TÁCTIL (LÁMINA CHAMPÁN / AQUA PERLADO)
+       7. RASCA Y GANA EN CANVAS (LEE --color-principal Y --color-fondo)
        ============================================================ */
     const SCRATCH_PRIZES = [
       { badge: 'Vale VIP Barra Libre', title: 'Chupito con los Novios', desc: 'Vale por un chupito brindando mano a mano con Carla y Diego.' },
@@ -2224,7 +2261,7 @@
       document.getElementById('scratch-badge').textContent = prize.badge;
       document.getElementById('scratch-title').textContent = prize.title;
       document.getElementById('scratch-desc').textContent = prize.desc;
-      document.getElementById('scratch-status').textContent = 'Desliza sobre la lámina perlada para descubrir tu misión...';
+      document.getElementById('scratch-status').textContent = 'Desliza sobre la lámina para descubrir tu misión...';
 
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = Math.max(260, Math.floor(rect.width));
@@ -2233,26 +2270,30 @@
       canvas.style.opacity = '1';
       canvas.style.transition = 'opacity 0.5s ease';
 
+      const cPrimary = getThemeVar('--color-principal', '#8A997C');
+      const cFondo = getThemeVar('--color-fondo', '#FBF8F2');
+      const cSecondary = getThemeVar('--color-secundario', '#64313E');
+
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#DFD2BC');
-      grad.addColorStop(0.5, '#D6E9E9');
-      grad.addColorStop(1, '#C8B492');
+      grad.addColorStop(0, cPrimary);
+      grad.addColorStop(0.5, cFondo);
+      grad.addColorStop(1, cPrimary);
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.34)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
       ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 14) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
       }
 
-      ctx.fillStyle = '#2B4E52';
+      ctx.fillStyle = cSecondary;
       ctx.font = '500 12px Montserrat, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('RASCA AQUÍ', canvas.width / 2, canvas.height / 2 - 8);
-      ctx.font = '300 10px Montserrat, sans-serif';
+      ctx.font = '400 10px Montserrat, sans-serif';
       ctx.fillText('CARLA & DIEGO · 10.09.2027', canvas.width / 2, canvas.height / 2 + 12);
     }
 
@@ -2300,7 +2341,7 @@
     }
 
     /* ============================================================
-       8. FORMULARIO RSVP CON ENCUESTA DE AUTOBUSES Y ACOMPAÑANTES
+       8. FORMULARIO RSVP
        ============================================================ */
     const BUS_STOPS = {
       Vigo: ['Plaza de España', 'Plaza América', 'Urzáiz - Vialia'],
@@ -2429,7 +2470,6 @@
       setInterval(updateCountdown, 1000);
       setupStaticImages();
 
-      // Construir el clon 1:1 de #hero-card dentro del sobre tras renderizar fuentes/layout
       requestAnimationFrame(() => buildEnvelopeCardClone());
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => buildEnvelopeCardClone());
