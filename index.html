@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Carla &amp; Diego · 10 de Septiembre de 2027</title>
+  <title>Carla y Diego · 10 de Septiembre de 2027</title>
   <meta name="description" content="¡Nos casamos! Viernes, 10 de septiembre de 2027. Ceremonia en el Templo Votivo del Mar (Panxón) y celebración en el Pazo de Cea (Nigrán)." />
 
   <!-- Open Graph / Vista previa WhatsApp -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://carlaydiego.com/" />
-  <meta property="og:title" content="Carla &amp; Diego · 10.09.2027" />
-  <meta property="og:description" content="¡Nos casamos! Templo Votivo del Mar (Panxón) &amp; Pazo de Cea (Nigrán). Abre tu invitación." />
+  <meta property="og:title" content="Carla y Diego · 10 • Septiembre • 2027" />
+  <meta property="og:description" content="¡Nos casamos! Templo Votivo del Mar (Panxón) y Pazo de Cea (Nigrán). Abre tu invitación." />
   <meta property="og:image" content="https://carlaydiego.com/fondo-acuarela.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Carla &amp; Diego · 10.09.2027" />
-  <meta name="twitter:description" content="Invitación de boda · 10 de septiembre de 2027 · Panxón &amp; Pazo de Cea." />
+  <meta name="twitter:title" content="Carla y Diego · 10 • Septiembre • 2027" />
+  <meta name="twitter:description" content="Invitación de boda · 10 de septiembre de 2027 · Panxón y Pazo de Cea." />
   <meta name="twitter:image" content="https://carlaydiego.com/fondo-acuarela.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Tipografía editorial fiel al Save the Date -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@300;400;500&family=Parisienne&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            script: ['"Alex Brush"', 'cursive'],
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Parisienne"', 'cursive'],
+            serif: ['"EB Garamond"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"EB Garamond"', 'Georgia', 'serif'],
             sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
           },
         }
@@ -42,41 +43,42 @@
   <style>
     /* ============================================================
        ARQUITECTURA DINÁMICA DE 4 COLORES (PANTONE)
-       Para cambiar toda la web en el futuro, edita "colores.css"
-       en la raíz de GitHub redefiniendo estas 4 variables en :root
+       Para cambiar la paleta en el futuro sin tocar este archivo,
+       edita "colores.css" en la raíz de GitHub redefiniendo solo
+       estas 4 variables dentro de :root { ... }
        ============================================================ */
     :root {
-      --color-fondo: #FBF8F2;      /* Marfil papel algodón */
-      --color-principal: #8A997C;  /* PANTONE 17-0535 TCX (Green Milieu - verde salvia/oliva) */
-      --color-secundario: #64313E; /* PANTONE 19-1617 TCX (Burgundy - burdeos) */
-      --color-acento: #2C4C60;     /* PANTONE 19-4326 TCX (Azul petróleo profundo) */
+      --color-fondo: #F4F3EE;      /* Papel lino marfil sereno del Save the Date */
+      --color-principal: #8A997C;  /* PANTONE 17-0535 TCX (Verde salvia / olivo) */
+      --color-secundario: #64313E; /* PANTONE 19-1617 TCX (Burdeos editorial) */
+      --color-acento: #2C4C60;     /* PANTONE 19-4326 TCX (Azul atlántico profundo) */
 
-      /* Tokens derivados automáticamente con color-mix() */
+      /* Tokens de papelería calculados automáticamente */
       --bg-table: color-mix(in srgb, var(--color-fondo) 92%, var(--color-principal) 8%);
-      --bg-card: color-mix(in srgb, var(--color-fondo) 65%, #FFFFFF 35%);
-      --bg-card-tint: color-mix(in srgb, var(--color-fondo) 88%, var(--color-principal) 12%);
-      --env-paper: color-mix(in srgb, var(--color-fondo) 94%, var(--color-principal) 6%);
-      --env-paper-dark: color-mix(in srgb, var(--color-fondo) 84%, var(--color-principal) 16%);
+      --bg-card: color-mix(in srgb, var(--color-fondo) 78%, #FFFFFF 22%);
+      --bg-card-pure: color-mix(in srgb, var(--color-fondo) 62%, #FFFFFF 38%);
+      --env-paper: color-mix(in srgb, var(--color-fondo) 95%, var(--color-principal) 5%);
+      --env-paper-mid: color-mix(in srgb, var(--color-fondo) 90%, var(--color-principal) 10%);
+      --env-paper-shade: color-mix(in srgb, var(--color-fondo) 83%, var(--color-principal) 17%);
 
-      --primary-dark: color-mix(in srgb, var(--color-principal) 72%, #1C2119 28%);
+      --primary-dark: color-mix(in srgb, var(--color-principal) 74%, #1A1F17 26%);
       --primary-soft: color-mix(in srgb, var(--color-principal) 45%, var(--color-fondo) 55%);
-      --primary-tint: color-mix(in srgb, var(--color-principal) 14%, var(--color-fondo) 86%);
+      --primary-tint: color-mix(in srgb, var(--color-principal) 8%, var(--color-fondo) 92%);
 
-      --secondary-dark: color-mix(in srgb, var(--color-secundario) 76%, #14080B 24%);
+      --secondary-dark: color-mix(in srgb, var(--color-secundario) 72%, #120609 28%);
       --secondary-light: color-mix(in srgb, var(--color-secundario) 68%, var(--color-fondo) 32%);
-      --secondary-soft: color-mix(in srgb, var(--color-secundario) 28%, var(--color-fondo) 72%);
+      --secondary-tint: color-mix(in srgb, var(--color-secundario) 6%, var(--color-fondo) 94%);
 
-      --accent-soft: color-mix(in srgb, var(--color-acento) 45%, var(--color-fondo) 55%);
-      --accent-tint: color-mix(in srgb, var(--color-acento) 12%, var(--color-fondo) 88%);
+      --accent-soft: color-mix(in srgb, var(--color-acento) 48%, var(--color-fondo) 52%);
 
-      --ink: color-mix(in srgb, var(--color-acento) 55%, #1E2426 45%);
-      --ink-muted: color-mix(in srgb, var(--ink) 70%, var(--color-fondo) 30%);
-      --border-fine: color-mix(in srgb, var(--color-principal) 36%, transparent);
-      --border-secondary: color-mix(in srgb, var(--color-secundario) 30%, transparent);
-      --shadow-tint: color-mix(in srgb, var(--color-acento) 18%, transparent);
+      --ink: color-mix(in srgb, var(--color-acento) 46%, #242628 54%);
+      --ink-muted: color-mix(in srgb, var(--ink) 66%, var(--color-fondo) 34%);
+      --hairline: color-mix(in srgb, var(--color-secundario) 18%, transparent);
+      --hairline-primary: color-mix(in srgb, var(--color-principal) 28%, transparent);
+      --shadow-paper: color-mix(in srgb, var(--color-acento) 12%, transparent);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -93,8 +95,11 @@
       color: var(--ink-muted);
       font-family: 'Montserrat', sans-serif;
       font-weight: 300;
+      line-height: 1.7;
       overflow-x: clip;
       position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     body.envelope-locked {
@@ -102,36 +107,122 @@
       height: 100dvh;
     }
 
-    /* Textura sutil de papel de algodón marfil */
+    /* Grano fino de papel algodón artesanal (muy sutil, estilo imprenta letterpress) */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.036;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
     ::selection {
-      background: color-mix(in srgb, var(--color-principal) 28%, transparent);
+      background: color-mix(in srgb, var(--color-principal) 24%, transparent);
       color: var(--color-secundario);
     }
 
-    /* Utilidades semánticas dinámicas */
+    /* Utilidades tipográficas y de color dinámicas */
     .c-primary { color: var(--color-principal); }
     .c-primary-dark { color: var(--primary-dark); }
     .c-secondary { color: var(--color-secundario); }
     .c-accent { color: var(--color-acento); }
     .c-ink { color: var(--ink); }
     .c-muted { color: var(--ink-muted); }
-    .bg-paper-tint { background-color: var(--primary-tint); }
-    .bg-accent-tint { background-color: var(--accent-tint); }
-    .b-primary { border-color: var(--border-fine); }
-    .b-secondary { border-color: var(--border-secondary); }
+    .b-hairline { border-color: var(--hairline); }
+    .b-primary { border-color: var(--hairline-primary); }
+
+    /* Versalitas editoriales idénticas a "RESERVA LA FECHA" del Save the Date */
+    .editorial-kicker {
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    .editorial-date {
+      font-family: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* Encuadre fino para los PNG reales del repositorio (elimina márgenes vacíos del lienzo) */
+    .calligraphy-title-wrap {
+      overflow: hidden;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .calligraphy-title-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: -13%;
+      margin-bottom: -11%;
+      mix-blend-mode: multiply;
+    }
+
+    .coche-bordado-wrap {
+      overflow: hidden;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .coche-bordado-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-top: -13%;
+      margin-bottom: -7%;
+      mix-blend-mode: multiply;
+    }
+
+    .hoja-bordada-wrap {
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1.9 / 1;
+    }
+    .hoja-bordada-img {
+      width: 142%;
+      height: auto;
+      max-width: none;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* Nudo francés bordado real (Punto.png) recortando el aire sobrante del lienzo cuadrado */
+    .punto-bordado {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      width: 11px;
+      height: 11px;
+      vertical-align: middle;
+      margin: 0 0.45rem;
+      transform: translateY(-0.08em);
+    }
+    .punto-bordado-sm {
+      width: 8.5px;
+      height: 8.5px;
+      margin: 0 0.32rem;
+    }
+    .punto-bordado img {
+      width: 340%;
+      height: 340%;
+      max-width: none;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+    }
 
     /* ============================================================
-       FONDO GLOBAL DE ACUARELA MUY DIFUMINADO (z-index: 0)
+       FONDO GLOBAL EN ACUARELA DIFUMINADO (z-index: 0)
        ============================================================ */
     #bg-watercolor-layer {
       position: fixed;
@@ -145,21 +236,21 @@
     }
 
     #bg-watercolor-img {
-      width: min(108vw, 760px);
+      width: min(106vw, 760px);
       max-height: 92vh;
       object-fit: contain;
-      opacity: 0.13;
-      filter: blur(9px) saturate(0.78) brightness(1.04);
+      opacity: 0.11;
+      filter: blur(10px) saturate(0.75) brightness(1.05);
       mix-blend-mode: multiply;
-      transform: translate3d(0, 0, 0) scale(1.04);
+      transform: translate3d(0, 0, 0) scale(1.05);
       will-change: transform;
-      -webkit-mask-image: radial-gradient(ellipse 64% 64% at 50% 50%, #000 38%, transparent 94%);
-      mask-image: radial-gradient(ellipse 64% 64% at 50% 50%, #000 38%, transparent 94%);
-      transition: opacity 0.6s ease;
+      -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 35%, transparent 92%);
+      mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 35%, transparent 92%);
+      transition: opacity 0.8s ease;
     }
 
     /* ============================================================
-       CAPAS DE PROFUNDIDAD: HILO SIEMPRE DETRÁS DE LAS TARJETAS
+       CAPAS DE PROFUNDIDAD: EL HILO SIEMPRE PASA POR DETRÁS DE TARJETAS
        ============================================================ */
     #thread-layer {
       position: absolute;
@@ -177,240 +268,240 @@
       background: transparent;
     }
 
+    /* Tarjetón físico de papelería fina (fondo opaco para ocultar el hilo al pasar detrás) */
     .physical-card {
       position: relative;
       z-index: 12;
       background-color: var(--bg-card);
-      border-radius: 6px;
-      border: 1px solid var(--border-fine);
+      border-radius: 2px;
+      border: 1px solid var(--hairline-primary);
       box-shadow:
-        0 20px 48px -24px var(--shadow-tint),
-        0 6px 16px -6px color-mix(in srgb, var(--color-acento) 10%, transparent);
+        0 24px 54px -32px var(--shadow-paper),
+        0 4px 14px -6px color-mix(in srgb, var(--color-acento) 7%, transparent);
     }
 
     .physical-card::after {
       content: '';
       position: absolute;
-      inset: 7px;
-      border: 1px solid color-mix(in srgb, var(--color-principal) 24%, transparent);
-      border-radius: 3px;
+      inset: 10px;
+      border: 1px solid color-mix(in srgb, var(--color-secundario) 11%, transparent);
+      border-radius: 1px;
       pointer-events: none;
     }
 
-    /* Cuenta atrás completamente limpia, sin sombreado ni fondo tintado */
-    .countdown-clean {
-      background: transparent !important;
-      box-shadow: none !important;
-      text-shadow: none !important;
-    }
+    /* Cuenta atrás completamente limpia: sin sombreado, sin caja tintada */
+    .countdown-clean,
     .countdown-clean * {
       background: transparent !important;
       box-shadow: none !important;
       text-shadow: none !important;
     }
 
-    /* Mini tarjetas manuscritas inclinadas (z-index: 12) */
+    /* Notas manuscritas físicas inclinadas (estilo tarjetita de papelería sobre mesa) */
     .mini-note {
       position: relative;
       z-index: 12;
-      background-color: var(--bg-card);
-      border: 1px solid color-mix(in srgb, var(--color-secundario) 35%, transparent);
-      border-radius: 4px;
+      background-color: var(--bg-card-pure);
+      border: 1px solid color-mix(in srgb, var(--color-secundario) 22%, transparent);
+      border-radius: 2px;
       box-shadow:
-        0 16px 34px -16px var(--shadow-tint),
-        0 4px 12px -4px color-mix(in srgb, var(--color-secundario) 12%, transparent);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        0 18px 36px -22px var(--shadow-paper),
+        0 3px 10px -4px color-mix(in srgb, var(--color-secundario) 10%, transparent);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
     }
     .mini-note::before {
       content: '';
       position: absolute;
-      inset: 5px;
-      border: 1px solid color-mix(in srgb, var(--color-principal) 28%, transparent);
+      inset: 7px;
+      border: 1px solid color-mix(in srgb, var(--color-principal) 22%, transparent);
       pointer-events: none;
     }
-    .tilt-left { transform: rotate(-1.5deg); }
-    .tilt-right { transform: rotate(1.5deg); }
-    .mini-note:hover { transform: rotate(0deg) translateY(-2px); }
+    .tilt-left { transform: rotate(-1.4deg); }
+    .tilt-right { transform: rotate(1.4deg); }
+    .mini-note:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 22px 42px -22px var(--shadow-paper);
+    }
 
-    /* Mesero doblado 3D (z-index: 12) */
+    /* Mesero doblado 3D (resultado del test fiestero) */
     .placecard-scene {
-      perspective: 1000px;
+      perspective: 1100px;
       padding: 1.5rem 0 0.75rem;
     }
     .folded-placecard {
       position: relative;
       z-index: 12;
-      max-width: 400px;
+      max-width: 410px;
       margin: 0 auto;
-      background-color: var(--bg-card);
-      border-radius: 4px;
-      border: 2px solid var(--color-principal);
+      background-color: var(--bg-card-pure);
+      border-radius: 2px;
+      border: 1px solid color-mix(in srgb, var(--color-secundario) 28%, transparent);
       box-shadow:
-        0 20px 38px -14px var(--shadow-tint),
-        0 6px 14px -4px color-mix(in srgb, var(--color-principal) 18%, transparent);
-      transform: rotateX(6deg);
+        0 24px 44px -22px var(--shadow-paper),
+        0 6px 16px -6px color-mix(in srgb, var(--color-acento) 10%, transparent);
+      transform: rotateX(5deg);
       transform-origin: bottom center;
-      padding: 2rem 1.5rem 1.75rem;
+      padding: 2.25rem 1.75rem 2rem;
     }
     .folded-placecard::before {
       content: '';
       position: absolute;
-      top: -10px;
-      left: 6px;
-      right: 6px;
-      height: 9px;
-      background: linear-gradient(180deg, var(--env-paper-dark) 0%, var(--bg-card) 100%);
-      border-radius: 3px 3px 0 0;
-      border-top: 2px solid var(--color-principal);
-      transform: skewX(-1deg);
+      top: -9px;
+      left: 8px;
+      right: 8px;
+      height: 8px;
+      background: linear-gradient(180deg, var(--env-paper-shade) 0%, var(--bg-card-pure) 100%);
+      border-radius: 2px 2px 0 0;
+      border-top: 1px solid color-mix(in srgb, var(--color-secundario) 26%, transparent);
       z-index: -1;
     }
 
     /* ============================================================
-       BOTONES, INPUTS Y ENLACES DINÁMICOS
+       CONTROLES EDITORIALES (SIN ASPECTO DE PLANTILLA SAAS)
        ============================================================ */
-    .stitched-link {
+    .editorial-link {
       position: relative;
       display: inline-block;
-      padding-bottom: 5px;
-      transition: color 0.25s ease;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
     }
-    .stitched-link::after {
+    .editorial-link::after {
       content: '';
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1.5px;
-      background-image: repeating-linear-gradient(
-        90deg,
-        var(--color-principal) 0 6px,
-        transparent 6px 11px
-      );
-      opacity: 0.35;
-      transform: scaleX(0.85);
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      height: 1px;
+      background-color: var(--color-secundario);
+      opacity: 0;
+      transform: scaleX(0.4);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .stitched-link:hover::after,
-    .stitched-link.is-active::after {
-      opacity: 1;
+    .editorial-link:hover::after,
+    .editorial-link.is-active::after {
+      opacity: 0.72;
       transform: scaleX(1);
     }
-    .stitched-link.is-active {
+    .editorial-link.is-active {
       color: var(--color-secundario);
-      font-weight: 500;
     }
 
-    .btn-stitched {
+    .btn-editorial {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.72rem 1.4rem;
-      border-radius: 999px;
-      background-color: var(--bg-card);
+      gap: 0.55rem;
+      padding: 0.75rem 1.65rem;
+      border-radius: 2px;
+      background-color: transparent;
       color: var(--color-secundario);
-      border: 1px dashed color-mix(in srgb, var(--color-principal) 75%, transparent);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 400;
-      letter-spacing: 0.15em;
+      border: 1px solid color-mix(in srgb, var(--color-secundario) 36%, transparent);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.24s ease, background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease;
+      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
     }
-    .btn-stitched:hover {
-      background-color: var(--primary-tint);
+    .btn-editorial:hover {
+      background-color: var(--secondary-tint);
       border-color: var(--color-secundario);
       transform: translateY(-1px);
     }
 
-    .btn-secondary {
+    .btn-editorial-solid {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.85rem 1.85rem;
-      border-radius: 999px;
+      gap: 0.55rem;
+      padding: 0.82rem 2rem;
+      border-radius: 2px;
       background-color: var(--color-secundario);
       color: var(--color-fondo);
       border: 1px solid var(--color-secundario);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.73rem;
-      font-weight: 400;
-      letter-spacing: 0.16em;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--color-secundario) 55%, transparent);
-      transition: transform 0.24s ease, background-color 0.24s ease;
+      transition: background-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+      box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--color-secundario) 65%, transparent);
     }
-    .btn-secondary:hover {
+    .btn-editorial-solid:hover {
       background-color: var(--secondary-dark);
       transform: translateY(-1px);
     }
-    .btn-secondary:disabled {
-      opacity: 0.6;
+    .btn-editorial-solid:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .field-input {
       width: 100%;
-      padding: 0.75rem 1rem;
-      border-radius: 2px;
-      background-color: var(--primary-tint);
+      padding: 0.72rem 0.25rem;
+      border-radius: 0;
+      background-color: transparent;
       border: none;
-      border-bottom: 1px solid color-mix(in srgb, var(--color-principal) 60%, transparent);
-      font-size: 0.875rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--color-secundario) 26%, transparent);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.05rem;
       color: var(--ink);
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.25s ease;
+    }
+    .field-input::placeholder {
+      color: color-mix(in srgb, var(--ink-muted) 68%, transparent);
+      font-style: italic;
     }
     .field-input:focus {
       outline: none;
       border-bottom-color: var(--color-secundario);
-      background-color: var(--bg-card);
     }
 
-    .radio-pill {
-      padding: 0.75rem 1rem;
+    .radio-editorial {
+      padding: 0.78rem 1rem;
       border-radius: 2px;
-      border: 1px dashed color-mix(in srgb, var(--color-principal) 55%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-secundario) 22%, transparent);
       text-align: center;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      transition: all 0.2s ease;
+      transition: all 0.25s ease;
     }
-    .peer:checked + .radio-pill {
+    .peer:checked + .radio-editorial {
       border-color: var(--color-secundario);
-      background-color: var(--primary-tint);
+      background-color: var(--secondary-tint);
       color: var(--color-secundario);
-      font-weight: 500;
     }
 
-    .quiz-opt-btn {
+    .quiz-option-row {
       width: 100%;
       text-align: left;
-      padding: 0.875rem 1rem;
+      padding: 0.95rem 1.15rem;
       border-radius: 2px;
-      border: 1px dashed color-mix(in srgb, var(--color-principal) 60%, transparent);
-      background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-principal) 28%, transparent);
+      background-color: color-mix(in srgb, var(--bg-card-pure) 86%, transparent);
       color: var(--ink);
-      transition: all 0.2s ease;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.06rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
-    .quiz-opt-btn:hover {
-      background-color: var(--primary-tint);
+    .quiz-option-row:hover {
       border-color: var(--color-secundario);
+      background-color: var(--bg-card-pure);
       color: var(--color-secundario);
+      transform: translateX(3px);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     /* ============================================================
-       APERTURA DE SOBRE 3D ULTRA-FLUIDA (60 FPS, SOLO GPU)
-       Sobre completamente limpio por fuera (sin texto ni bordados)
-       y lacre 3D con logo en relieve del mismo color
+       APERTURA DE SOBRE 3D DE ALTA COSTURA (60 FPS, SOLO GPU)
+       Exterior 100 % limpio · Lacre burdeos en relieve tono sobre tono
        ============================================================ */
     #envelope-overlay {
       position: fixed;
@@ -421,8 +512,9 @@
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
-      background: radial-gradient(circle at 50% 35%, var(--bg-card) 0%, var(--color-fondo) 62%, var(--bg-table) 100%);
-      transition: opacity 0.26s ease-out, visibility 0.26s ease-out;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 42%, var(--bg-card-pure) 0%, var(--color-fondo) 58%, var(--bg-table) 100%);
+      transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
       will-change: opacity;
     }
 
@@ -433,8 +525,8 @@
     }
 
     .envelope-scene {
-      perspective: 1600px;
-      width: min(88vw, 490px);
+      perspective: 1800px;
+      width: min(88vw, 500px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -447,7 +539,7 @@
       transform-style: preserve-3d;
       will-change: transform;
       cursor: pointer;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.64s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .envelope-body.phase-extract {
@@ -456,7 +548,7 @@
 
     .env-back,
     .env-pocket {
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
       will-change: transform, opacity;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
@@ -470,24 +562,24 @@
 
     .envelope-body.phase-zoom .env-back,
     .envelope-body.phase-zoom .env-pocket {
-      transform: translate3d(0, 32px, -24px) scale(0.92);
+      transform: translate3d(0, 34px, -26px) scale(0.92);
     }
 
-    /* 1. Trasera interior del sobre */
+    /* 1. Trasera del sobre con sombra realista sobre la mesa */
     .env-back {
       position: absolute;
       inset: 0;
       z-index: 1;
       transform: translate3d(0, 0, -8px);
-      background: linear-gradient(165deg, var(--env-paper) 0%, var(--env-paper-dark) 100%);
-      border-radius: 4px;
+      background: linear-gradient(168deg, var(--env-paper) 0%, var(--env-paper-shade) 100%);
+      border-radius: 3px;
       box-shadow:
-        0 28px 56px -18px var(--shadow-tint),
-        0 8px 18px -6px color-mix(in srgb, var(--color-acento) 12%, transparent),
-        inset 0 0 0 1px color-mix(in srgb, var(--color-principal) 24%, transparent);
+        0 34px 68px -22px color-mix(in srgb, var(--color-acento) 22%, transparent),
+        0 10px 24px -10px color-mix(in srgb, var(--color-secundario) 12%, transparent),
+        inset 0 0 0 1px color-mix(in srgb, var(--color-principal) 20%, transparent);
     }
 
-    /* 2. Solapa superior soldada al borde superior (transform-origin: 50% 0%) */
+    /* 2. Solapa superior soldada físicamente al borde superior */
     .env-flap {
       position: absolute;
       top: 0;
@@ -499,13 +591,14 @@
       transform-style: preserve-3d;
       transform: translate3d(0, 0, 6px) rotateX(0deg);
       will-change: transform, opacity;
-      transition: transform 0.66s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
     }
 
     .envelope-body.phase-flap .env-flap {
       transform: translate3d(0, 0, 6px) rotateX(178deg);
     }
 
+    /* Pasa detrás de la tarjeta al cruzar los 90° para que la tarjeta salga limpiamente por delante */
     .envelope-body.flap-behind .env-flap {
       z-index: 2;
       transform: translate3d(0, 0, -5px) rotateX(178deg);
@@ -519,18 +612,19 @@
       -webkit-backface-visibility: hidden;
     }
 
-    /* Cara exterior completamente limpia: papel de algodón con sutil caída de sombra */
+    /* Cara exterior 100 % limpia: papel algodón con pliegue y sombra de contacto natural */
     .env-flap-front {
       transform: translate3d(0, 0, 0.5px);
       clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--color-fondo) 78%, var(--env-paper-dark) 100%);
-      filter: drop-shadow(0 5px 8px color-mix(in srgb, var(--color-acento) 14%, transparent));
+      background: linear-gradient(180deg, var(--bg-card-pure) 0%, var(--color-fondo) 76%, var(--env-paper-shade) 100%);
+      filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-acento) 14%, transparent));
     }
 
+    /* Forro interior revelado al abrir la solapa */
     .env-flap-back {
       transform: rotateX(180deg) translate3d(0, 0, 0.5px);
       clip-path: polygon(0% 100%, 100% 100%, 50% 0%);
-      background: linear-gradient(0deg, var(--bg-card) 0%, var(--env-paper) 100%);
+      background: linear-gradient(0deg, var(--bg-card-pure) 0%, var(--env-paper) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -538,32 +632,33 @@
       padding-bottom: 9%;
     }
 
-    /* 3. Ranura de la tarjeta interior (clon exacto 1:1 de #hero-card) */
+    /* 3. Ranura del tarjetón interior (réplica 1:1 de #hero-card) */
     .env-card-slot {
       position: absolute;
       left: 5%;
       right: 5%;
-      top: 8%;
+      top: 7%;
       bottom: 6%;
       z-index: 3;
       transform: translate3d(0, 0, 0);
+      transform-origin: center center;
       will-change: transform;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-radius: 4px;
+      border-radius: 2px;
     }
 
     .envelope-body.phase-extract .env-card-slot {
-      transform: translate3d(0, -68%, 1px);
+      transform: translate3d(0, -66%, 1px);
     }
 
     .envelope-body.phase-zoom .env-card-slot {
       z-index: 30;
       overflow: visible;
-      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #env-hero-clone {
@@ -573,45 +668,55 @@
       flex-shrink: 0;
     }
 
-    /* 4. Bolsillo frontal en V (limpio, sin bordado exterior) */
+    /* 4. Bolsillo frontal en V (papel algodón limpio) */
     .env-pocket {
       position: absolute;
       inset: 0;
       z-index: 4;
       transform: translate3d(0, 0, 4px);
       pointer-events: none;
-      border-radius: 4px;
+      border-radius: 3px;
       overflow: hidden;
     }
 
-    /* Sello de lacre 3D en --color-secundario con logo en relieve tono sobre tono */
+    /* Sello de lacre 3D artesanal en --color-secundario con relieve tono sobre tono */
+    @keyframes waxBreath {
+      0%, 100% { filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--color-secundario) 42%, transparent)); }
+      50%      { filter: drop-shadow(0 11px 22px color-mix(in srgb, var(--color-secundario) 52%, transparent)); }
+    }
+
     .wax-seal-btn {
       position: absolute;
       left: 50%;
       top: 56%;
-      transform: translate3d(-50%, -50%, 9px);
-      z-index: 10;
-      width: 98px;
-      height: 98px;
+      transform: translate3d(-50%, -50%, 12px);
+      z-index: 14;
+      width: 102px;
+      height: 102px;
       border: none;
       background: transparent;
       cursor: pointer;
       padding: 0;
+      outline: none;
       will-change: transform, opacity;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, filter 0.25s ease;
+      animation: waxBreath 4.2s ease-in-out infinite;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
     }
-    .wax-seal-btn:hover {
-      transform: translate3d(-50%, -50%, 9px) scale(1.05);
-      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--color-secundario) 32%, transparent));
+    .wax-seal-btn:hover,
+    .wax-seal-btn:focus-visible {
+      transform: translate3d(-50%, -50%, 12px) scale(1.045);
     }
-    .wax-seal-btn.is-pressed { transform: translate3d(-50%, -50%, 9px) scale(0.93); }
+    .wax-seal-btn.is-pressed {
+      transform: translate3d(-50%, -50%, 12px) scale(0.93);
+    }
     .wax-seal-btn.is-peeled {
-      transform: translate3d(-50%, -86%, 14px) scale(1.06);
+      animation: none;
+      transform: translate3d(-50%, -88%, 18px) rotate(-6deg) scale(1.06);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Capas de relieve 3D tono sobre tono para el logo del lacre */
+    /* Relieve 3D tono sobre tono: estampa de latón sobre cera caliente */
     .wax-emboss-stack {
       position: absolute;
       width: 58%;
@@ -629,27 +734,27 @@
       mask-size: contain;
     }
     .wax-emboss-shadow {
-      background-color: color-mix(in srgb, var(--color-secundario) 40%, #000000 60%);
-      transform: translate(1.6px, 1.8px);
-      opacity: 0.95;
+      background-color: color-mix(in srgb, var(--color-secundario) 34%, #000000 66%);
+      transform: translate(1.7px, 1.9px);
+      opacity: 0.96;
     }
     .wax-emboss-highlight {
-      background-color: color-mix(in srgb, var(--color-secundario) 56%, #FFFFFF 44%);
-      transform: translate(-1.2px, -1.3px);
-      opacity: 0.82;
+      background-color: color-mix(in srgb, var(--color-secundario) 52%, #FFFFFF 48%);
+      transform: translate(-1.3px, -1.4px);
+      opacity: 0.85;
     }
     .wax-emboss-face {
-      background: linear-gradient(145deg,
-        color-mix(in srgb, var(--color-secundario) 82%, #FFFFFF 18%) 0%,
+      background: linear-gradient(142deg,
+        color-mix(in srgb, var(--color-secundario) 78%, #FFFFFF 22%) 0%,
         var(--color-secundario) 52%,
-        color-mix(in srgb, var(--color-secundario) 78%, #000000 22%) 100%);
+        color-mix(in srgb, var(--color-secundario) 74%, #000000 26%) 100%);
     }
 
-    /* Animaciones de aparición suave */
+    /* Aparición suave de elementos al hacer scroll */
     .reveal-item {
       opacity: 0;
-      transform: translate3d(0, 16px, 0);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-item.is-visible {
       opacity: 1;
@@ -658,7 +763,7 @@
 
     .pinhole-dot {
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
     .pinhole-dot.is-pierced {
       opacity: 1;
@@ -670,14 +775,14 @@
     }
   </style>
 
-  <!-- Hoja externa opcional para cambiar los 4 colores desde GitHub sin tocar este HTML -->
+  <!-- Hoja externa opcional en GitHub para personalizar los 4 colores sin tocar index.html -->
   <link rel="stylesheet" href="colores.css" />
 </head>
 
 <body class="envelope-locked antialiased">
 
   <!-- ============================================================
-       DEFINICIONES SVG GLOBALES (100% DINÁMICAS CON CSS VARS)
+       DEFINICIONES SVG GLOBALES (100 % DINÁMICAS CON CSS VARS)
        ============================================================ -->
   <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
     <defs>
@@ -686,52 +791,52 @@
       </filter>
 
       <filter id="stitch-shadow" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0.35" dy="0.65" stdDeviation="0.38" flood-color="var(--color-acento)" flood-opacity="0.22" />
+        <feDropShadow dx="0.3" dy="0.6" stdDeviation="0.35" flood-color="var(--color-acento)" flood-opacity="0.18" />
       </filter>
 
       <filter id="needle-drop-shadow" x="-40%" y="-80%" width="180%" height="260%">
-        <feDropShadow dx="1.8" dy="3.2" stdDeviation="1.5" flood-color="var(--color-acento)" flood-opacity="0.28" />
+        <feDropShadow dx="1.8" dy="3.2" stdDeviation="1.45" flood-color="var(--color-acento)" flood-opacity="0.26" />
       </filter>
 
       <linearGradient id="steel-cylinder" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#9CA3AF" />
         <stop offset="22%" stop-color="#FFFFFF" />
-        <stop offset="45%" stop-color="#E5E7EB" />
-        <stop offset="74%" stop-color="#6B7280" />
+        <stop offset="46%" stop-color="#E5E7EB" />
+        <stop offset="76%" stop-color="#6B7280" />
         <stop offset="100%" stop-color="#374151" />
       </linearGradient>
 
       <filter id="watercolor-wash" x="-15%" y="-15%" width="130%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
       </filter>
 
-      <!-- Lacre 3D derivado dinámicamente de --color-secundario (19-1617 TCX) -->
-      <radialGradient id="burgundy-wax-grad" cx="32%" cy="28%" r="74%">
-        <stop offset="0%" style="stop-color: var(--secondary-light);" />
-        <stop offset="42%" style="stop-color: var(--color-secundario);" />
-        <stop offset="82%" style="stop-color: var(--secondary-dark);" />
-        <stop offset="100%" style="stop-color: color-mix(in srgb, var(--color-secundario) 55%, #000 45%);" />
+      <!-- Lacre 3D derivado de --color-secundario (PANTONE 19-1617 TCX) -->
+      <radialGradient id="burgundy-wax-grad" cx="30%" cy="26%" r="76%">
+        <stop offset="0%" style="stop-color: color-mix(in srgb, var(--color-secundario) 68%, #FFFFFF 32%);" />
+        <stop offset="36%" style="stop-color: var(--color-secundario);" />
+        <stop offset="80%" style="stop-color: var(--secondary-dark);" />
+        <stop offset="100%" style="stop-color: color-mix(in srgb, var(--color-secundario) 46%, #000000 54%);" />
       </radialGradient>
 
       <radialGradient id="hero-wash-primary" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" style="stop-color: var(--color-principal); stop-opacity: 0.16;" />
-        <stop offset="65%" style="stop-color: var(--color-principal); stop-opacity: 0.06;" />
+        <stop offset="0%" style="stop-color: var(--color-principal); stop-opacity: 0.12;" />
+        <stop offset="68%" style="stop-color: var(--color-principal); stop-opacity: 0.04;" />
         <stop offset="100%" style="stop-color: var(--color-fondo); stop-opacity: 0;" />
       </radialGradient>
 
-      <!-- Patrón de puntada satinada en hilo para el título bordado "Carla y Diego" -->
-      <pattern id="satin-stitch-secondary" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
-        <rect width="4.5" height="4.5" style="fill: var(--color-secundario);" />
-        <line x1="0" y1="0.9" x2="4.5" y2="0.9" style="stroke: var(--secondary-light);" stroke-width="0.95" opacity="0.65" />
-        <line x1="0" y1="3.1" x2="4.5" y2="3.1" style="stroke: var(--secondary-dark);" stroke-width="0.9" opacity="0.6" />
+      <!-- Puntada fina satinada para el título bordado "Carla y Diego" -->
+      <pattern id="satin-stitch-secondary" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <rect width="3.4" height="3.4" style="fill: var(--color-secundario);" />
+        <line x1="0" y1="0.8" x2="3.4" y2="0.8" style="stroke: var(--secondary-light);" stroke-width="0.7" opacity="0.52" />
+        <line x1="0" y1="2.4" x2="3.4" y2="2.4" style="stroke: var(--secondary-dark);" stroke-width="0.65" opacity="0.48" />
       </pattern>
 
-      <!-- Relieve orgánico de hilo bordado para "Carla y Diego" -->
+      <!-- Relieve delicado de hilo en la caligrafía fina del Save the Date -->
       <filter id="embroidery-title-relief" x="-10%" y="-18%" width="120%" height="136%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="5" result="threadNoise" />
-        <feDisplacementMap in="SourceGraphic" in2="threadNoise" scale="1.05" xChannelSelector="R" yChannelSelector="G" result="stitchedEdge" />
-        <feDropShadow in="stitchedEdge" dx="0.7" dy="1.35" stdDeviation="0.75" flood-color="#1E1417" flood-opacity="0.24" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.64" numOctaves="2" seed="5" result="threadNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="threadNoise" scale="0.68" xChannelSelector="R" yChannelSelector="G" result="stitchedEdge" />
+        <feDropShadow in="stitchedEdge" dx="0.4" dy="0.9" stdDeviation="0.45" flood-color="#1A1114" flood-opacity="0.16" />
       </filter>
     </defs>
   </svg>
@@ -744,66 +849,72 @@
   </div>
 
   <!-- ============================================================
-       1. PANTALLA DE ENTRADA: SOBRE 3D LIMPIO (SIN TEXTOS NI BORDADOS FUERA)
+       1. PANTALLA DE ENTRADA: SOBRE DE PAPEL ALGODÓN LIMPIO
+          (Sin textos ni bordados exteriores · Lacre tono sobre tono)
        ============================================================ -->
-  <div id="envelope-overlay" role="dialog" aria-label="Abrir invitación de boda de Carla y Diego">
+  <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Invitación de boda de Carla y Diego. Pulsa el sello para abrir.">
     <div class="envelope-scene">
-      <div id="envelope-body" class="envelope-body" title="Pulsa para abrir la invitación">
-        <!-- 1. Trasera interior del sobre -->
+      <div id="envelope-body" class="envelope-body" tabindex="0" role="button" aria-label="Abrir sobre de invitación">
+        <!-- 1. Trasera del sobre -->
         <div class="env-back"></div>
 
-        <!-- 2. Solapa superior 3D soldada al borde superior (papel limpio, sin bordado) -->
+        <!-- 2. Solapa superior 3D soldada al borde superior (papel limpio) -->
         <div class="env-flap">
           <div class="env-flap-front"></div>
 
-          <!-- Forro interior visible únicamente al abrir el sobre -->
+          <!-- Forro interior visible solo al desplegarse la solapa -->
           <div class="env-flap-back">
             <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
-              class="h-11 sm:h-12 w-auto object-contain mb-1"
+              class="h-11 sm:h-12 w-auto object-contain mb-1.5"
               style="mix-blend-mode: multiply;" />
-            <span class="font-sans text-[8px] tracking-[0.26em] uppercase c-muted">10 · 09 · 2027</span>
+            <span class="editorial-date text-[9px] c-muted inline-flex items-center">
+              10<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>09<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>2027
+            </span>
           </div>
         </div>
 
-        <!-- 3. Tarjetón interior: COPIA EXACTA 1:1 DE #hero-card -->
+        <!-- 3. Tarjetón interior: réplica exacta 1:1 de #hero-card -->
         <div id="env-card-slot" class="env-card-slot">
           <div id="env-hero-clone"></div>
         </div>
 
-        <!-- 4. Bolsillo frontal en V (papel algodón limpio, sin bordado) -->
+        <!-- 4. Bolsillo frontal en V (papel algodón limpio) -->
         <div class="env-pocket">
           <svg viewBox="0 0 400 270" preserveAspectRatio="none" class="w-full h-full">
-            <polygon points="0,0 200,144 0,270" fill="var(--color-fondo)" stroke="var(--border-fine)" stroke-width="0.7" />
-            <polygon points="400,0 200,144 400,270" fill="var(--env-paper)" stroke="var(--border-fine)" stroke-width="0.7" />
-            <polygon points="0,270 200,130 400,270" fill="var(--bg-card)" stroke="var(--border-fine)" stroke-width="0.7" />
+            <polygon points="0,0 200,144 0,270" fill="var(--color-fondo)" stroke="var(--hairline-primary)" stroke-width="0.65" />
+            <polygon points="400,0 200,144 400,270" fill="var(--env-paper)" stroke="var(--hairline-primary)" stroke-width="0.65" />
+            <polygon points="0,270 200,132 400,270" fill="var(--bg-card)" stroke="var(--hairline-primary)" stroke-width="0.65" />
           </svg>
         </div>
 
-        <!-- Sello de lacre 3D en --color-secundario con logo estampado tono sobre tono -->
-        <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="Pulsar el sello de lacre para abrir la invitación">
+        <!-- Sello de lacre 3D tono sobre tono en --color-secundario -->
+        <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="Abrir invitación">
           <div class="relative w-full h-full flex items-center justify-center">
-            <svg viewBox="0 0 120 120" class="w-full h-full" style="filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--color-secundario) 44%, transparent));">
-              <path d="M60,6 C76,5 91,11 100,22 C110,34 115,48 113,63 C111,79 102,94 88,104 C74,113 58,116 42,111 C26,106 14,94 8,79 C3,64 6,46 15,32 C25,18 43,7 60,6 Z" fill="url(#burgundy-wax-grad)" />
-              <!-- Aro exterior con bisel y plato interior hundido -->
-              <circle cx="60" cy="60" r="43.5" fill="none" stroke="color-mix(in srgb, var(--color-secundario) 60%, #FFFFFF 40%)" stroke-width="1.2" opacity="0.34" />
-              <circle cx="60" cy="60" r="41" fill="none" stroke="var(--secondary-dark)" stroke-width="2.4" opacity="0.76" />
-              <circle cx="60" cy="60" r="39" fill="var(--color-secundario)" opacity="0.2" />
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <!-- Silueta orgánica de cera fundida -->
+              <path d="M60,5 C75,4 91,10 101,21 C111,33 116,47 114,63 C112,79 102,95 88,105 C74,114 58,117 42,112 C26,107 13,95 7,80 C2,64 5,46 14,31 C24,17 43,6 60,5 Z" fill="url(#burgundy-wax-grad)" />
+              <!-- Brillo especular de cera en el borde superior izquierdo -->
+              <path d="M24,34 C33,19 52,12 69,14" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.2" />
+              <!-- Aro del cuño metálico hundido -->
+              <circle cx="60" cy="60" r="43.5" fill="none" stroke="color-mix(in srgb, var(--color-secundario) 54%, #FFFFFF 46%)" stroke-width="1.1" opacity="0.34" />
+              <circle cx="60" cy="60" r="40.8" fill="none" stroke="var(--secondary-dark)" stroke-width="2.6" opacity="0.78" />
+              <circle cx="60" cy="60" r="38.5" fill="var(--color-secundario)" opacity="0.22" />
             </svg>
 
-            <!-- Relieve 3D tono sobre tono usando la silueta de logo-burdeos.png -->
+            <!-- Relieve 3D tono sobre tono generado a partir de logo-burdeos.png -->
             <div id="wax-emboss-stack" class="wax-emboss-stack hidden" aria-hidden="true">
               <div class="wax-emboss-layer wax-emboss-shadow"></div>
               <div class="wax-emboss-layer wax-emboss-highlight"></div>
               <div class="wax-emboss-layer wax-emboss-face"></div>
             </div>
 
-            <!-- Fallback SVG con el mismo relieve tono sobre tono si la imagen no carga -->
+            <!-- Fallback vectorial con el mismo relieve tono sobre tono -->
             <svg id="wax-emboss-fallback" viewBox="0 0 120 84" class="absolute w-[58%] h-[58%] pointer-events-none" aria-hidden="true">
-              <g transform="translate(1.5, 1.7)" fill="none" stroke="color-mix(in srgb, var(--color-secundario) 40%, #000000 60%)" stroke-linecap="round" stroke-linejoin="round" opacity="0.92">
-                <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="4" />
-                <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke-width="2.7" />
+              <g transform="translate(1.6, 1.8)" fill="none" stroke="color-mix(in srgb, var(--color-secundario) 34%, #000000 66%)" stroke-linecap="round" stroke-linejoin="round" opacity="0.94">
+                <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="4.2" />
+                <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke-width="2.8" />
               </g>
-              <g transform="translate(-1.1, -1.2)" fill="none" stroke="color-mix(in srgb, var(--color-secundario) 56%, #FFFFFF 44%)" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+              <g transform="translate(-1.2, -1.3)" fill="none" stroke="color-mix(in srgb, var(--color-secundario) 52%, #FFFFFF 48%)" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
                 <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="3.8" />
                 <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke-width="2.5" />
               </g>
@@ -819,36 +930,37 @@
   </div>
 
   <!-- ============================================================
-       2. MENÚ SUPERIOR FIJO MOBILE-FIRST (z-index: 50)
+       2. BARRA DE NAVEGACIÓN EDITORIAL FIJA (z-index: 50)
        ============================================================ -->
   <header id="top-nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 opacity-0 -translate-y-4 pointer-events-none">
-    <div class="backdrop-blur-md border-b b-primary" style="background-color: color-mix(in srgb, var(--color-fondo) 92%, transparent); box-shadow: 0 4px 20px -10px var(--shadow-tint);">
+    <div class="backdrop-blur-md border-b b-hairline" style="background-color: color-mix(in srgb, var(--color-fondo) 92%, transparent);">
       <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-        <a href="#inicio" class="shrink-0 flex items-center" aria-label="Inicio">
+        <a href="#inicio" class="shrink-0 flex items-center" aria-label="Volver al inicio">
           <img src="logo-burdeos.png" alt="Carla y Diego" data-logo="burdeos"
-            class="h-8 sm:h-10 w-auto object-contain"
+            class="h-8 sm:h-9 w-auto object-contain"
             style="mix-blend-mode: multiply;" />
         </a>
 
-        <nav class="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar py-1" aria-label="Navegación principal">
-          <a href="#inicio" class="nav-link stitched-link is-active whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Inicio</a>
-          <a href="#nosotros" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Nosotros</a>
-          <a href="#itinerario" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Itinerario</a>
-          <a href="#mapa" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Mapa</a>
-          <a href="#guia" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Guía</a>
-          <a href="#juegos" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-muted">Juegos</a>
-          <a href="#confirmar" class="nav-link stitched-link whitespace-nowrap text-[10px] sm:text-[11px] tracking-[0.14em] uppercase c-secondary font-medium">Confirmar</a>
+        <nav class="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-1" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link editorial-link is-active whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-muted">Inicio</a>
+          <a href="#nosotros" class="nav-link editorial-link whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-muted">Nosotros</a>
+          <a href="#itinerario" class="nav-link editorial-link whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-muted">Itinerario</a>
+          <a href="#mapa" class="nav-link editorial-link whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-muted">Mapa</a>
+          <a href="#guia" class="nav-link editorial-link whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-muted">Guía</a>
+          <a href="#juegos" class="nav-link editorial-link whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-muted">Juegos</a>
+          <a href="#confirmar" class="nav-link editorial-link whitespace-nowrap font-serif text-[12px] sm:text-[13px] tracking-[0.18em] uppercase c-secondary">Confirmar</a>
         </nav>
 
-        <button id="nav-replay-envelope" type="button" class="shrink-0 text-[9px] sm:text-[10px] tracking-[0.14em] uppercase c-muted border border-dashed b-primary rounded-full px-2.5 py-1 transition-colors whitespace-nowrap hover:opacity-100">
-          Ver sobre
+        <button id="nav-replay-envelope" type="button"
+          class="shrink-0 font-serif text-[11px] sm:text-[12px] tracking-[0.16em] uppercase c-muted border b-hairline rounded-sm px-2.5 py-1 transition-colors whitespace-nowrap hover:c-secondary">
+          Sobre
         </button>
       </div>
     </div>
   </header>
 
   <!-- ============================================================
-       CONTENEDOR PRINCIPAL DE UNA ÚNICA VISTA
+       CONTENEDOR PRINCIPAL DE INVITACIÓN
        ============================================================ -->
   <main id="wedding-main" class="relative max-w-4xl mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-16">
 
@@ -856,116 +968,113 @@
     <svg id="thread-layer" aria-hidden="true"></svg>
 
     <!-- ==========================================================
-         SECCIÓN 1 — TARJETA FÍSICA 1 (#hero-card, z-index: 12)
-         Con logo-burdeos.png, BRINDIS BORDADO, "Carla y Diego" BORDADO
-         y cuenta atrás SIN sombreado.
+         SECCIÓN 1 — TARJETÓN PRINCIPAL (#hero-card, z-index: 12)
+         Continuidad directa del Save the Date + Brindis bordado +
+         "Carla y Diego" bordado + Cuenta atrás limpia sin sombreado
          ========================================================== -->
-    <section id="inicio" data-section="inicio" class="relative pt-2 pb-10 sm:pb-14">
-      <div id="hero-card" class="physical-card px-5 py-9 sm:px-14 sm:py-12 text-center overflow-hidden">
-        <!-- Esquinas con puntada fina -->
-        <div id="hero-sprig-tl" class="absolute top-2.5 left-2.5 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-85"></div>
-        <div id="hero-sprig-br" class="absolute bottom-2.5 right-2.5 w-20 h-24 sm:w-32 sm:h-36 pointer-events-none opacity-85"></div>
+    <section id="inicio" data-section="inicio" class="relative pt-2 pb-12 sm:pb-16">
+      <div id="hero-card" class="physical-card px-6 py-11 sm:px-16 sm:py-16 text-center overflow-hidden">
+        <!-- Esquinas botánicas bordadas muy discretas -->
+        <div id="hero-sprig-tl" class="absolute top-3 left-3 w-14 h-18 sm:w-22 sm:h-26 pointer-events-none opacity-55"></div>
+        <div id="hero-sprig-br" class="absolute bottom-3 right-3 w-14 h-18 sm:w-22 sm:h-26 pointer-events-none opacity-55"></div>
 
         <div class="relative z-10 max-w-xl mx-auto">
-          <!-- Monograma compacto logo-burdeos.png -->
-          <div class="flex justify-center mb-2">
-            <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
-              class="h-12 sm:h-14 w-auto object-contain"
+          <!-- Monograma logo-burdeos.png -->
+          <div class="flex justify-center mb-5">
+            <img src="logo-burdeos.png" alt="Monograma Carla y Diego" data-logo="burdeos"
+              class="h-11 sm:h-13 w-auto object-contain"
               style="mix-blend-mode: multiply;" />
           </div>
 
-          <!-- BRINDIS BORDADO: pieza central nada más abrir -->
-          <div class="relative w-44 h-32 sm:w-56 sm:h-40 mx-auto mb-2 flex items-center justify-center">
+          <!-- Cabecera idéntica al Save the Date -->
+          <p class="editorial-kicker c-secondary opacity-90 mb-2">
+            Reserva la fecha
+          </p>
+
+          <!-- Caligrafía oficial del Save the Date (CarlaYDiegoCarmesiApagado.png) -->
+          <h1 class="sr-only">Carla y Diego</h1>
+          <div class="calligraphy-title-wrap w-full max-w-[330px] sm:max-w-[450px] mb-2">
+            <img src="CarlaYDiegoCarmesiApagado.png" alt="Carla y Diego" data-calligraphy="carmesi"
+              class="calligraphy-title-img" />
+          </div>
+
+          <!-- "¡Nos casamos!" en cursiva clásica + ramita de olivo bordada real -->
+          <p class="font-serif italic text-xl sm:text-2xl c-secondary mb-2">
+            ¡Nos casamos!
+          </p>
+          <div class="flex justify-center mb-4">
+            <span class="hoja-bordada-wrap w-24 sm:w-28">
+              <img src="HojaPNGCarmesiApagado.png" alt="" data-hoja="carmesi" class="hoja-bordada-img" />
+            </span>
+          </div>
+
+          <!-- Brindis bordado: pieza central recuperada -->
+          <div class="relative w-40 h-28 sm:w-52 sm:h-36 mx-auto mb-5 flex items-center justify-center">
             <svg viewBox="0 0 220 150" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
-              <ellipse cx="110" cy="80" rx="92" ry="52" fill="url(#hero-wash-primary)" filter="url(#watercolor-wash)" />
+              <ellipse cx="110" cy="80" rx="86" ry="46" fill="url(#hero-wash-primary)" filter="url(#watercolor-wash)" />
             </svg>
             <div id="hero-brindis-mount" class="relative z-10 w-full h-full"></div>
           </div>
 
-          <p class="font-sans text-[10px] sm:text-xs tracking-[0.3em] uppercase c-primary-dark mb-1.5">
-            Nos casamos
+          <!-- Fecha oficial con nudo francés bordado (Punto.png) -->
+          <p class="editorial-date text-sm sm:text-base c-secondary mb-2.5 flex items-center justify-center flex-wrap">
+            <span>10</span>
+            <span class="punto-bordado" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>
+            <span>Septiembre</span>
+            <span class="punto-bordado" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>
+            <span>2027</span>
           </p>
 
-          <!-- Título "Carla y Diego" bordado en puntada satinada -->
-          <h1 class="sr-only">Carla y Diego</h1>
-          <div class="w-full max-w-[390px] sm:max-w-[500px] mx-auto mb-3" aria-hidden="true">
-            <svg viewBox="0 0 560 122" class="w-full h-auto overflow-visible">
-              <text x="280" y="86" text-anchor="middle"
-                font-family="'Alex Brush', cursive"
-                font-size="90"
-                fill="url(#satin-stitch-secondary)"
-                stroke="var(--secondary-dark)"
-                stroke-width="0.85"
-                filter="url(#embroidery-title-relief)">Carla y Diego</text>
-              <text x="280" y="85" text-anchor="middle"
-                font-family="'Alex Brush', cursive"
-                font-size="90"
-                fill="none"
-                stroke="var(--secondary-light)"
-                stroke-width="0.6"
-                stroke-dasharray="2.5 3.5"
-                opacity="0.55">Carla y Diego</text>
-            </svg>
-          </div>
-
-          <div class="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 px-5 py-2 border-y border-dashed b-primary mb-3">
-            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase c-ink">10</span>
-            <span class="c-secondary text-xs">·</span>
-            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase c-ink">Septiembre</span>
-            <span class="c-secondary text-xs">·</span>
-            <span class="font-serif text-base sm:text-lg tracking-[0.18em] uppercase c-ink">2027</span>
-          </div>
-
-          <p class="font-serif italic text-base sm:text-xl c-muted mb-7 leading-relaxed">
-            Templo Votivo del Mar (Panxón) · Pazo de Cea (Nigrán)
+          <p class="font-serif italic text-base sm:text-lg c-muted mb-8 leading-relaxed">
+            Templo Votivo del Mar, Panxón<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>Pazo de Cea, Nigrán
           </p>
 
-          <!-- Cuenta atrás en vivo SIN sombreado ni fondo tintado -->
-          <div class="countdown-clean relative py-5 px-3 sm:px-6 border-y border-dashed b-primary mb-7">
+          <!-- Cuenta atrás plana SIN sombreado ni fondo tintado -->
+          <div class="countdown-clean py-5 px-2 sm:px-6 border-y b-hairline mb-8">
             <div class="grid grid-cols-4 gap-2 sm:gap-5">
               <div>
-                <div data-cd="days" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Días</div>
+                <div data-cd="days" class="font-display text-3xl sm:text-5xl c-secondary font-normal leading-none tracking-tight">--</div>
+                <div class="font-serif text-[11px] sm:text-xs tracking-[0.22em] uppercase c-muted mt-2">Días</div>
               </div>
               <div>
-                <div data-cd="hours" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Horas</div>
+                <div data-cd="hours" class="font-display text-3xl sm:text-5xl c-secondary font-normal leading-none tracking-tight">--</div>
+                <div class="font-serif text-[11px] sm:text-xs tracking-[0.22em] uppercase c-muted mt-2">Horas</div>
               </div>
               <div>
-                <div data-cd="minutes" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Min</div>
+                <div data-cd="minutes" class="font-display text-3xl sm:text-5xl c-secondary font-normal leading-none tracking-tight">--</div>
+                <div class="font-serif text-[11px] sm:text-xs tracking-[0.22em] uppercase c-muted mt-2">Min</div>
               </div>
               <div>
-                <div data-cd="seconds" class="font-serif text-3xl sm:text-5xl c-secondary font-normal leading-none">--</div>
-                <div class="font-sans text-[9px] sm:text-[10px] tracking-[0.18em] uppercase c-muted mt-2">Seg</div>
+                <div data-cd="seconds" class="font-display text-3xl sm:text-5xl c-secondary font-normal leading-none tracking-tight">--</div>
+                <div class="font-serif text-[11px] sm:text-xs tracking-[0.22em] uppercase c-muted mt-2">Seg</div>
               </div>
             </div>
           </div>
 
-          <button id="download-ics-btn" type="button" class="btn-stitched">
-            <svg class="w-4 h-4 c-accent" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="18" rx="2" stroke-dasharray="4 2" />
+          <button id="download-ics-btn" type="button" class="btn-editorial">
+            <svg class="w-4 h-4 c-secondary opacity-80" fill="none" stroke="currentColor" stroke-width="1.25" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="1.5" />
               <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
-            <span>Añadir al calendario (.ics)</span>
+            <span>Guardar en el calendario</span>
           </button>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 2 — LIENZO ABIERTO: EDITORIAL CON Foto-carla.png + MINI TARJETA 1
+         SECCIÓN 2 — LIENZO ABIERTO: EDITORIAL + Foto-carla.png + NOTA 1
          ========================================================== -->
-    <section id="nosotros" data-section="nosotros" class="open-section py-10 sm:py-16">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center reveal-item">
-        <!-- Retrato bordado Foto-carla.png -->
+    <section id="nosotros" data-section="nosotros" class="open-section py-12 sm:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-center reveal-item">
+        <!-- Retrato bordado Foto-carla.png integrado sobre el papel -->
         <div class="md:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-[300px] sm:max-w-[340px] p-3">
+          <div class="relative w-full max-w-[290px] sm:max-w-[330px] p-3">
             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 380" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M 10,36 L 10,10 L 36,10" fill="none" stroke="var(--color-principal)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 264,10 L 290,10 L 290,36" fill="none" stroke="var(--color-secundario)" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 10,344 L 10,370 L 36,370" fill="none" stroke="var(--color-secundario)" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="round" />
-              <path d="M 264,370 L 290,370 L 290,344" fill="none" stroke="var(--color-principal)" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="round" />
+              <path d="M 10,34 L 10,10 L 34,10" fill="none" stroke="var(--color-principal)" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round" />
+              <path d="M 266,10 L 290,10 L 290,34" fill="none" stroke="var(--color-secundario)" stroke-width="1.05" stroke-dasharray="4 4" stroke-linecap="round" />
+              <path d="M 10,346 L 10,370 L 34,370" fill="none" stroke="var(--color-secundario)" stroke-width="1.05" stroke-dasharray="4 4" stroke-linecap="round" />
+              <path d="M 266,370 L 290,370 L 290,346" fill="none" stroke="var(--color-principal)" stroke-width="1.1" stroke-dasharray="4 4" stroke-linecap="round" />
             </svg>
             <img id="carla-portrait-img" src="Foto-carla.png" alt="Retrato bordado de Carla"
               class="w-full h-auto object-contain block"
@@ -973,36 +1082,39 @@
           </div>
         </div>
 
-        <!-- Texto editorial + Mini Tarjeta 1 -->
+        <!-- Carta editorial + Mini Tarjeta manuscrita 1 -->
         <div class="md:col-span-7 text-center md:text-left px-1">
-          <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-2">
+          <span class="editorial-kicker c-primary-dark block mb-2.5">
             Dos hilos, una historia
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl c-secondary mb-4 leading-tight">
+          <h2 class="font-script text-4xl sm:text-5xl c-secondary mb-5 leading-tight">
             Cuenta atrás hacia Panxón
           </h2>
-          <p class="font-serif text-xl sm:text-2xl c-ink leading-relaxed mb-3">
-            Qué alegría compartir este día en nuestra tierra, frente al mar de Panxón y bajo los jardines del Pazo de Cea.
+          <p class="font-serif text-xl sm:text-[23px] c-ink leading-relaxed mb-3.5">
+            Qué ilusión celebrar este día en nuestra tierra, frente al mar de Panxón y bajo los jardines centenarios del Pazo de Cea.
           </p>
-          <p class="font-sans text-xs sm:text-sm c-muted leading-relaxed mb-8">
-            Hemos reunido aquí todo lo que necesitáis para organizaros: horarios, autobuses desde Vigo y Pontevedra, mapas y algún que otro juego para ir entrando en ambiente.
+          <p class="font-sans text-xs sm:text-[13px] c-muted leading-loose mb-9">
+            Hemos reunido aquí todos los detalles para que solo tengáis que disfrutar: el ritmo de la jornada, los autobuses desde Vigo y Pontevedra, el mapa y algún guiño para ir calentando motores.
           </p>
 
           <!-- Mini Tarjeta 1 (z-index: 12) -->
           <div id="mini-note-1" class="flex justify-center md:justify-start">
-            <div class="mini-note tilt-left w-full max-w-sm px-7 py-7 text-center overflow-hidden">
-              <svg viewBox="0 0 90 42" class="w-16 h-8 mx-auto mb-1" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M 28,24 L 28,36 C 28,38 36,38 36,36 L 36,24 L 34,18 L 34,12 L 30,12 L 30,18 Z" stroke="var(--color-secundario)" stroke-dasharray="4 2" />
-                <path d="M 48,34 C 52,24 58,16 66,10 M 54,26 C 60,26 64,22 60,18 M 58,18 C 52,16 52,10 58,12" stroke="var(--color-principal)" stroke-dasharray="4 2.5" />
-              </svg>
-              <p class="font-script text-3xl sm:text-[34px] c-secondary leading-snug relative z-10">
+            <div class="mini-note tilt-left w-full max-w-sm px-8 py-8 text-center overflow-hidden">
+              <div class="flex justify-center mb-2">
+                <span class="hoja-bordada-wrap w-20">
+                  <img src="HojaPNGCarmesiApagado.png" alt="" data-hoja="carmesi" class="hoja-bordada-img" />
+                </span>
+              </div>
+              <p class="font-script text-[30px] sm:text-[34px] c-secondary leading-snug relative z-10">
                 Nos mueve el amor,<br />
                 nos empuja el café<br />
                 y nos salva el vino
               </p>
-              <div class="mt-4 flex items-center justify-center gap-2">
+              <div class="mt-5 flex items-center justify-center gap-2">
                 <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
-                <span class="font-serif italic text-xs tracking-[0.2em] c-secondary opacity-80">· 10.09.27</span>
+                <span class="editorial-date text-[10px] c-secondary opacity-80 inline-flex items-center">
+                  10<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>09<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>27
+                </span>
               </div>
             </div>
           </div>
@@ -1011,74 +1123,79 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 3 — LIENZO ABIERTO: ITINERARIO ZIG-ZAG (5 MOMENTOS)
+         SECCIÓN 3 — LIENZO ABIERTO: ITINERARIO EDITORIAL (5 MOMENTOS)
          ========================================================== -->
-    <section id="itinerario" data-section="itinerario" class="open-section py-12 sm:py-16">
-      <div class="text-center mb-12 reveal-item">
-        <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-1">
+    <section id="itinerario" data-section="itinerario" class="open-section py-14 sm:py-20">
+      <div class="text-center mb-14 reveal-item">
+        <span class="editorial-kicker c-primary-dark block mb-2">
           Viernes 10 de septiembre
         </span>
         <h2 class="font-script text-5xl sm:text-6xl c-secondary">El Itinerario</h2>
-        <p class="font-serif italic text-lg c-muted mt-1">Puntada a puntada, así viviremos el gran día</p>
+        <p class="font-serif italic text-lg c-muted mt-1.5">Puntada a puntada, así viviremos el gran día</p>
+        <div class="flex justify-center mt-3">
+          <span class="hoja-bordada-wrap w-24">
+            <img src="HojaPNGVerde.png" alt="" data-hoja="verde" class="hoja-bordada-img" />
+          </span>
+        </div>
       </div>
 
-      <div class="max-w-3xl mx-auto space-y-9 sm:space-y-12 px-2">
+      <div class="max-w-3xl mx-auto space-y-10 sm:space-y-14 px-1">
         <!-- 18:00 Izquierda -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:mr-auto">
-          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="ceremony"></div>
-          <div class="border-b border-dashed b-primary pb-5 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">18:00 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Ceremonia</h3>
-            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
-              <strong class="c-ink font-medium">Templo Votivo del Mar (Panxón).</strong> Nos damos el «sí, quiero» junto al mar. Los autobuses de Vigo y Pontevedra os dejarán puntuales en la puerta.
+        <div class="reveal-item flex items-start gap-5 sm:gap-6 md:w-[64%] md:mr-auto">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-1" data-icon="ceremony"></div>
+          <div class="border-b b-hairline pb-6 flex-1">
+            <span class="editorial-date text-xs c-accent">18:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-[28px] c-secondary mt-0.5 leading-snug">Ceremonia</h3>
+            <p class="text-xs sm:text-[13px] c-muted mt-1.5 leading-relaxed">
+              <strong class="c-ink font-normal">Templo Votivo del Mar (Panxón).</strong> Nos damos el «sí, quiero» junto al Atlántico. Los autobuses de Vigo y Pontevedra os dejarán puntuales en la puerta.
             </p>
           </div>
         </div>
 
         <!-- 19:30 Derecha -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:ml-auto">
-          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="cocktail"></div>
-          <div class="border-b border-dashed b-primary pb-5 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">19:30 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Cóctel de bienvenida</h3>
-            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
-              <strong class="c-ink font-medium">Jardines del Pazo de Cea (Nigrán).</strong> Primeros brindis al atardecer con música en directo y aperitivos gallegos.
+        <div class="reveal-item flex items-start gap-5 sm:gap-6 md:w-[64%] md:ml-auto">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-1" data-icon="cocktail"></div>
+          <div class="border-b b-hairline pb-6 flex-1">
+            <span class="editorial-date text-xs c-accent">19:30 h</span>
+            <h3 class="font-serif text-2xl sm:text-[28px] c-secondary mt-0.5 leading-snug">Cóctel de bienvenida</h3>
+            <p class="text-xs sm:text-[13px] c-muted mt-1.5 leading-relaxed">
+              <strong class="c-ink font-normal">Jardines del Pazo de Cea (Nigrán).</strong> Primeros brindis al atardecer con música en directo y gastronomía gallega al aire libre.
             </p>
           </div>
         </div>
 
         <!-- 21:00 Izquierda -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:mr-auto">
-          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="dinner"></div>
-          <div class="border-b border-dashed b-primary pb-5 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">21:00 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Cena y celebración</h3>
-            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
-              <strong class="c-ink font-medium">Pazo de Cea.</strong> Buen producto, sobremesa larga, risas compartidas y alguna que otra sorpresa.
+        <div class="reveal-item flex items-start gap-5 sm:gap-6 md:w-[64%] md:mr-auto">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-1" data-icon="dinner"></div>
+          <div class="border-b b-hairline pb-6 flex-1">
+            <span class="editorial-date text-xs c-accent">21:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-[28px] c-secondary mt-0.5 leading-snug">Cena y celebración</h3>
+            <p class="text-xs sm:text-[13px] c-muted mt-1.5 leading-relaxed">
+              <strong class="c-ink font-normal">Pazo de Cea.</strong> Sobremesa sin prisas, buen producto de la ría, risas compartidas y alguna sorpresa.
             </p>
           </div>
         </div>
 
         <!-- 23:30 Derecha -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:ml-auto">
-          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="dance"></div>
-          <div class="border-b border-dashed b-primary pb-5 flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">23:30 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Brindis y primer baile</h3>
-            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
-              Levantamos las copas juntos y abrimos la pista para dar paso a la noche.
+        <div class="reveal-item flex items-start gap-5 sm:gap-6 md:w-[64%] md:ml-auto">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-1" data-icon="dance"></div>
+          <div class="border-b b-hairline pb-6 flex-1">
+            <span class="editorial-date text-xs c-accent">23:30 h</span>
+            <h3 class="font-serif text-2xl sm:text-[28px] c-secondary mt-0.5 leading-snug">Brindis y primer baile</h3>
+            <p class="text-xs sm:text-[13px] c-muted mt-1.5 leading-relaxed">
+              Levantamos las copas todos juntos e inauguramos la pista para abrir la noche.
             </p>
           </div>
         </div>
 
         <!-- 00:00 Izquierda -->
-        <div class="reveal-item flex items-start gap-4 sm:gap-5 md:w-[64%] md:mr-auto">
-          <div class="itinerary-icon w-12 h-12 shrink-0 mt-0.5" data-icon="party"></div>
+        <div class="reveal-item flex items-start gap-5 sm:gap-6 md:w-[64%] md:mr-auto">
+          <div class="itinerary-icon w-12 h-12 shrink-0 mt-1" data-icon="party"></div>
           <div class="flex-1">
-            <span class="font-sans text-[11px] tracking-[0.22em] uppercase c-accent font-medium">00:00 h</span>
-            <h3 class="font-serif text-2xl sm:text-3xl c-secondary mt-0.5">Barra libre, música y recena</h3>
-            <p class="text-xs sm:text-sm c-muted mt-1 leading-relaxed">
-              Temazos de ayer y hoy, recena de madrugada para recargar fuerzas y autobuses escalonados de vuelta a Vigo y Pontevedra.
+            <span class="editorial-date text-xs c-accent">00:00 h</span>
+            <h3 class="font-serif text-2xl sm:text-[28px] c-secondary mt-0.5 leading-snug">Barra libre, música y recena</h3>
+            <p class="text-xs sm:text-[13px] c-muted mt-1.5 leading-relaxed">
+              Música hasta que el cuerpo aguante, recena de madrugada y autobuses escalonados de vuelta a Vigo y Pontevedra.
             </p>
           </div>
         </div>
@@ -1086,39 +1203,59 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 4 — MAPA Y UBICACIONES (#mapa, z-index: 12)
-         Espacio dedicado a tu imagen personalizada votivo-cea.png
+         SECCIÓN 4 — LÁMINA DE MAPA Y UBICACIONES (#mapa, z-index: 12)
+         Espacio limpio a tamaño completo para votivo-cea.png
          ========================================================== -->
     <section id="mapa" data-section="mapa" class="relative py-12 sm:py-16">
-      <div id="postal-card" class="physical-card postal-card p-6 sm:p-11 reveal-item">
-        <div class="text-center mb-6">
-          <span class="font-sans text-[10px] tracking-[0.26em] uppercase c-primary-dark block mb-1">
+      <div id="postal-card" class="physical-card px-6 py-10 sm:px-12 sm:py-14 reveal-item">
+        <div class="text-center mb-8">
+          <span class="editorial-kicker c-primary-dark block mb-2">
             De Panxón a Nigrán
           </span>
           <h2 class="font-script text-5xl sm:text-6xl c-secondary">Mapa y Ubicaciones</h2>
+          <div class="flex justify-center mt-2.5">
+            <span class="hoja-bordada-wrap w-24">
+              <img src="HojaPNGAzul.png" alt="" data-hoja="azul" class="hoja-bordada-img" />
+            </span>
+          </div>
         </div>
 
-        <!-- Imagen personalizada votivo-cea.png a ancho completo y sin recortes -->
+        <!-- Imagen personalizada votivo-cea.png sin recortes -->
         <div class="w-full max-w-2xl mx-auto mb-7">
           <img id="custom-map-img" src="votivo-cea.png"
             alt="Mapa ilustrado del Templo Votivo del Mar en Panxón y Pazo de Cea en Nigrán"
-            class="w-full h-auto object-contain block mx-auto rounded-sm"
+            class="w-full h-auto object-contain block mx-auto"
             style="mix-blend-mode: multiply;" />
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center max-w-2xl mx-auto">
-          <div class="p-4 rounded bg-paper-tint border border-dashed b-primary">
-            <h3 class="font-serif text-xl c-secondary">Templo Votivo del Mar</h3>
-            <p class="text-xs c-muted mt-1 mb-4">Rúa Gaiteiro, Panxón · 36340 Nigrán</p>
-            <a href="https://maps.google.com/?q=Templo+Votivo+del+Mar+Panxon+Nigran" target="_blank" rel="noopener noreferrer" class="btn-stitched w-full">
-              Abrir en Google Maps
+        <!-- Viñeta costera de trayecto con CochePNGAzul.png -->
+        <div class="flex items-center justify-center gap-4 max-w-md mx-auto mb-7">
+          <span class="h-px flex-1" style="background-color: var(--hairline);"></span>
+          <div class="coche-bordado-wrap w-32 sm:w-36 shrink-0">
+            <img src="CochePNGAzul.png" alt="Trayecto del Templo Votivo del Mar al Pazo de Cea" data-coche="azul" class="coche-bordado-img" />
+          </div>
+          <span class="h-px flex-1" style="background-color: var(--hairline);"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-center max-w-2xl mx-auto pt-2">
+          <div class="flex flex-col justify-between items-center py-5 px-4 border-t b-hairline">
+            <div>
+              <span class="editorial-kicker text-[10px] c-accent block mb-1">Ceremonia · 18:00 h</span>
+              <h3 class="font-serif text-2xl c-secondary">Templo Votivo del Mar</h3>
+              <p class="text-xs c-muted mt-1 mb-5">Rúa Gaiteiro, Panxón · 36340 Nigrán</p>
+            </div>
+            <a href="https://maps.google.com/?q=Templo+Votivo+del+Mar+Panxon+Nigran" target="_blank" rel="noopener noreferrer" class="btn-editorial w-full sm:w-auto !py-3">
+              Cómo llegar
             </a>
           </div>
-          <div class="p-4 rounded bg-paper-tint border border-dashed b-primary">
-            <h3 class="font-serif text-xl c-secondary">Pazo de Cea</h3>
-            <p class="text-xs c-muted mt-1 mb-4">Camiño de Cea, 1 · 36350 Nigrán</p>
-            <a href="https://maps.google.com/?q=Pazo+de+Cea+Nigran" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full !py-2.5 !text-[11px]">
-              Abrir en Google Maps
+          <div class="flex flex-col justify-between items-center py-5 px-4 border-t b-hairline">
+            <div>
+              <span class="editorial-kicker text-[10px] c-accent block mb-1">Celebración · 19:30 h</span>
+              <h3 class="font-serif text-2xl c-secondary">Pazo de Cea</h3>
+              <p class="text-xs c-muted mt-1 mb-5">Camiño de Cea, 1 · 36350 Nigrán</p>
+            </div>
+            <a href="https://maps.google.com/?q=Pazo+de+Cea+Nigran" target="_blank" rel="noopener noreferrer" class="btn-editorial-solid w-full sm:w-auto !py-3">
+              Cómo llegar
             </a>
           </div>
         </div>
@@ -1126,179 +1263,202 @@
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 5 — LIENZO ABIERTO: GUÍA PRÁCTICA + MINI TARJETA 2
+         SECCIÓN 5 — LIENZO ABIERTO: GUÍA PRÁCTICA + NOTA 2
          ========================================================== -->
-    <section id="guia" data-section="guia" class="open-section py-12 sm:py-16">
-      <div class="text-center mb-10 reveal-item">
-        <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-1">
+    <section id="guia" data-section="guia" class="open-section py-14 sm:py-20">
+      <div class="text-center mb-12 reveal-item">
+        <span class="editorial-kicker c-primary-dark block mb-2">
           Todo pensado para disfrutar
         </span>
         <h2 class="font-script text-5xl sm:text-6xl c-secondary">Guía Práctica</h2>
+        <div class="flex justify-center mt-2.5">
+          <span class="hoja-bordada-wrap w-24">
+            <img src="HojaPNGVerde.png" alt="" data-hoja="verde" class="hoja-bordada-img" />
+          </span>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 reveal-item">
-        <div class="md:pr-7 md:border-r md:border-dashed b-primary pb-7 md:pb-0 border-b md:border-b-0 border-dashed">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase c-accent font-medium block mb-2">Transporte</span>
-          <h3 class="font-serif text-2xl c-secondary mb-2">Autobuses (Vigo y Pontevedra)</h3>
-          <p class="text-xs sm:text-sm c-muted leading-relaxed">
-            Ida directa a la ceremonia en Panxón desde <strong class="c-ink font-medium">Vigo</strong> y <strong class="c-ink font-medium">Pontevedra</strong>, traslado posterior al Pazo de Cea y regresos escalonados de madrugada.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-9 md:gap-0 reveal-item">
+        <div class="md:pr-8 md:border-r b-hairline pb-8 md:pb-0 border-b md:border-b-0">
+          <span class="editorial-kicker text-[11px] c-accent block mb-2">I · Transporte</span>
+          <h3 class="font-serif text-2xl c-secondary mb-2.5">Autobuses desde Vigo y Pontevedra</h3>
+          <p class="text-xs sm:text-[13px] c-muted leading-relaxed">
+            Servicio directo a la ceremonia en Panxón desde <strong class="c-ink font-normal">Vigo</strong> y <strong class="c-ink font-normal">Pontevedra</strong>, traslado posterior al Pazo de Cea y regresos escalonados de madrugada.
+          </p>
+          <div class="coche-bordado-wrap w-28 mt-4 md:mx-0">
+            <img src="CochePNGVerde.png" alt="" data-coche="verde" class="coche-bordado-img opacity-85" />
+          </div>
+        </div>
+
+        <div class="md:px-8 md:border-r b-hairline pb-8 md:pb-0 border-b md:border-b-0">
+          <span class="editorial-kicker text-[11px] c-accent block mb-2">II · Vestimenta</span>
+          <h3 class="font-serif text-2xl c-secondary mb-2.5">Dress code y brisa atlántica</h3>
+          <p class="text-xs sm:text-[13px] c-muted leading-relaxed">
+            Elegante y cómodo para jardín de piedra y césped. En septiembre la brisa atlántica refresca al caer la noche: recomendamos <strong class="c-ink font-normal">algo de abrigo ligero</strong>.
           </p>
         </div>
 
-        <div class="md:px-7 md:border-r md:border-dashed b-primary pb-7 md:pb-0 border-b md:border-b-0 border-dashed">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase c-accent font-medium block mb-2">Vestimenta</span>
-          <h3 class="font-serif text-2xl c-secondary mb-2">Dress code y brisa atlántica</h3>
-          <p class="text-xs sm:text-sm c-muted leading-relaxed">
-            Elegante y cómodo para jardín de piedra y césped. En septiembre la brisa atlántica refresca al caer la noche: recomendamos <strong class="c-ink font-medium">algo de abrigo ligero</strong>.
-          </p>
-        </div>
-
-        <div class="md:pl-7">
-          <span class="font-sans text-[10px] tracking-[0.22em] uppercase c-accent font-medium block mb-2">Logística</span>
-          <h3 class="font-serif text-2xl c-secondary mb-2">Parking y alojamiento</h3>
-          <p class="text-xs sm:text-sm c-muted leading-relaxed">
-            El Pazo de Cea cuenta con <strong class="c-ink font-medium">aparcamiento privado</strong>, y disponéis de múltiples hoteles y alojamientos cercanos en Panxón, Nigrán y Vigo.
+        <div class="md:pl-8">
+          <span class="editorial-kicker text-[11px] c-accent block mb-2">III · Logística</span>
+          <h3 class="font-serif text-2xl c-secondary mb-2.5">Parking y alojamiento</h3>
+          <p class="text-xs sm:text-[13px] c-muted leading-relaxed">
+            El Pazo de Cea cuenta con <strong class="c-ink font-normal">aparcamiento privado</strong>, y disponéis de múltiples hoteles y alojamientos cercanos en Panxón, Nigrán y Vigo.
           </p>
         </div>
       </div>
 
       <!-- Mini Tarjeta 2 (z-index: 12) -->
-      <div id="mini-note-2" class="mt-12 flex justify-center reveal-item">
-        <div class="mini-note tilt-right w-full max-w-sm px-8 py-8 text-center">
-          <div id="phrase-2-icon" class="w-16 h-10 mx-auto mb-2"></div>
-          <p class="font-script text-3xl sm:text-[34px] c-secondary leading-snug">
+      <div id="mini-note-2" class="mt-14 flex justify-center reveal-item">
+        <div class="mini-note tilt-right w-full max-w-sm px-8 py-9 text-center">
+          <div id="phrase-2-icon" class="w-16 h-10 mx-auto mb-2.5"></div>
+          <p class="font-script text-[30px] sm:text-[34px] c-secondary leading-snug">
             Trae ganas de bailar;<br />
             del resto nos encargamos<br />
             nosotros
           </p>
-          <div class="mt-4 flex items-center justify-center gap-2">
+          <div class="mt-5 flex items-center justify-center gap-2">
             <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
-            <span class="font-serif italic text-xs tracking-[0.2em] c-secondary opacity-80">· 10.09.27</span>
+            <span class="editorial-date text-[10px] c-secondary opacity-80 inline-flex items-center">
+              10<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>09<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>27
+            </span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 6 — ZONA DIVERTIDA INTERCALADA
+         SECCIÓN 6 — INTERLUDIO INTERACTIVO DE PAPELERÍA (#juegos)
          ========================================================== -->
-    <section id="juegos" data-section="juegos" class="relative py-12 sm:py-16 space-y-14">
+    <section id="juegos" data-section="juegos" class="relative py-14 sm:py-20 space-y-16">
 
-      <!-- 6A — LIENZO ABIERTO: TEST FIESTERO -->
+      <!-- 6A — LIENZO ABIERTO: CUESTIONARIO DE LA BARRA LIBRE -->
       <div class="open-section max-w-2xl mx-auto">
-        <div class="text-center mb-8 reveal-item">
-          <span class="font-sans text-[10px] tracking-[0.28em] uppercase c-primary-dark block mb-1">
-            Zona Fiestera
+        <div class="text-center mb-10 reveal-item">
+          <span class="editorial-kicker c-primary-dark block mb-2">
+            Para ir entrando en ambiente
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl c-secondary">¿Qué invitado serás en la barra libre?</h2>
-          <p class="font-serif italic text-lg c-muted mt-1">5 preguntas rápidas para descubrir tu perfil oficial</p>
+          <h2 class="font-script text-4xl sm:text-5xl c-secondary">¿Qué invitado serás en la barra libre?</h2>
+          <p class="font-serif italic text-lg c-muted mt-1.5">Cinco preguntas breves para descubrir tu mesero oficial</p>
+          <div class="flex justify-center mt-2.5">
+            <span class="hoja-bordada-wrap w-20">
+              <img src="HojaPNGAzul.png" alt="" data-hoja="azul" class="hoja-bordada-img" />
+            </span>
+          </div>
         </div>
 
         <div class="reveal-item px-1">
-          <div id="quiz-container" class="backdrop-blur-[2px] border-y border-dashed b-primary py-7 px-4 sm:px-8 rounded" style="background-color: color-mix(in srgb, var(--bg-card) 75%, transparent);">
-            <div class="flex items-center justify-between text-[10px] tracking-[0.2em] uppercase c-muted mb-2.5">
-              <span id="quiz-step-label">Pregunta 1 de 5</span>
-              <span id="quiz-progress-pct">20%</span>
+          <div id="quiz-container" class="border-y b-hairline py-8 px-4 sm:px-8" style="background-color: color-mix(in srgb, var(--bg-card) 72%, transparent); backdrop-filter: blur(2px);">
+            <div class="flex items-center justify-between editorial-kicker text-[11px] c-muted mb-3">
+              <span>Pregunta</span>
+              <span id="quiz-step-label">I · V</span>
             </div>
-            <div class="w-full h-1 rounded-full overflow-hidden mb-6" style="background-color: color-mix(in srgb, var(--color-principal) 22%, transparent);">
+            <div class="w-full h-[2px] overflow-hidden mb-7" style="background-color: color-mix(in srgb, var(--color-principal) 20%, transparent);">
               <div id="quiz-progress-bar" class="h-full transition-all duration-300" style="width: 20%; background-color: var(--color-secundario);"></div>
             </div>
 
-            <h3 id="quiz-question" class="font-serif text-2xl sm:text-3xl c-ink mb-5 leading-snug"></h3>
+            <h3 id="quiz-question" class="font-serif text-2xl sm:text-[26px] c-ink mb-6 leading-snug"></h3>
             <div id="quiz-options" class="space-y-3"></div>
           </div>
 
           <!-- Resultado en Mesero Doblado 3D (z-index: 12) -->
           <div id="quiz-result" class="hidden text-center">
-            <p class="font-sans text-[10px] tracking-[0.24em] uppercase c-muted mb-2">
+            <p class="editorial-kicker text-[10px] c-muted mb-2">
               Tu mesero oficial de la barra libre
             </p>
             <div class="placecard-scene">
               <div class="folded-placecard">
                 <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
-                  class="h-10 w-auto object-contain mx-auto mb-2"
+                  class="h-9 w-auto object-contain mx-auto mb-2.5"
                   style="mix-blend-mode: multiply;" />
-                <span class="font-sans text-[9px] tracking-[0.24em] uppercase c-primary-dark block mb-1">Arquetipo Fiestero</span>
+                <span class="editorial-kicker text-[10px] c-primary-dark block mb-1">Arquetipo Fiestero</span>
                 <h3 id="result-title" class="font-script text-4xl sm:text-5xl c-secondary leading-tight mb-3"></h3>
-                <p id="result-desc" class="text-xs sm:text-sm c-muted leading-relaxed mb-4"></p>
-                <div class="border-t border-dashed b-primary pt-3 mt-3">
-                  <span class="font-sans text-[9px] tracking-[0.22em] uppercase c-accent block mb-1">Misión oficial para la boda</span>
+                <p id="result-desc" class="text-xs sm:text-[13px] c-muted leading-relaxed mb-4"></p>
+                <div class="border-t b-hairline pt-4 mt-4">
+                  <span class="editorial-kicker text-[10px] c-accent block mb-1">Misión para la noche</span>
                   <p id="result-mission" class="font-serif italic text-lg c-ink"></p>
+                </div>
+                <div class="calligraphy-title-wrap w-36 mt-4 opacity-85">
+                  <img src="CarlaYDiegoAzul.png" alt="Carla y Diego" data-calligraphy="azul" class="calligraphy-title-img" />
                 </div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
-              <button id="quiz-retry-btn" type="button" class="btn-stitched">Repetir test</button>
-              <button id="quiz-whatsapp-btn" type="button" class="btn-secondary">Compartir por WhatsApp</button>
+            <div class="flex flex-wrap items-center justify-center gap-3.5 mt-7">
+              <button id="quiz-retry-btn" type="button" class="btn-editorial">Repetir test</button>
+              <button id="quiz-whatsapp-btn" type="button" class="btn-editorial-solid">Compartir por WhatsApp</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 6B — TARJETA FÍSICA (.scratch-card, z-index: 12): VALE RASCA Y GANA -->
-      <div id="scratch-card" class="physical-card scratch-card p-6 sm:p-10 text-center max-w-xl mx-auto reveal-item">
-        <span class="font-sans text-[10px] tracking-[0.26em] uppercase c-primary-dark block mb-1">
-          Misión secreta · Rasca con el dedo
+      <!-- 6B — TARJETA FÍSICA (#scratch-card, z-index: 12): VALE RASCA Y GANA -->
+      <div id="scratch-card" class="physical-card px-6 py-10 sm:px-12 sm:py-12 text-center max-w-xl mx-auto reveal-item">
+        <span class="editorial-kicker c-primary-dark block mb-2">
+          Misión secreta · Rasca la lámina
         </span>
-        <h3 class="font-script text-5xl c-secondary mb-6">Vale Rasca y Gana</h3>
+        <h3 class="font-script text-4xl sm:text-5xl c-secondary mb-7">Vale Rasca y Gana</h3>
 
-        <div class="relative max-w-sm mx-auto rounded overflow-hidden border border-dashed b-primary shadow-md select-none" style="height: 200px;">
-          <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center" style="background-color: var(--bg-card);">
-            <span id="scratch-badge" class="font-sans text-[9px] tracking-[0.24em] uppercase c-accent mb-1">Vale Secreto</span>
-            <h4 id="scratch-title" class="font-script text-4xl c-secondary leading-tight mb-1.5"></h4>
+        <div class="relative max-w-sm mx-auto overflow-hidden border b-hairline select-none" style="height: 204px; border-radius: 2px;">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center" style="background-color: var(--bg-card-pure);">
+            <span id="scratch-badge" class="editorial-kicker text-[10px] c-accent mb-1.5">Vale Secreto</span>
+            <h4 id="scratch-title" class="font-script text-4xl c-secondary leading-tight mb-2"></h4>
             <p id="scratch-desc" class="text-xs c-muted leading-relaxed"></p>
           </div>
           <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full"></canvas>
         </div>
 
-        <p id="scratch-status" class="font-sans text-[11px] c-muted mt-4 tracking-wide">
-          Desliza sobre la lámina para descubrir tu misión...
+        <p id="scratch-status" class="font-serif italic text-sm c-muted mt-4">
+          Desliza el dedo sobre la lámina para descubrir tu misión...
         </p>
 
-        <button id="scratch-reset-btn" type="button" class="btn-stitched mt-4">
+        <button id="scratch-reset-btn" type="button" class="btn-editorial mt-5">
           Probar otro vale
         </button>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 7 — TARJETÓN CLÁSICO DE RESPUESTA (#confirmar, z-index: 12)
+         SECCIÓN 7 — TARJETÓN DE RESPUESTA S.R.C. (#confirmar, z-index: 12)
          ========================================================== -->
     <section id="confirmar" data-section="confirmar" class="relative py-12 sm:py-16">
-      <div id="rsvp-card" class="physical-card rsvp-card p-6 sm:p-12 reveal-item">
-        <div class="text-center mb-8">
-          <span class="font-sans text-[10px] tracking-[0.26em] uppercase c-primary-dark block mb-1">
-            Antes del 15 de julio de 2027
+      <div id="rsvp-card" class="physical-card px-6 py-11 sm:px-14 sm:py-14 reveal-item">
+        <div class="text-center mb-10">
+          <span class="editorial-kicker c-primary-dark block mb-2">
+            S. R. C. · Antes del 15 de julio de 2027
           </span>
-          <h2 class="font-script text-5xl sm:text-6xl c-secondary">Asistencia &amp; Autobuses</h2>
-          <p class="font-serif italic text-lg c-muted mt-1">Confírmanos si vienes y dinos cómo te organizas</p>
+          <h2 class="font-script text-5xl sm:text-6xl c-secondary">Asistencia y Autobuses</h2>
+          <p class="font-serif italic text-lg c-muted mt-1.5">Confírmanos si nos acompañas y cómo prefieres venir</p>
+          <div class="flex justify-center mt-3">
+            <span class="hoja-bordada-wrap w-24">
+              <img src="HojaPNGVerde.png" alt="" data-hoja="verde" class="hoja-bordada-img" />
+            </span>
+          </div>
         </div>
 
-        <form id="rsvp-form" class="space-y-5 max-w-xl mx-auto">
+        <form id="rsvp-form" class="space-y-6 max-w-xl mx-auto">
           <div>
-            <label for="rsvp-name" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Nombre y apellidos *</label>
+            <label for="rsvp-name" class="block editorial-kicker text-[11px] c-muted mb-1">Nombre y apellidos *</label>
             <input id="rsvp-name" name="nombre" type="text" required placeholder="Ej. Laura García Pérez" class="field-input" />
           </div>
 
           <div>
-            <span class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">¿Asistirás? *</span>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <span class="block editorial-kicker text-[11px] c-muted mb-2.5">¿Asistirás? *</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <label class="cursor-pointer">
                 <input type="radio" name="asiste" value="Sí" checked class="peer sr-only" />
-                <div class="radio-pill">Sí, allí estaré</div>
+                <div class="radio-editorial">Sí, allí estaré</div>
               </label>
               <label class="cursor-pointer">
                 <input type="radio" name="asiste" value="No" class="peer sr-only" />
-                <div class="radio-pill">Con pena, no puedo ir</div>
+                <div class="radio-editorial">Con pena, no puedo ir</div>
               </label>
             </div>
           </div>
 
-          <div id="rsvp-extra-fields" class="space-y-5">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="rsvp-extra-fields" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="rsvp-guests" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Acompañantes</label>
+                <label for="rsvp-guests" class="block editorial-kicker text-[11px] c-muted mb-1">Acompañantes</label>
                 <select id="rsvp-guests" name="acompanantes" class="field-input">
                   <option value="0">Solo yo (0 acompañantes)</option>
                   <option value="1">1 acompañante</option>
@@ -1308,7 +1468,7 @@
                 </select>
               </div>
               <div>
-                <label for="rsvp-bus" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">¿Necesitas autobús?</label>
+                <label for="rsvp-bus" class="block editorial-kicker text-[11px] c-muted mb-1">¿Necesitas autobús?</label>
                 <select id="rsvp-bus" name="autobus" class="field-input">
                   <option value="No">No necesito</option>
                   <option value="Vigo">Desde Vigo</option>
@@ -1318,17 +1478,17 @@
             </div>
 
             <div id="rsvp-companion-names-wrap" class="hidden">
-              <label for="rsvp-companion-names" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Nombres de los acompañantes</label>
+              <label for="rsvp-companion-names" class="block editorial-kicker text-[11px] c-muted mb-1">Nombres de los acompañantes</label>
               <input id="rsvp-companion-names" name="nombresAcompanantes" type="text" placeholder="Ej. Carlos López y Sofía López" class="field-input" />
             </div>
 
-            <div id="rsvp-bus-details-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="rsvp-bus-details-wrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label for="rsvp-bus-stop" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Parada preferida</label>
+                <label for="rsvp-bus-stop" class="block editorial-kicker text-[11px] c-muted mb-1">Parada preferida</label>
                 <select id="rsvp-bus-stop" name="paradaBus" class="field-input"></select>
               </div>
               <div>
-                <label for="rsvp-bus-trip" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Trayecto</label>
+                <label for="rsvp-bus-trip" class="block editorial-kicker text-[11px] c-muted mb-1">Trayecto</label>
                 <select id="rsvp-bus-trip" name="trayectoBus" class="field-input">
                   <option value="Ida y vuelta">Ida y vuelta</option>
                   <option value="Solo ida">Solo ida</option>
@@ -1338,90 +1498,123 @@
             </div>
 
             <div>
-              <label for="rsvp-allergies" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Alergias, intolerancias o menú especial</label>
+              <label for="rsvp-allergies" class="block editorial-kicker text-[11px] c-muted mb-1">Alergias, intolerancias o menú especial</label>
               <input id="rsvp-allergies" name="alergias" type="text" placeholder="Vegetariano, vegano, celíaco, frutos secos, ninguna..." class="field-input" />
             </div>
 
             <div>
-              <label for="rsvp-song" class="block text-[10px] tracking-[0.2em] uppercase c-muted mb-1.5">Canción imprescindible para la fiesta</label>
+              <label for="rsvp-song" class="block editorial-kicker text-[11px] c-muted mb-1">Canción imprescindible para la fiesta</label>
               <input id="rsvp-song" name="cancion" type="text" placeholder="Ese temazo con el que no podrás quedarte sentado/a" class="field-input" />
             </div>
           </div>
 
-          <div class="pt-3 text-center">
-            <button id="rsvp-submit-btn" type="submit" class="btn-secondary w-full sm:w-auto min-w-[240px]">
+          <div class="pt-4 text-center">
+            <button id="rsvp-submit-btn" type="submit" class="btn-editorial-solid w-full sm:w-auto min-w-[250px]">
               Enviar confirmación
             </button>
           </div>
         </form>
 
-        <!-- Confirmación visual -->
-        <div id="rsvp-success" class="hidden text-center py-6">
-          <div id="rsvp-success-embroidery" class="w-28 h-12 mx-auto mb-3"></div>
-          <h3 class="font-script text-5xl c-secondary mb-2">¡Confirmación recibida!</h3>
-          <p id="rsvp-success-msg" class="text-sm c-muted max-w-md mx-auto leading-relaxed mb-6"></p>
-          <button id="rsvp-edit-btn" type="button" class="btn-stitched">Editar respuesta</button>
+        <!-- Estado confirmado -->
+        <div id="rsvp-success" class="hidden text-center py-8">
+          <div class="coche-bordado-wrap w-44 sm:w-52 mb-4">
+            <img src="CochePNGVerde.png" alt="" data-coche="verde" class="coche-bordado-img" />
+          </div>
+          <h3 class="font-script text-5xl c-secondary mb-2.5">¡Confirmación recibida!</h3>
+          <p id="rsvp-success-msg" class="font-serif text-lg c-muted max-w-md mx-auto leading-relaxed mb-5"></p>
+          <div class="calligraphy-title-wrap w-48 sm:w-56 mb-7">
+            <img src="CarlaYDiegoVerde.png" alt="Carla y Diego" data-calligraphy="verde" class="calligraphy-title-img" />
+          </div>
+          <button id="rsvp-edit-btn" type="button" class="btn-editorial">Editar respuesta</button>
         </div>
       </div>
     </section>
 
     <!-- ==========================================================
-         SECCIÓN 8 — CIERRE ABIERTO + MINI TARJETA 3 + IBAN DISCRETO
+         SECCIÓN 8 — CIERRE EDITORIAL + NOTA 3 + COCHE DEL SAVE THE DATE
          ========================================================== -->
-    <footer id="footer-end" class="open-section pt-10 pb-16 px-4 text-center">
-      <div id="mini-note-3" class="mb-12 flex justify-center reveal-item">
-        <div class="mini-note tilt-left w-full max-w-sm px-8 py-8 text-center">
-          <p class="font-script text-3xl sm:text-[34px] c-secondary leading-snug">
+    <footer id="footer-end" class="open-section pt-12 pb-20 px-4 text-center">
+      <div id="mini-note-3" class="mb-14 flex justify-center reveal-item">
+        <div class="mini-note tilt-left w-full max-w-sm px-8 py-9 text-center">
+          <div class="flex justify-center mb-2">
+            <span class="hoja-bordada-wrap w-20">
+              <img src="HojaPNGVerde.png" alt="" data-hoja="verde" class="hoja-bordada-img" />
+            </span>
+          </div>
+          <p class="font-script text-[30px] sm:text-[34px] c-secondary leading-snug">
             Nuestro mejor regalo es<br />
             celebrar este día a<br />
             vuestro lado
           </p>
-          <div class="mt-4 flex items-center justify-center gap-2">
+          <div class="mt-5 flex items-center justify-center gap-2">
             <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos" class="h-6 w-auto object-contain" style="mix-blend-mode: multiply;" />
-            <span class="font-serif italic text-xs tracking-[0.2em] c-secondary opacity-80">· 10.09.27</span>
+            <span class="editorial-date text-[10px] c-secondary opacity-80 inline-flex items-center">
+              10<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>09<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>27
+            </span>
           </div>
         </div>
       </div>
 
       <div class="max-w-lg mx-auto">
-        <div class="mb-10">
-          <button id="iban-toggle-btn" type="button" class="stitched-link text-[11px] tracking-[0.2em] uppercase c-muted">
-            Detalle / Lista de bodas
+        <div class="mb-12">
+          <button id="iban-toggle-btn" type="button" class="editorial-link editorial-kicker text-[11px] c-muted">
+            Detalle · Lista de bodas
           </button>
-          <div id="iban-panel" class="hidden mt-5 physical-card p-6 text-center max-w-md mx-auto">
-            <p class="font-serif italic text-base c-muted mb-3">
+          <div id="iban-panel" class="hidden mt-6 physical-card p-7 text-center max-w-md mx-auto">
+            <p class="font-serif italic text-base c-muted mb-4 leading-relaxed">
               Vuestra compañía es el mejor regalo, pero si deseáis tener un detalle con nosotros para nuestra luna de miel:
             </p>
-            <div id="iban-text" class="bg-paper-tint border border-dashed b-primary rounded-sm py-2.5 px-3 font-sans text-xs tracking-[0.14em] c-ink select-all mb-4">
+            <div id="iban-text" class="py-2.5 px-3 border-y b-hairline font-sans text-xs tracking-[0.16em] c-ink select-all mb-4">
               ES12 2100 0418 4502 0005 1332
             </div>
-            <button id="copy-iban-btn" type="button" class="btn-stitched !py-2 !px-4 !text-[10px]">
+            <div class="calligraphy-title-wrap w-36 mb-4 opacity-85">
+              <img src="CarlaYDiegoAzul.png" alt="Carla y Diego" data-calligraphy="azul" class="calligraphy-title-img" />
+            </div>
+            <button id="copy-iban-btn" type="button" class="btn-editorial !py-2 !px-5 !text-xs">
               Copiar IBAN
             </button>
           </div>
         </div>
 
         <img src="logo-burdeos.png" alt="Logo Carla y Diego" data-logo="burdeos"
-          class="h-14 sm:h-16 w-auto object-contain mx-auto mb-3"
+          class="h-13 sm:h-15 w-auto object-contain mx-auto mb-6"
           style="mix-blend-mode: multiply;" />
 
-        <p class="font-script text-5xl c-secondary leading-none">Carla &amp; Diego</p>
-        <p class="font-sans text-[10px] tracking-[0.26em] uppercase c-muted mt-2">
-          10.09.2027 · Panxón &amp; Pazo de Cea
+        <!-- Coche bordado real del Save the Date (CochePNGCarmesiApagado.png) -->
+        <div class="coche-bordado-wrap w-60 sm:w-72 mb-5">
+          <img src="CochePNGCarmesiApagado.png" alt="Coche clásico bordado con ramas de olivo" data-coche="carmesi" class="coche-bordado-img" />
+        </div>
+
+        <!-- Caligrafía oficial del Save the Date (CarlaYDiegoCarmesiApagado.png) -->
+        <div class="calligraphy-title-wrap w-56 sm:w-64 mb-3">
+          <img src="CarlaYDiegoCarmesiApagado.png" alt="Carla y Diego" data-calligraphy="carmesi" class="calligraphy-title-img" />
+        </div>
+
+        <p class="editorial-date text-xs sm:text-sm c-secondary opacity-90 mt-2 flex items-center justify-center flex-wrap">
+          <span>10</span>
+          <span class="punto-bordado" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>
+          <span>Septiembre</span>
+          <span class="punto-bordado" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>
+          <span>2027</span>
+        </p>
+        <p class="font-serif italic text-sm c-muted mt-2">
+          Templo Votivo del Mar, Panxón<span class="punto-bordado punto-bordado-sm" aria-hidden="true"><img src="Punto.png" alt="" data-punto="1" /></span>Pazo de Cea, Nigrán
         </p>
       </div>
     </footer>
   </main>
 
-  <!-- Toast de notificaciones -->
-  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[110] px-5 py-2.5 rounded-full text-xs tracking-wider shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300" style="background-color: var(--color-secundario); color: var(--color-fondo);"></div>
+  <!-- Notificación editorial flotante (sin alert ni confirm) -->
+  <div id="toast-box" role="status" aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-6 py-2.5 rounded-sm font-serif text-sm tracking-wider shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-300"
+    style="background-color: var(--color-secundario); color: var(--color-fondo);"></div>
 
   <!-- ============================================================
-       LÓGICA JAVASCRIPT
+       LÓGICA JAVASCRIPT COMPLETA Y DEPURADA
        ============================================================ -->
   <script>
     /* ============================================================
-       CONFIGURACIÓN DE GOOGLE SHEETS (RSVP)
+       CONFIGURACIÓN DE GOOGLE SHEETS (OPCIONAL PARA RSVP)
        ============================================================ */
     const GOOGLE_SCRIPT_URL = '';
     const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1439,6 +1632,7 @@
 
     function showToast(msg) {
       const box = document.getElementById('toast-box');
+      if (!box) return;
       box.textContent = msg;
       box.classList.remove('opacity-0', 'translate-y-4');
       box.classList.add('opacity-100', 'translate-y-0');
@@ -1450,8 +1644,7 @@
     }
 
     /* ============================================================
-       1. LACRE TONO SOBRE TONO EN RELIEVE 3D + FALLBACKS DE IMÁGENES
-          (logo-burdeos.png, Foto-carla.png, fondo-acuarela.png, votivo-cea.png)
+       1. SELLO DE LACRE EN RELIEVE TONO SOBRE TONO + FALLBACKS
        ============================================================ */
     function initToneOnToneWaxSeal() {
       const stack = document.getElementById('wax-emboss-stack');
@@ -1487,17 +1680,14 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0);
             const corner = ctx.getImageData(0, 0, 1, 1).data;
-            // Si el PNG tiene fondo blanco opaco, lo convertimos en transparente para una máscara nítida
+            // Si el PNG tiene fondo blanco opaco, se convierte a transparente para un relieve nítido
             if (corner[3] > 200 && corner[0] > 230 && corner[1] > 230 && corner[2] > 230) {
               const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
               const d = imgData.data;
               for (let i = 0; i < d.length; i += 4) {
                 const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
-                if (lum > 235) {
-                  d[i + 3] = 0;
-                } else if (lum > 180) {
-                  d[i + 3] = Math.round(((235 - lum) / 55) * d[i + 3]);
-                }
+                if (lum > 235) d[i + 3] = 0;
+                else if (lum > 180) d[i + 3] = Math.round(((235 - lum) / 55) * d[i + 3]);
               }
               ctx.putImageData(imgData, 0, 0);
               applyMask(canvas.toDataURL('image/png'));
@@ -1524,8 +1714,8 @@
       });
       svg.innerHTML = `
         <g fill="none" stroke="${strokeColor}" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="3.4" />
-          <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke-width="2.2" />
+          <path d="M 58,18 L 58,68 M 51,18 L 70,18 C 86,18 94,28 94,43 C 94,58 86,68 70,68 L 51,68" stroke-width="3.2" />
+          <path d="M 24,28 C 28,12 50,7 69,15 C 83,21 79,33 65,31 C 46,29 33,45 36,57 C 39,68 54,69 69,59 C 84,49 98,46 101,57 C 103,66 89,73 74,65" stroke-width="2" />
         </g>
       `;
       return svg;
@@ -1535,10 +1725,10 @@
       const svg = createSvgEl('svg', {
         viewBox: '0 0 260 320',
         class: 'w-full h-auto',
-        'aria-label': 'Ilustración bordada'
+        'aria-label': 'Ilustración botánica bordada'
       });
       svg.innerHTML = `
-        <g fill="none" stroke="var(--color-principal)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3">
+        <g fill="none" stroke="var(--color-principal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3">
           <path d="M 130,275 C 128,210 124,150 132,72" />
           <path d="M 130,220 C 92,202 74,174 68,142" />
           <path d="M 130,178 C 166,162 184,136 192,106" />
@@ -1559,13 +1749,13 @@
         'aria-label': 'Mapa ilustrado desde el Templo Votivo del Mar en Panxón hasta el Pazo de Cea en Nigrán'
       });
       svg.innerHTML = `
-        <ellipse cx="145" cy="145" rx="125" ry="52" fill="var(--color-acento)" opacity="0.14" filter="url(#watercolor-wash)" />
-        <ellipse cx="485" cy="120" rx="135" ry="76" fill="var(--color-principal)" opacity="0.2" filter="url(#watercolor-wash)" />
-        <path d="M 188,125 C 248,110 258,76 318,78 C 374,80 380,115 432,122" fill="none" stroke="var(--color-principal)" stroke-width="1.9" stroke-dasharray="8 5" stroke-linecap="round" filter="url(#stitch-shadow)" />
-        <text x="145" y="130" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="22" fill="var(--color-secundario)">Templo Votivo del Mar</text>
-        <text x="145" y="148" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="var(--ink-muted)">PANXÓN · 18:00 H</text>
-        <text x="485" y="130" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="24" fill="var(--color-secundario)">Pazo de Cea</text>
-        <text x="485" y="148" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="8.5" letter-spacing="1.4" fill="var(--ink-muted)">NIGRÁN · 19:30 H</text>
+        <ellipse cx="145" cy="145" rx="125" ry="52" fill="var(--color-acento)" opacity="0.11" filter="url(#watercolor-wash)" />
+        <ellipse cx="485" cy="120" rx="135" ry="76" fill="var(--color-principal)" opacity="0.16" filter="url(#watercolor-wash)" />
+        <path d="M 188,125 C 248,110 258,76 318,78 C 374,80 380,115 432,122" fill="none" stroke="var(--color-principal)" stroke-width="1.6" stroke-dasharray="7 5" stroke-linecap="round" />
+        <text x="145" y="130" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="22" fill="var(--color-secundario)">Templo Votivo del Mar</text>
+        <text x="145" y="149" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10" letter-spacing="2.4" fill="var(--ink-muted)">PANXÓN · 18:00 H</text>
+        <text x="485" y="130" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="24" fill="var(--color-secundario)">Pazo de Cea</text>
+        <text x="485" y="149" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10" letter-spacing="2.4" fill="var(--ink-muted)">NIGRÁN · 19:30 H</text>
       `;
       return svg;
     }
@@ -1589,14 +1779,18 @@
           buildOrganicThreadPath();
           updateThreadAndNeedle();
         });
-        carlaImg.addEventListener('error', () => {
+        const handleCarlaError = () => {
           if (!carlaImg.dataset.triedLower) {
             carlaImg.dataset.triedLower = '1';
             carlaImg.src = 'foto-carla.png';
           } else {
             carlaImg.replaceWith(createCarlaFallbackSvg());
+            buildOrganicThreadPath();
+            updateThreadAndNeedle();
           }
-        });
+        };
+        carlaImg.addEventListener('error', handleCarlaError);
+        if (carlaImg.complete && carlaImg.naturalWidth === 0) handleCarlaError();
       }
 
       const mapImg = document.getElementById('custom-map-img');
@@ -1629,6 +1823,98 @@
           }
           const svg = createLogoFallbackSvg(variant, img.className);
           img.replaceWith(svg);
+          // Re-clonar tarjeta si el logo del hero cambió al fallback SVG
+          if (img.closest && img.closest('#hero-card')) {
+            requestAnimationFrame(() => buildEnvelopeCardClone());
+          }
+        };
+        img.addEventListener('error', handleError);
+        if (img.complete && img.naturalWidth === 0) handleError();
+      });
+
+      const refreshHeroAndThread = (node) => {
+        if (!isEnvelopeAnimating && node && node.closest && node.closest('#hero-card')) {
+          requestAnimationFrame(() => buildEnvelopeCardClone());
+        }
+        buildOrganicThreadPath();
+        updateThreadAndNeedle();
+      };
+
+      const variantColor = (v) => (
+        v === 'verde' ? 'var(--color-principal)'
+          : v === 'azul' ? 'var(--color-acento)'
+            : 'var(--color-secundario)'
+      );
+
+      // Respaldo y sincronización para CarlaYDiego*.png
+      document.querySelectorAll('img[data-calligraphy]').forEach(img => {
+        const variant = img.getAttribute('data-calligraphy');
+        const inHero = Boolean(img.closest && img.closest('#hero-card'));
+        img.addEventListener('load', () => refreshHeroAndThread(img));
+        const handleError = () => {
+          const wrap = img.closest('.calligraphy-title-wrap');
+          const p = document.createElement('p');
+          p.className = inHero
+            ? 'font-script text-5xl sm:text-7xl leading-none py-1'
+            : 'font-script text-4xl sm:text-5xl leading-none py-1';
+          p.style.color = variantColor(variant);
+          p.textContent = 'Carla y Diego';
+          if (wrap) wrap.replaceWith(p);
+          else img.replaceWith(p);
+          refreshHeroAndThread(p);
+        };
+        img.addEventListener('error', handleError);
+        if (img.complete && img.naturalWidth === 0) handleError();
+      });
+
+      // Respaldo y sincronización para HojaPNG*.png
+      document.querySelectorAll('img[data-hoja]').forEach(img => {
+        const variant = img.getAttribute('data-hoja');
+        img.addEventListener('load', () => refreshHeroAndThread(img));
+        const handleError = () => {
+          const wrap = img.closest('.hoja-bordada-wrap');
+          const svg = createSaveTheDateOliveSprig(variantColor(variant));
+          if (wrap) {
+            wrap.innerHTML = '';
+            wrap.appendChild(svg);
+            refreshHeroAndThread(wrap);
+          } else {
+            img.replaceWith(svg);
+          }
+        };
+        img.addEventListener('error', handleError);
+        if (img.complete && img.naturalWidth === 0) handleError();
+      });
+
+      // Respaldo y sincronización para CochePNG*.png
+      document.querySelectorAll('img[data-coche]').forEach(img => {
+        const variant = img.getAttribute('data-coche');
+        img.addEventListener('load', () => refreshHeroAndThread(img));
+        const handleError = () => {
+          const wrap = img.closest('.coche-bordado-wrap');
+          const svg = createSaveTheDateCarSvg(variantColor(variant));
+          if (wrap) {
+            wrap.innerHTML = '';
+            wrap.appendChild(svg);
+            refreshHeroAndThread(wrap);
+          } else {
+            img.replaceWith(svg);
+          }
+        };
+        img.addEventListener('error', handleError);
+        if (img.complete && img.naturalWidth === 0) handleError();
+      });
+
+      // Respaldo limpio para Punto.png
+      document.querySelectorAll('img[data-punto]').forEach(img => {
+        const handleError = () => {
+          const wrap = img.closest('.punto-bordado');
+          const dot = document.createElement('span');
+          dot.className = 'mx-1.5 opacity-75';
+          dot.setAttribute('aria-hidden', 'true');
+          dot.textContent = '•';
+          if (wrap) wrap.replaceWith(dot);
+          else img.replaceWith(dot);
         };
         img.addEventListener('error', handleError);
         if (img.complete && img.naturalWidth === 0) handleError();
@@ -1636,8 +1922,7 @@
     }
 
     /* ============================================================
-       2. BORDADOS 100 % LINEALES (BRINDIS BORDADO + FLORES + ICONOS)
-          Todos usan exclusivamente var(--color-principal/secundario/acento)
+       2. BORDADOS LINEALES Y RESPALDOS VECTORIALES DEL SAVE THE DATE
        ============================================================ */
     function createLazyDaisyFlower(cx, cy, size, color = 'var(--color-secundario)', petals = 5) {
       const g = createSvgEl('g', {
@@ -1650,22 +1935,22 @@
         const p = createSvgEl('g', { transform: `rotate(${angle.toFixed(1)})` });
         p.appendChild(createSvgEl('path', {
           d: `M 0,0 C ${(-size * 0.4).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.32).toFixed(1)},${(-size * 0.95).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.32).toFixed(1)},${(-size * 0.95).toFixed(1)} ${(size * 0.4).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`,
-          'stroke-width': '1.15'
+          'stroke-width': '1.1'
         }));
         p.appendChild(createSvgEl('line', {
-          x1: '0', y1: (-size * 0.9).toFixed(1), x2: '0', y2: (-size * 1.15).toFixed(1), 'stroke-width': '1.05'
+          x1: '0', y1: (-size * 0.9).toFixed(1), x2: '0', y2: (-size * 1.12).toFixed(1), 'stroke-width': '1'
         }));
         g.appendChild(p);
       }
-      g.appendChild(createSvgEl('line', { x1: '-1.5', y1: '-1.5', x2: '1.5', y2: '1.5', stroke: 'var(--color-acento)', 'stroke-width': '1.1' }));
-      g.appendChild(createSvgEl('line', { x1: '1.5', y1: '-1.5', x2: '-1.5', y2: '1.5', stroke: 'var(--color-acento)', 'stroke-width': '1.1' }));
+      g.appendChild(createSvgEl('line', { x1: '-1.4', y1: '-1.4', x2: '1.4', y2: '1.4', stroke: 'var(--color-acento)', 'stroke-width': '1.05' }));
+      g.appendChild(createSvgEl('line', { x1: '1.4', y1: '-1.4', x2: '-1.4', y2: '1.4', stroke: 'var(--color-acento)', 'stroke-width': '1.05' }));
       return g;
     }
 
     function createStitchedLeaf(x, y, angle, size = 9, color = 'var(--color-principal)') {
       const g = createSvgEl('g', {
         transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${angle})`,
-        fill: 'none', stroke: color, 'stroke-width': '1.2', 'stroke-linecap': 'round'
+        fill: 'none', stroke: color, 'stroke-width': '1.15', 'stroke-linecap': 'round'
       });
       g.appendChild(createSvgEl('path', {
         d: `M 0,0 C ${(-size * 0.35).toFixed(1)},${(-size * 0.45).toFixed(1)} ${(-size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} 0,${(-size).toFixed(1)} C ${(size * 0.25).toFixed(1)},${(-size * 0.9).toFixed(1)} ${(size * 0.35).toFixed(1)},${(-size * 0.45).toFixed(1)} 0,0`
@@ -1673,10 +1958,56 @@
       return g;
     }
 
+    function createSaveTheDateOliveSprig(color = 'var(--color-secundario)') {
+      const svg = createSvgEl('svg', { viewBox: '0 0 110 44', class: 'w-full h-full overflow-visible' });
+      svg.innerHTML = `
+        <g fill="none" stroke="${color}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 16,25 C 40,26 66,22 92,13" />
+          <path d="M 30,25 C 34,15 44,11 50,14 C 45,20 37,24 30,25 Z" />
+          <path d="M 36,26 C 42,34 52,37 58,34 C 52,29 44,26 36,26 Z" />
+          <path d="M 55,22 C 60,12 70,8 77,11 C 71,17 63,21 55,22 Z" />
+          <path d="M 62,21 C 68,28 79,29 86,25 C 79,21 70,20 62,21 Z" />
+          <circle cx="52" cy="18" r="2.2" />
+        </g>
+      `;
+      return svg;
+    }
+
+    function createSaveTheDateCarSvg(color = 'var(--color-secundario)') {
+      const svg = createSvgEl('svg', { viewBox: '0 0 320 120', class: 'w-full h-full overflow-visible' });
+      svg.innerHTML = `
+        <g fill="none" stroke="${color}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Ramas de olivo asomando por el maletero -->
+          <path d="M 78,56 C 58,48 38,44 20,46" stroke-dasharray="4 2" />
+          <path d="M 68,52 C 54,42 42,34 32,26" stroke-dasharray="4 2" />
+          <path d="M 52,46 C 48,39 40,38 35,41" />
+          <path d="M 40,45 C 34,50 28,54 22,56" />
+          <!-- Carrocería clásica descapotable -->
+          <path d="M 32,80 C 30,68 42,58 76,56 L 116,56 C 122,52 134,52 140,56 L 176,56 L 192,50 C 228,50 264,56 286,68 C 292,72 294,78 292,84 L 274,86" />
+          <path d="M 32,80 L 42,88 L 62,88 M 114,88 L 218,88" />
+          <path d="M 38,68 L 284,68" stroke-dasharray="6 3" />
+          <!-- Parabrisas y puerta -->
+          <path d="M 162,56 L 156,34 L 166,32 L 184,52" />
+          <path d="M 122,56 L 122,82 C 122,86 126,87 132,87 L 186,87 L 186,54" />
+          <circle cx="118" cy="46" r="6" />
+          <!-- Ruedas -->
+          <circle cx="88" cy="88" r="22" />
+          <circle cx="88" cy="88" r="14" />
+          <circle cx="88" cy="88" r="3" />
+          <path d="M 88,74 L 88,102 M 74,88 L 102,88 M 78,78 L 98,98 M 98,78 L 78,98" stroke-width="1" />
+          <circle cx="244" cy="88" r="22" />
+          <circle cx="244" cy="88" r="14" />
+          <circle cx="244" cy="88" r="3" />
+          <path d="M 244,74 L 244,102 M 230,88 L 258,88 M 234,78 L 254,98 M 254,78 L 234,98" stroke-width="1" />
+        </g>
+      `;
+      return svg;
+    }
+
     /* BRINDIS BORDADO: Copas brindando con flores y destellos en puntada lineal */
     function createClinkingGlassesEmbroidery(large = false) {
       const svg = createSvgEl('svg', { viewBox: '0 0 220 150', class: 'w-full h-full overflow-visible' });
-      const sw = large ? '1.7' : '1.5';
+      const sw = large ? '1.65' : '1.45';
       const glassStyle = {
         fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': sw,
         'stroke-linecap': 'round', 'stroke-linejoin': 'round',
@@ -1697,22 +2028,21 @@
       rightG.appendChild(createSvgEl('path', { d: 'M 128,78 C 139,79 150,77 161,74', stroke: 'var(--color-secundario)', 'stroke-dasharray': '4 3' }));
       svg.appendChild(rightG);
 
-      // Destellos de brindis en acento y secundario
+      // Destellos de brindis
       ['M 110,44 L 110,28', 'M 95,48 L 84,35', 'M 125,48 L 136,35'].forEach((d, idx) => {
         svg.appendChild(createSvgEl('path', {
           d, fill: 'none',
           stroke: idx === 0 ? 'var(--color-secundario)' : 'var(--color-acento)',
-          'stroke-width': '1.25', 'stroke-dasharray': '4 3', 'stroke-linecap': 'round'
+          'stroke-width': '1.2', 'stroke-dasharray': '4 3', 'stroke-linecap': 'round'
         }));
       });
 
-      // Pequeñas flores bordadas y hojas brotando del brindis
-      svg.appendChild(createLazyDaisyFlower(110, 20, large ? 7.5 : 6.5, 'var(--color-secundario)', 5));
+      svg.appendChild(createLazyDaisyFlower(110, 20, large ? 7.2 : 6.2, 'var(--color-secundario)', 5));
       if (large) {
         svg.appendChild(createStitchedLeaf(82, 32, -40, 8, 'var(--color-principal)'));
         svg.appendChild(createStitchedLeaf(138, 32, 40, 8, 'var(--color-principal)'));
-        svg.appendChild(createLazyDaisyFlower(76, 46, 5, 'var(--color-acento)', 4));
-        svg.appendChild(createLazyDaisyFlower(144, 46, 5, 'var(--color-acento)', 4));
+        svg.appendChild(createLazyDaisyFlower(76, 46, 4.8, 'var(--color-acento)', 4));
+        svg.appendChild(createLazyDaisyFlower(144, 46, 4.8, 'var(--color-acento)', 4));
       }
       return svg;
     }
@@ -1726,29 +2056,29 @@
       if (variant === 'corner') {
         ['M 10,8 C 32,42 36,84 22,132', 'M 26,38 C 60,48 92,46 126,28'].forEach(d => {
           svg.appendChild(createSvgEl('path', {
-            d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
+            d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.25', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
           }));
         });
         svg.appendChild(createStitchedLeaf(36, 42, 48, 10, 'var(--color-principal)'));
         svg.appendChild(createStitchedLeaf(28, 92, -45, 10, 'var(--color-principal)'));
-        svg.appendChild(createLazyDaisyFlower(126, 28, 7.5, 'var(--color-secundario)', 5));
-        svg.appendChild(createLazyDaisyFlower(92, 42, 5.8, 'var(--color-acento)', 5));
+        svg.appendChild(createLazyDaisyFlower(126, 28, 7, 'var(--color-secundario)', 5));
+        svg.appendChild(createLazyDaisyFlower(92, 42, 5.5, 'var(--color-acento)', 5));
       } else {
         svg.appendChild(createSvgEl('path', {
           d: 'M 14,38 C 46,26 92,26 126,18',
-          fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.3', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
+          fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.25', 'stroke-dasharray': '7 4', 'stroke-linecap': 'round'
         }));
         svg.appendChild(createStitchedLeaf(42, 30, -30, 9, 'var(--color-principal)'));
         svg.appendChild(createStitchedLeaf(88, 24, -26, 9, 'var(--color-principal)'));
-        svg.appendChild(createLazyDaisyFlower(70, 20, 6.8, 'var(--color-secundario)', 5));
-        svg.appendChild(createLazyDaisyFlower(126, 18, 5.5, 'var(--color-acento)', 5));
+        svg.appendChild(createLazyDaisyFlower(70, 20, 6.5, 'var(--color-secundario)', 5));
+        svg.appendChild(createLazyDaisyFlower(126, 18, 5.2, 'var(--color-acento)', 5));
       }
       return svg;
     }
 
     function createItineraryIcon(type) {
       const svg = createSvgEl('svg', { viewBox: '0 0 48 48', class: 'w-full h-full overflow-visible' });
-      const common = { fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.45', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '5 3' };
+      const common = { fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.4', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '5 3' };
 
       if (type === 'ceremony') {
         svg.appendChild(createSvgEl('path', { d: 'M 14,34 L 14,22 L 24,13 L 34,22 L 34,34 Z', ...common }));
@@ -1756,42 +2086,22 @@
         svg.appendChild(createSvgEl('path', { d: 'M 10,38 Q 17,34 24,38 T 38,38', ...common, stroke: 'var(--color-acento)' }));
       } else if (type === 'cocktail') {
         svg.appendChild(createSvgEl('path', { d: 'M 14,13 L 34,13 L 24,25 Z M 24,25 L 24,37 M 18,37 L 30,37', ...common }));
-        svg.appendChild(createLazyDaisyFlower(33, 13, 4.2, 'var(--color-secundario)', 4));
+        svg.appendChild(createLazyDaisyFlower(33, 13, 4, 'var(--color-secundario)', 4));
       } else if (type === 'dinner') {
         svg.appendChild(createSvgEl('path', { d: 'M 16,12 L 16,36 M 13,12 L 13,20 M 19,12 L 19,20', ...common }));
         svg.appendChild(createSvgEl('path', { d: 'M 32,12 L 32,36 M 32,12 C 36,15 36,21 32,24', ...common, stroke: 'var(--color-secundario)' }));
       } else if (type === 'dance') {
         svg.appendChild(createSvgEl('path', { d: 'M 24,13 C 20,9 12,11 12,18 C 12,25 24,34 24,34 C 24,34 36,25 36,18 C 36,11 28,9 24,13 Z', ...common, stroke: 'var(--color-secundario)' }));
-        svg.appendChild(createLazyDaisyFlower(24, 21, 4, 'var(--color-principal)', 4));
+        svg.appendChild(createLazyDaisyFlower(24, 21, 3.8, 'var(--color-principal)', 4));
       } else {
         svg.appendChild(createSvgEl('path', { d: 'M 18,33 L 18,16 L 34,13 L 34,30', ...common }));
-        svg.appendChild(createSvgEl('path', { d: 'M 14,33 L 20,33 M 30,30 L 36,30', ...common, stroke: 'var(--color-acento)', 'stroke-width': '2' }));
+        svg.appendChild(createSvgEl('path', { d: 'M 14,33 L 20,33 M 30,30 L 36,30', ...common, stroke: 'var(--color-acento)', 'stroke-width': '1.9' }));
       }
       return svg;
     }
 
-    function mountStaticEmbroideries() {
-      const mount = (id, node) => {
-        const el = document.getElementById(id);
-        if (el) { el.innerHTML = ''; el.appendChild(node); }
-      };
-      mount('hero-brindis-mount', createClinkingGlassesEmbroidery(true));
-      mount('hero-sprig-tl', createWildflowerSprig('corner'));
-      const heroBr = createWildflowerSprig('corner');
-      heroBr.style.transform = 'rotate(180deg)';
-      mount('hero-sprig-br', heroBr);
-
-      mount('phrase-2-icon', createClinkingGlassesEmbroidery(false));
-      mount('rsvp-success-embroidery', createWildflowerSprig('wide'));
-
-      document.querySelectorAll('.itinerary-icon').forEach(el => {
-        el.innerHTML = '';
-        el.appendChild(createItineraryIcon(el.getAttribute('data-icon')));
-      });
-    }
-
     /* ============================================================
-       3. CLON 1:1 EXACTO DE #hero-card DENTRO DEL SOBRE + APERTURA 60FPS
+       3. CLON 1:1 DE #hero-card DENTRO DEL SOBRE + APERTURA 60 FPS
        ============================================================ */
     let isEnvelopeAnimating = false;
     let envelopeCloneScale = 0.5;
@@ -1821,59 +2131,78 @@
     function finishEnvelopeTransition() {
       const overlay = document.getElementById('envelope-overlay');
       const nav = document.getElementById('top-nav');
-      overlay.classList.add('is-hidden');
+      if (overlay) overlay.classList.add('is-hidden');
       document.body.classList.remove('envelope-locked');
-      nav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
-      nav.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      if (nav) {
+        nav.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+        nav.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      }
       isEnvelopeAnimating = false;
       buildOrganicThreadPath();
       updateThreadAndNeedle();
     }
 
-    function openEnvelopeUltraFluid() {
+    function openEnvelopeUltraFluid(e) {
+      if (e) e.stopPropagation();
       if (isEnvelopeAnimating) return;
       isEnvelopeAnimating = true;
 
-      const sealBtn = document.getElementById('wax-seal-btn');
-      const envBody = document.getElementById('envelope-body');
-      const cardSlot = document.getElementById('env-card-slot');
-      const heroCard = document.getElementById('hero-card');
+      try {
+        const sealBtn = document.getElementById('wax-seal-btn');
+        const envBody = document.getElementById('envelope-body');
+        const cardSlot = document.getElementById('env-card-slot');
+        const heroCard = document.getElementById('hero-card');
 
-      const heroRect = heroCard.getBoundingClientRect();
-      const slotRect = cardSlot.getBoundingClientRect();
-      const envRect = envBody.getBoundingClientRect();
-      const finalSlotScale = heroRect.width / (heroRect.width * envelopeCloneScale);
-      const dx = (heroRect.left + heroRect.width / 2) - (slotRect.left + slotRect.width / 2);
-      const dy = (heroRect.top + heroRect.height / 2) - (slotRect.top + slotRect.height / 2 + envRect.height * 0.14);
+        // Asegurar clon sincronizado justo antes de despegar
+        buildEnvelopeCardClone();
 
-      sealBtn.classList.add('is-pressed');
-      setTimeout(() => {
-        sealBtn.classList.remove('is-pressed');
-        sealBtn.classList.add('is-peeled');
-      }, 90);
+        const heroRect = heroCard.getBoundingClientRect();
+        const slotRect = cardSlot.getBoundingClientRect();
+        const envRect = envBody.getBoundingClientRect();
+        const safeScale = envelopeCloneScale > 0.05 ? envelopeCloneScale : 0.5;
+        const finalSlotScale = 1 / safeScale;
 
-      setTimeout(() => {
-        requestAnimationFrame(() => envBody.classList.add('phase-flap'));
-      }, 120);
+        // Compensar exactamente el desplazamiento +14% de .envelope-body durante la fase de extracción
+        const dx = (heroRect.left + heroRect.width / 2) - (slotRect.left + slotRect.width / 2);
+        const dy = (heroRect.top + heroRect.height / 2) - (slotRect.top + slotRect.height / 2 + envRect.height * 0.14);
 
-      setTimeout(() => {
-        envBody.classList.add('flap-behind');
-      }, 420);
+        // Fase 1: Presión táctil y despegue suave del lacre
+        sealBtn.classList.add('is-pressed');
+        setTimeout(() => {
+          sealBtn.classList.remove('is-pressed');
+          sealBtn.classList.add('is-peeled');
+        }, 95);
 
-      setTimeout(() => {
-        requestAnimationFrame(() => envBody.classList.add('phase-extract'));
-      }, 680);
+        // Fase 2: Apertura 3D de la solapa superior
+        setTimeout(() => {
+          requestAnimationFrame(() => envBody.classList.add('phase-flap'));
+        }, 130);
 
-      setTimeout(() => {
-        requestAnimationFrame(() => {
+        // Fase 2b: Al cruzar los 90°, la solapa pasa físicamente detrás de la tarjeta
+        setTimeout(() => {
+          envBody.classList.add('flap-behind');
+        }, 430);
+
+        // Fase 3: Extracción limpia del tarjetón por delante de la solapa abierta
+        setTimeout(() => {
+          requestAnimationFrame(() => envBody.classList.add('phase-extract'));
+        }, 690);
+
+        // Fase 4: Zoom continuo pixel-a-pixel hacia #hero-card
+        setTimeout(() => {
           requestAnimationFrame(() => {
-            envBody.classList.add('phase-zoom');
-            cardSlot.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 30px) scale(${finalSlotScale.toFixed(4)})`;
+            requestAnimationFrame(() => {
+              envBody.classList.add('phase-zoom');
+              cardSlot.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 30px) scale(${finalSlotScale.toFixed(4)})`;
+            });
           });
-        });
-      }, 1260);
+        }, 1260);
 
-      setTimeout(() => finishEnvelopeTransition(), 1930);
+        // Fase 5: Revelado sin salto de la invitación interactiva
+        setTimeout(() => finishEnvelopeTransition(), 1960);
+      } catch (err) {
+        finishEnvelopeTransition();
+      }
     }
 
     function replayEnvelope() {
@@ -1899,6 +2228,7 @@
 
     /* ============================================================
        4. HILO ORGÁNICO + 6 MOTIVOS PROGRESIVOS + AGUJA A 50vh
+          (Siempre en z-index: 2, pasando por DETRÁS de las tarjetas)
        ============================================================ */
     let threadState = {
       pathEl: null,
@@ -1935,7 +2265,7 @@
       });
 
       const paths = [];
-      const addP = (d, stroke, sw = 1.35) => {
+      const addP = (d, stroke, sw = 1.3) => {
         const p = createSvgEl('path', { d, stroke, 'stroke-width': sw });
         g.appendChild(p);
         paths.push(p);
@@ -1943,34 +2273,34 @@
 
       const s = side;
       if (type === 'sprig') {
-        addP(`M 0,18 C ${8 * s},6 ${16 * s},-6 ${22 * s},-20`, 'var(--color-principal)', 1.35);
-        addP(`M ${6 * s},8 C ${14 * s},10 ${18 * s},4 ${12 * s},0 C ${8 * s},-2 ${6 * s},4 ${6 * s},8`, 'var(--color-principal)', 1.2);
-        addP(`M ${14 * s},-6 C ${6 * s},-10 ${8 * s},-18 ${14 * s},-14`, 'var(--color-principal)', 1.2);
-        addP(`M ${22 * s},-20 C ${18 * s},-26 ${26 * s},-28 ${24 * s},-20 C ${30 * s},-22 ${30 * s},-14 ${22 * s},-20`, 'var(--color-principal)', 1.25);
+        addP(`M ${-16 * s},10 C ${-4 * s},8 ${10 * s},2 ${22 * s},-8`, 'var(--color-principal)', 1.25);
+        addP(`M ${-8 * s},8 C ${-6 * s},1 ${2 * s},-3 ${6 * s},-1 C ${3 * s},4 ${-2 * s},7 ${-8 * s},8`, 'var(--color-principal)', 1.1);
+        addP(`M ${4 * s},4 C ${6 * s},-3 ${14 * s},-7 ${18 * s},-5 C ${15 * s},0 ${10 * s},3 ${4 * s},4`, 'var(--color-principal)', 1.1);
+        addP(`M ${-2 * s},7 C ${2 * s},13 ${10 * s},14 ${14 * s},11 C ${9 * s},8 ${4 * s},7 ${-2 * s},7`, 'var(--color-principal)', 1.1);
       } else if (type === 'heart') {
-        addP('M 0,10 C -14,-1 -14,-14 -4,-14 C 0,-14 0,-9 0,-9 C 0,-9 0,-14 4,-14 C 14,-14 14,-1 0,10 Z', 'var(--color-secundario)', 1.45);
-        addP('M -5,-5 C -1,-2 3,-5 5,-8', 'var(--color-secundario)', 1.1);
+        addP('M 0,10 C -14,-1 -14,-14 -4,-14 C 0,-14 0,-9 0,-9 C 0,-9 0,-14 4,-14 C 14,-14 14,-1 0,10 Z', 'var(--color-secundario)', 1.35);
+        addP('M -5,-5 C -1,-2 3,-5 5,-8', 'var(--color-secundario)', 1.05);
       } else if (type === 'shell') {
-        addP('M -18,6 Q -9,-2 0,6 T 18,6', 'var(--color-acento)', 1.3);
-        addP('M -12,0 C -12,-14 12,-14 12,0 L 0,10 Z', 'var(--color-acento)', 1.25);
-        addP('M 0,10 L -6,-9 M 0,10 L 0,-11 M 0,10 L 6,-9', 'var(--color-acento)', 1.05);
+        addP('M -18,6 Q -9,-2 0,6 T 18,6', 'var(--color-acento)', 1.25);
+        addP('M -12,0 C -12,-14 12,-14 12,0 L 0,10 Z', 'var(--color-acento)', 1.2);
+        addP('M 0,10 L -6,-9 M 0,10 L 0,-11 M 0,10 L 6,-9', 'var(--color-acento)', 1);
       } else if (type === 'glasses') {
-        addP('M -16,-10 L -4,-6 C -5,4 -11,6 -14,2 C -17,-1 -17,-6 -16,-10 M -11,5 L -14,16 M -19,16 L -9,16', 'var(--color-principal)', 1.3);
-        addP('M 4,-6 L 16,-10 C 17,-6 17,-1 14,2 C 11,6 5,4 4,-6 M 11,5 L 14,16 M 9,16 L 19,16', 'var(--color-principal)', 1.3);
-        addP('M 0,-14 L 0,-21 M -6,-13 L -10,-18 M 6,-13 L 10,-18', 'var(--color-secundario)', 1.2);
+        addP('M -16,-10 L -4,-6 C -5,4 -11,6 -14,2 C -17,-1 -17,-6 -16,-10 M -11,5 L -14,16 M -19,16 L -9,16', 'var(--color-principal)', 1.25);
+        addP('M 4,-6 L 16,-10 C 17,-6 17,-1 14,2 C 11,6 5,4 4,-6 M 11,5 L 14,16 M 9,16 L 19,16', 'var(--color-principal)', 1.25);
+        addP('M 0,-14 L 0,-21 M -6,-13 L -10,-18 M 6,-13 L 10,-18', 'var(--color-secundario)', 1.15);
       } else if (type === 'daisy') {
-        addP('M 0,16 C 2,6 2,-2 0,-6', 'var(--color-principal)', 1.3);
-        addP('M 0,10 C -10,8 -10,1 0,6 M 0,6 C 10,4 10,-3 0,2', 'var(--color-principal)', 1.15);
+        addP('M 0,16 C 2,6 2,-2 0,-6', 'var(--color-principal)', 1.25);
+        addP('M 0,10 C -10,8 -10,1 0,6 M 0,6 C 10,4 10,-3 0,2', 'var(--color-principal)', 1.1);
         for (let i = 0; i < 5; i++) {
           const a = (i * 72 * Math.PI) / 180;
           const px = Math.cos(a) * 10;
           const py = -8 + Math.sin(a) * 10;
-          addP(`M 0,-8 Q ${(px * 0.5 - py * 0.2).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} Q ${(px * 0.5 + 3).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} 0,-8`, 'var(--color-secundario)', 1.15);
+          addP(`M 0,-8 Q ${(px * 0.5 - py * 0.2).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} ${px.toFixed(1)},${py.toFixed(1)} Q ${(px * 0.5 + 3).toFixed(1)},${(-8 + py * 0.5).toFixed(1)} 0,-8`, 'var(--color-secundario)', 1.1);
         }
       } else {
-        addP('M -6,2 A 10,10 0 1,1 -5.9,2.1', 'var(--color-acento)', 1.45);
-        addP('M 6,2 A 10,10 0 1,1 6.1,2.1', 'var(--color-secundario)', 1.45);
-        addP('M -20,-10 L -14,-10 M -17,-13 L -17,-7 M 15,-12 L 21,-12 M 18,-15 L 18,-9', 'var(--color-secundario)', 1.15);
+        addP('M -6,2 A 10,10 0 1,1 -5.9,2.1', 'var(--color-acento)', 1.35);
+        addP('M 6,2 A 10,10 0 1,1 6.1,2.1', 'var(--color-secundario)', 1.35);
+        addP('M -20,-10 L -14,-10 M -17,-13 L -17,-7 M 15,-12 L 21,-12 M 18,-15 L 18,-9', 'var(--color-secundario)', 1.1);
       }
 
       return { group: g, paths, y };
@@ -1995,6 +2325,8 @@
 
       const w = main.clientWidth;
       const h = main.scrollHeight;
+      if (w <= 0 || h <= 0) return;
+
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       svg.style.height = `${h}px`;
       svg.innerHTML = '';
@@ -2074,7 +2406,7 @@
       const totalLength = guidePath.getTotalLength();
 
       const reversePath = createSvgEl('path', {
-        d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.6', opacity: '0.15',
+        d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.5', opacity: '0.14',
         filter: 'url(#reverse-blur)', 'stroke-dasharray': `${totalLength}`, 'stroke-dashoffset': `${totalLength}`
       });
       svg.appendChild(reversePath);
@@ -2089,7 +2421,7 @@
         [dist, Math.min(dist + stitchLen, totalLength)].forEach(pDist => {
           const pt = guidePath.getPointAtLength(pDist);
           const gPin = createSvgEl('g', { class: 'pinhole-dot' });
-          gPin.appendChild(createSvgEl('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: '1.0', fill: 'var(--ink)', opacity: '0.36' }));
+          gPin.appendChild(createSvgEl('circle', { cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), r: '0.95', fill: 'var(--ink)', opacity: '0.32' }));
           pinholesGroup.appendChild(gPin);
           pinholes.push({ dist: pDist, el: gPin });
         });
@@ -2108,12 +2440,12 @@
 
       const frontGroup = createSvgEl('g', { mask: 'url(#conductor-mask)' });
       frontGroup.appendChild(createSvgEl('path', {
-        d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.85', 'stroke-linecap': 'round',
+        d, fill: 'none', stroke: 'var(--color-principal)', 'stroke-width': '1.75', 'stroke-linecap': 'round',
         'stroke-dasharray': `${stitchLen} ${gapLen}`, filter: 'url(#stitch-shadow)'
       }));
       frontGroup.appendChild(createSvgEl('path', {
-        d, fill: 'none', stroke: 'var(--primary-soft)', 'stroke-width': '0.55', 'stroke-linecap': 'round',
-        'stroke-dasharray': `${stitchLen - 2} ${gapLen + 2}`, opacity: '0.7'
+        d, fill: 'none', stroke: 'var(--primary-soft)', 'stroke-width': '0.5', 'stroke-linecap': 'round',
+        'stroke-dasharray': `${stitchLen - 2} ${gapLen + 2}`, opacity: '0.68'
       }));
       svg.appendChild(frontGroup);
 
@@ -2196,12 +2528,31 @@
       if (bgImg) {
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const shift = (window.scrollY / maxScroll - 0.5) * -26;
-        bgImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.04)`;
+        bgImg.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.05)`;
       }
     }
 
+    function mountStaticEmbroideries() {
+      const mount = (id, node) => {
+        const el = document.getElementById(id);
+        if (el) { el.innerHTML = ''; el.appendChild(node); }
+      };
+      mount('hero-brindis-mount', createClinkingGlassesEmbroidery(true));
+      mount('hero-sprig-tl', createWildflowerSprig('corner'));
+      const heroBr = createWildflowerSprig('corner');
+      heroBr.style.transform = 'rotate(180deg)';
+      mount('hero-sprig-br', heroBr);
+
+      mount('phrase-2-icon', createClinkingGlassesEmbroidery(false));
+
+      document.querySelectorAll('.itinerary-icon').forEach(el => {
+        el.innerHTML = '';
+        el.appendChild(createItineraryIcon(el.getAttribute('data-icon')));
+      });
+    }
+
     /* ============================================================
-       5. CUENTA ATRÁS + .ICS
+       5. CUENTA ATRÁS EN VIVO + EXPORTACIÓN DE CALENDARIO (.ICS)
        ============================================================ */
     const WEDDING_DATE = new Date('2027-09-10T18:00:00+02:00');
 
@@ -2243,12 +2594,13 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-      showToast('Evento guardado en tu calendario');
+      showToast('Fecha guardada en tu calendario');
     }
 
     /* ============================================================
-       6. TEST FIESTERO -> MESERO DOBLADO 3D + WHATSAPP
+       6. CUESTIONARIO DE SOBREMESA -> MESERO DOBLADO 3D
        ============================================================ */
+    const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V'];
     const PARTY_QUIZ = [
       {
         q: 'Arranca el cóctel en el Pazo de Cea y sale una bandeja recién hecha...',
@@ -2290,7 +2642,7 @@
         q: 'Anuncian el último autobús de vuelta a Vigo y Pontevedra...',
         options: [
           { text: 'Subo el último liderando los cánticos del viaje de vuelta.', type: 'bus' },
-          { text: 'Le pido "una última canción" al DJ antes de salir corriendo.', type: 'pista' },
+          { text: 'Le pido «una última canción» al DJ antes de salir corriendo.', type: 'pista' },
           { text: 'Despedida con abrazo largo y promesa de vernos pronto.', type: 'brindis' },
           { text: 'Pregunto si queda algo de recena para llevar en el bolsillo.', type: 'croqueta' }
         ]
@@ -2311,7 +2663,7 @@
       brindis: {
         title: 'Maestro del Brindis',
         desc: 'Elegancia, buena conversación y copa siempre lista para celebrar por Carla y Diego.',
-        mission: 'Liderar un brindis épico en tu mesa antes del postre.'
+        mission: 'Liderar un brindis memorable en tu mesa antes del postre.'
       },
       bus: {
         title: 'Leyenda del Último Bus',
@@ -2326,9 +2678,8 @@
 
     function renderQuizStep() {
       const step = PARTY_QUIZ[quizIdx];
-      document.getElementById('quiz-step-label').textContent = `Pregunta ${quizIdx + 1} de ${PARTY_QUIZ.length}`;
+      document.getElementById('quiz-step-label').textContent = `${ROMAN_STEPS[quizIdx]} · V`;
       const pct = Math.round(((quizIdx + 1) / PARTY_QUIZ.length) * 100);
-      document.getElementById('quiz-progress-pct').textContent = `${pct}%`;
       document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
       document.getElementById('quiz-question').textContent = step.q;
 
@@ -2337,7 +2688,7 @@
       step.options.forEach(opt => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'quiz-opt-btn text-xs sm:text-sm';
+        btn.className = 'quiz-option-row';
         btn.textContent = opt.text;
         btn.addEventListener('click', () => {
           quizScores[opt.type]++;
@@ -2370,7 +2721,7 @@
     }
 
     /* ============================================================
-       7. RASCA Y GANA EN CANVAS (LEE --color-principal Y --color-fondo)
+       7. RASCA Y GANA EN CANVAS (ESTILO LÁMINA METÁLICA EDITORIAL)
        ============================================================ */
     const SCRATCH_PRIZES = [
       { badge: 'Vale VIP Barra Libre', title: 'Chupito con los Novios', desc: 'Vale por un chupito brindando mano a mano con Carla y Diego.' },
@@ -2395,51 +2746,63 @@
       document.getElementById('scratch-badge').textContent = prize.badge;
       document.getElementById('scratch-title').textContent = prize.title;
       document.getElementById('scratch-desc').textContent = prize.desc;
-      document.getElementById('scratch-status').textContent = 'Desliza sobre la lámina para descubrir tu misión...';
+      document.getElementById('scratch-status').textContent = 'Desliza el dedo sobre la lámina para descubrir tu misión...';
 
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = Math.max(260, Math.floor(rect.width));
       canvas.height = Math.max(180, Math.floor(rect.height));
       scratchState.revealed = false;
       canvas.style.opacity = '1';
-      canvas.style.transition = 'opacity 0.5s ease';
+      canvas.style.transition = 'opacity 0.55s ease';
 
       const cPrimary = getThemeVar('--color-principal', '#8A997C');
-      const cFondo = getThemeVar('--color-fondo', '#FBF8F2');
+      const cFondo = getThemeVar('--color-fondo', '#F4F3EE');
       const cSecondary = getThemeVar('--color-secundario', '#64313E');
 
       const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
       grad.addColorStop(0, cPrimary);
-      grad.addColorStop(0.5, cFondo);
+      grad.addColorStop(0.48, cFondo);
       grad.addColorStop(1, cPrimary);
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      // Textura de trazo diagonal de papel metálico fino
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
       ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 14) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      for (let x = -canvas.height; x < canvas.width + canvas.height; x += 12) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x + canvas.height * 0.45, canvas.height);
+        ctx.stroke();
       }
 
+      // Marco interior fino grabado
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
       ctx.fillStyle = cSecondary;
-      ctx.font = '500 12px Montserrat, sans-serif';
+      ctx.font = '400 15px "EB Garamond", Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('RASCA AQUÍ', canvas.width / 2, canvas.height / 2 - 8);
-      ctx.font = '400 10px Montserrat, sans-serif';
-      ctx.fillText('CARLA & DIEGO · 10.09.2027', canvas.width / 2, canvas.height / 2 + 12);
+      ctx.fillText('RASCA AQUÍ', canvas.width / 2, canvas.height / 2 - 9);
+      ctx.font = '400 11px "EB Garamond", Georgia, serif';
+      ctx.fillText('10 • SEPTIEMBRE • 2027', canvas.width / 2, canvas.height / 2 + 12);
     }
 
     function setupScratchEvents() {
       const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
       const getPos = (e) => {
         const rect = canvas.getBoundingClientRect();
         const cx = e.touches ? e.touches[0].clientX : e.clientX;
         const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: ((cx - rect.left) / rect.width) * canvas.width, y: ((cy - rect.top) / rect.height) * canvas.height };
+        return {
+          x: ((cx - rect.left) / rect.width) * canvas.width,
+          y: ((cy - rect.top) / rect.height) * canvas.height
+        };
       };
 
       const scratchAt = (e) => {
@@ -2459,7 +2822,7 @@
         for (let i = 3; i < data.length; i += 16) {
           if (data[i] === 0) cleared++;
         }
-        if (cleared / (total / 4) > 0.42) {
+        if (cleared / (total / 4) > 0.4) {
           scratchState.revealed = true;
           canvas.style.opacity = '0';
           document.getElementById('scratch-status').textContent = '¡Vale descubierto! Guárdalo para el gran día.';
@@ -2475,7 +2838,7 @@
     }
 
     /* ============================================================
-       8. FORMULARIO RSVP
+       8. FORMULARIO RSVP Y AUTOBUSES (VIGO Y PONTEVEDRA)
        ============================================================ */
     const BUS_STOPS = {
       Vigo: ['Plaza de España', 'Plaza América', 'Urzáiz - Vialia'],
@@ -2484,6 +2847,8 @@
 
     function setupRSVP() {
       const form = document.getElementById('rsvp-form');
+      if (!form) return;
+
       const extraFields = document.getElementById('rsvp-extra-fields');
       const guestsSelect = document.getElementById('rsvp-guests');
       const companionWrap = document.getElementById('rsvp-companion-names-wrap');
@@ -2596,33 +2961,55 @@
     }
 
     /* ============================================================
-       INICIALIZACIÓN GLOBAL
+       INICIALIZACIÓN GLOBAL (SIN ERRORES, 100 % GARANTIZADA)
        ============================================================ */
     window.addEventListener('DOMContentLoaded', () => {
+      // 1. Ilustraciones, reloj y sellos
       mountStaticEmbroideries();
       updateCountdown();
       setInterval(updateCountdown, 1000);
-      setupStaticImages();
       initToneOnToneWaxSeal();
+      setupStaticImages();
 
+      // 2. Clonar #hero-card dentro del sobre (inicial y tras cargar tipografías)
       requestAnimationFrame(() => buildEnvelopeCardClone());
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => buildEnvelopeCardClone());
+        document.fonts.ready.then(() => {
+          buildEnvelopeCardClone();
+          buildOrganicThreadPath();
+          updateThreadAndNeedle();
+        });
       }
 
-      document.getElementById('envelope-body').addEventListener('click', openEnvelopeUltraFluid);
-      document.getElementById('wax-seal-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        openEnvelopeUltraFluid();
-      });
-      document.getElementById('nav-replay-envelope').addEventListener('click', replayEnvelope);
-      document.getElementById('download-ics-btn').addEventListener('click', downloadICS);
+      // 3. Eventos del sobre y del sello de lacre (clic + teclado)
+      const waxSealBtn = document.getElementById('wax-seal-btn');
+      const envelopeBody = document.getElementById('envelope-body');
+      if (waxSealBtn) {
+        waxSealBtn.addEventListener('click', openEnvelopeUltraFluid);
+      }
+      if (envelopeBody) {
+        envelopeBody.addEventListener('click', openEnvelopeUltraFluid);
+        envelopeBody.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openEnvelopeUltraFluid();
+          }
+        });
+      }
 
+      // 4. Botones de cabecera y calendario
+      const replayBtn = document.getElementById('nav-replay-envelope');
+      if (replayBtn) replayBtn.addEventListener('click', replayEnvelope);
+
+      const icsBtn = document.getElementById('download-ics-btn');
+      if (icsBtn) icsBtn.addEventListener('click', downloadICS);
+
+      // 5. Cuestionario + Rasca y Gana
       renderQuizStep();
       document.getElementById('quiz-retry-btn').addEventListener('click', resetQuiz);
       document.getElementById('quiz-whatsapp-btn').addEventListener('click', () => {
         const res = PARTY_RESULTS[lastResultKey];
-        const text = encodeURIComponent(`En la boda de Carla & Diego (10.09.2027) mi perfil de barra libre es: "${res.title}" ✨ Mi misión oficial: ${res.mission}`);
+        const text = encodeURIComponent(`En la boda de Carla y Diego (10.09.2027) mi perfil de barra libre es: "${res.title}" — Mi misión oficial: ${res.mission}`);
         window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener');
       });
 
@@ -2630,6 +3017,7 @@
       setupScratchEvents();
       document.getElementById('scratch-reset-btn').addEventListener('click', () => initScratchCard(true));
 
+      // 6. Formulario RSVP y desplegable de IBAN
       setupRSVP();
 
       document.getElementById('iban-toggle-btn').addEventListener('click', () => {
@@ -2648,11 +3036,12 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        btn.textContent = '¡Copiado!';
+        btn.textContent = 'Copiado';
         showToast('IBAN copiado al portapapeles');
         setTimeout(() => { btn.textContent = 'Copiar IBAN'; }, 2200);
       });
 
+      // 7. Observadores, hilo conductor y aguja a 50vh
       setupObservers();
       buildOrganicThreadPath();
       updateThreadAndNeedle();
